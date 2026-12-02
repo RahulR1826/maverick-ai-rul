@@ -1,0 +1,259 @@
+{
+  "run_id": "fedavg-5d90aef3d7-s123",
+  "method": "fedavg",
+  "seed": 123,
+  "experiment": "fedavg_dirichlet_balanced",
+  "grid_point": {
+    "fed.dirichlet_alpha": 0.1
+  },
+  "config_hash": "5d90aef3d7",
+  "smoke": false,
+  "protocol": "configs/fd001_protocol.json",
+  "data": {
+    "dataset_id": "FD001",
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 90,
+    "n_val_engines": 10,
+    "n_test_engines": 100,
+    "val_units": [
+      9,
+      10,
+      20,
+      42,
+      61,
+      69,
+      72,
+      83,
+      95,
+      97
+    ],
+    "n_train_windows": 15630,
+    "n_val_windows": 2101,
+    "scaler": "MinMaxScaler(0,1) fitted on training engines only",
+    "constant_train_features": [
+      "os_3"
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 18240,
+    "subsets": [
+      "FD001"
+    ],
+    "normalization": "minmax_global",
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "partition": {
+    "kind": "dirichlet_balanced",
+    "num_clients": 5,
+    "alpha": 0.1,
+    "quantity_alpha": null,
+    "regime_purity": null,
+    "attempts": 1,
+    "min_client_windows": 256,
+    "partition_seed": 160649975,
+    "client_windows": [
+      3125,
+      3128,
+      3126,
+      3126,
+      3125
+    ],
+    "client_engines": [
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "client_rul_mean": [
+      121.86,
+      71.93,
+      104.8,
+      39.51,
+      60.46
+    ],
+    "size_max_over_min": 1.00096,
+    "size_cv": 0.0003504302991075919,
+    "label_skew_tv_weighted": 0.6561004417166162,
+    "client_cond_dist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "engine_groups": null
+  },
+  "test_selected": {
+    "rmse": 13.461966863496764,
+    "mae": 10.435622444152832,
+    "nasa_score": 268.634299997933,
+    "bias_mean_error": 0.9578941345214844,
+    "abs_err_median": 8.57598876953125,
+    "abs_err_p90": 21.62288055419922,
+    "abs_err_max": 39.47283935546875,
+    "frac_late": 0.57,
+    "frac_early": 0.43,
+    "frac_within_10": 0.55,
+    "frac_within_20": 0.85,
+    "max_late_error": 34.26997375488281,
+    "max_early_error": -39.47283935546875,
+    "n": 100
+  },
+  "test_final": {
+    "rmse": 13.403046471639694,
+    "mae": 10.395431270599365,
+    "nasa_score": 243.56915599428558,
+    "bias_mean_error": -0.2606121253967285,
+    "abs_err_median": 7.870662689208984,
+    "abs_err_p90": 21.60500411987305,
+    "abs_err_max": 38.84828186035156,
+    "frac_late": 0.56,
+    "frac_early": 0.44,
+    "frac_within_10": 0.57,
+    "frac_within_20": 0.82,
+    "max_late_error": 30.783287048339844,
+    "max_early_error": -38.84828186035156,
+    "n": 100
+  },
+  "val": {
+    "best_val_rmse": 14.527767130830401,
+    "selected_at_round": 19,
+    "final_val_rmse": 14.755586650176998,
+    "final_round": 20,
+    "n_candidates": 20,
+    "sample_passes": 100
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "client_state": "reset_each_round",
+    "lr_schedule": "constant"
+  },
+  "client_level": [
+    {
+      "client_id": 0,
+      "n_windows": 3125,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.461966863496764,
+      "global_fin_rmse_own_regime": 13.403046471639694
+    },
+    {
+      "client_id": 1,
+      "n_windows": 3128,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.461966863496764,
+      "global_fin_rmse_own_regime": 13.403046471639694
+    },
+    {
+      "client_id": 2,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.461966863496764,
+      "global_fin_rmse_own_regime": 13.403046471639694
+    },
+    {
+      "client_id": 3,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.461966863496764,
+      "global_fin_rmse_own_regime": 13.403046471639694
+    },
+    {
+      "client_id": 4,
+      "n_windows": 3125,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.461966863496764,
+      "global_fin_rmse_own_regime": 13.403046471639694
+    }
+  ],
+  "timing": {
+    "wall_s": 182.63187259997358,
+    "mean_round_wall_s": 9.131165554995823,
+    "total_client_train_s": 180.695573300065,
+    "mean_client_local_train_s": 1.80695573300065,
+    "total_aggregation_s": 0.34116579993860796,
+    "total_server_val_s": 1.2781911999627482,
+    "parallel_estimate_total_s": 37.76863829992362,
+    "note": "Clients run sequentially on one device; parallel_estimate = sum over rounds of (slowest client + aggregation), a derived estimate."
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "rounds": 20,
+    "clients_per_round": 5,
+    "precision": "float32",
+    "protocol_overhead_included": false,
+    "total_upload_bytes": 86426000,
+    "total_download_bytes": 86426000,
+    "total_bytes": 172852000,
+    "label": "serialized-payload estimate (application payload only; no protocol overhead; simulated, not measured on a network)",
+    "analytical_estimate_bytes": 172852000,
+    "transport": "inmemory"
+  },
+  "finished": "2026-12-02T15:27:51",
+  "status": "complete"
+}

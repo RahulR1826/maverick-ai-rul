@@ -1,0 +1,754 @@
+2026-12-02 13:22:17 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning'] | experiments: [] | 36 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_132217.log
+2026-12-02 13:22:17 | INFO    | [1/36]
+2026-12-02 13:22:17 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5c3d679470-s3407.prev_20261202_132217
+2026-12-02 13:22:18 | ERROR   | FAILED centralized-5c3d679470-s3407: Unable to allocate 7.60 MiB for an array with shape (15630, 30, 17) and data type bool
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 270, in prepare_data
+    validate_prepared(pd_, data_cfg)
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 402, in validate_prepared
+    if not (np.isfinite(ws.X).all() and np.isfinite(ws.y).all()):
+            ^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 7.60 MiB for an array with shape (15630, 30, 17) and data type bool
+
+2026-12-02 13:22:18 | INFO    | [2/36]
+2026-12-02 13:22:18 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-cccd52e602-s3407.prev_20261202_132218
+2026-12-02 13:22:19 | ERROR   | FAILED centralized-cccd52e602-s3407: Unable to allocate 4.09 MiB for an array with shape (20631, 26) and data type object
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 232, in prepare_data
+    train_raw = add_train_rul(load_raw(ds, "train", data_dir), data_cfg["rul_cap"])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 100, in load_raw
+    df = pd.read_csv(path, sep=r"\s+", header=None, engine="python")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 626, in _read
+    return parser.read(nrows)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1923, in read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\python_parser.py", line 288, in read
+    alldata = self._rows_to_cols(content)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\python_parser.py", line 1066, in _rows_to_cols
+    zipped_content = list(lib.to_object_array(content, min_width=col_len).T)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3045, in pandas._libs.lib.to_object_array
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 4.09 MiB for an array with shape (20631, 26) and data type object
+
+2026-12-02 13:22:19 | INFO    | [3/36]
+2026-12-02 13:22:19 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-f26c37c424-s3407.prev_20261202_132219
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-f26c37c424-s3407: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 13:22:22 | INFO    | [4/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-26eddaf402-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [5/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-d2d13ba4e6-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [6/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-af7bf76487-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [7/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-dbdfd14ce1-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [8/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-fef2048168-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [9/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-63a7f0e7c1-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [10/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-6d9aef7c53-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [11/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-2d92df6184-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [12/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-f28bf2b621-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [13/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-8c000c7a24-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [14/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-5fd146b4d1-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [15/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-f8c72ef1ae-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [16/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-0315a4c213-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [17/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-767c391c47-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [18/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-e42fdabfae-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [19/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-1314bd44f7-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [20/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-c936470abe-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [21/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-8fdb83b26f-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [22/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-55e9b67483-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [23/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-b750e12e93-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [24/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-d22138b18d-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [25/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-1f873b5bc9-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [26/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-4af01ae87c-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [27/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-5b5e53bfe3-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [28/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-91c0632925-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [29/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-f777e1d497-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [30/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-8b62de8959-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [31/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-2d05e27caa-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [32/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-c59fad6ac9-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [33/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-0968922569-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [34/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-e0d320ff1f-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [35/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-ffb9277569-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | [36/36]
+2026-12-02 13:22:22 | ERROR   | FAILED centralized-040d1c4963-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 490, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 13:22:22 | INFO    | Finished: {'done': 0, 'skipped': 0, 'failed': 36}

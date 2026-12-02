@@ -1,0 +1,2 @@
+2026-12-02 13:22:09 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning'] | experiments: [] | 36 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_132209.log
+2026-12-02 13:22:09 | INFO    | [1/36]

@@ -98,10 +98,19 @@ def flag_timing(ps: pd.DataFrame, out_dir: str) -> pd.DataFrame:
     return ps
 
 
-def load(out_dir: str, seeds: List[int], proto) -> Dict[str, pd.DataFrame]:
+def load(out_dir: str, seeds: List[int], proto, experiments: List[str] = None) -> Dict[str, pd.DataFrame]:
+    """Validation-only experiments (eval.skip_test, e.g. the tuning grid) and experiments
+    that cannot be resolved yet (centralized_tuned before tuning) are skipped here; they
+    are reported by research.tuning / research.revision instead."""
     rows, missing, conv, parts, engines = [], [], [], [], []
-    for name in proto["experiments"]:
-        for point in C.expand_experiment(proto, name):
+    for name in (experiments or proto["experiments"]):
+        try:
+            points = C.expand_experiment(proto, name, out_dir)
+        except C.UnresolvedExperiment:
+            continue
+        if points and points[0]["config"].get("eval", {}).get("skip_test"):
+            continue
+        for point in points:
             for seed in seeds:
                 rid = C.run_id(point["config"]["method"], point["config_hash"], seed)
                 rdir = os.path.join(out_dir, "runs", rid)
@@ -166,10 +175,12 @@ def main(argv=None) -> int:
     ap.add_argument("--seed-set", default="primary")
     ap.add_argument("--seeds", nargs="*", type=int)
     ap.add_argument("--out", default=C.DEFAULT_OUT_DIR)
+    ap.add_argument("--experiments", nargs="*", default=None,
+                    help="restrict to these experiments (default: all test-evaluated experiments)")
     a = ap.parse_args(argv)
     proto = C.load_protocol(a.protocol)
     seeds = a.seeds or proto["seeds"][a.seed_set]
-    d = load(a.out, seeds, proto)
+    d = load(a.out, seeds, proto, a.experiments)
     tdir = os.path.join(a.out, "tables")
     os.makedirs(tdir, exist_ok=True)
     ps = d["per_seed"]

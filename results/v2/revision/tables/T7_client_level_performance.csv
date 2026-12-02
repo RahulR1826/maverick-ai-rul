@@ -1,0 +1,11 @@
+setting,clients,client-seed pairs,seeds,windows per client (min-max),local RMSE selected (mean ± SD over pairs),FedAvg RMSE selected (mean ± SD),"gain local - FedAvg (mean, min, max)",pairs where FedAvg is better (selected),pairs where FedAvg is better (final)
+FD001 whole engines,all clients,25,5,2751-3352,16.28 ± 1.42,13.87 ± 0.18,"2.41 (-0.12, 4.67)",24/25,25/25
+FD001 IID windows,all clients,25,5,3126-3126,14.58 ± 0.66,13.24 ± 0.29,"1.34 (-0.18, 2.58)",23/25,25/25
+FD001 Dirichlet a=0.1 (label+quantity),all clients,25,5,479-8555,20.56 ± 7.59,14.06 ± 0.42,"6.50 (0.52, 26.01)",25/25,25/25
+FD001 label only a=0.1,all clients,25,5,3124-3128,19.35 ± 4.48,13.47 ± 0.46,"5.88 (0.98, 20.78)",25/25,25/25
+FD001 quantity only a=0.1,all clients,25,5,479-8555,16.68 ± 6.75,13.69 ± 0.44,"2.99 (-0.63, 24.87)",21/25,21/25
+FD001+FD002 purity 0.5,FD001-dominant clients,10,5,4900-5862,19.23 ± 1.41,15.39 ± 0.22,"3.85 (2.32, 6.71)",10/10,10/10
+FD001+FD002 purity 0.5,FD002-dominant clients,20,5,4774-5853,18.39 ± 1.40,15.51 ± 0.26,"2.89 (0.05, 5.97)",20/20,19/20
+FD001+FD002 purity 1.0,FD001-dominant clients,15,5,4993-5557,17.03 ± 1.54,15.04 ± 0.48,"1.99 (-0.93, 4.79)",14/15,14/15
+FD001+FD002 purity 1.0,FD002-dominant clients,15,5,5174-5764,17.43 ± 1.14,15.94 ± 0.31,"1.49 (-0.72, 3.78)",14/15,14/15
+FD002 whole engines,all clients,25,5,7719-9128,16.53 ± 1.20,15.93 ± 0.73,"0.60 (-1.78, 4.34)",15/25,25/25

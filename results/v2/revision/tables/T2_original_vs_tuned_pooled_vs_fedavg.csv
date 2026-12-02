@@ -1,0 +1,5 @@
+Configuration,experiment,grid,n_complete,n_planned,RMSE selected,RMSE final,MAE selected,NASA selected,MAE final,NASA final,selected at (round/epoch),best val RMSE
+"Centralized pooled, ORIGINAL (lr 1e-3, wd 1e-5, bs 256, constant LR)",centralized,default,5,5,14.46 ± 0.44,14.82 ± 1.10,10.67 ± 0.43,447.9 ± 35.4,10.99 ± 0.63,417.6 ± 85.7,45.0 ± 6.1,12.69 ± 0.24
+"Centralized pooled, TUNED on validation (learning_rate=0.003,weight_decay=1e-05,batch_size=128,lr_schedule=cosine)",centralized_tuned,default,5,5,13.65 ± 0.31,14.12 ± 0.62,10.09 ± 0.40,363.7 ± 31.4,10.41 ± 0.55,364.7 ± 44.9,38.0 ± 9.1,12.05 ± 0.22
+"FedAvg, IID windows (K=5, original, untuned)",fedavg_iid,default,5,5,13.24 ± 0.32,12.88 ± 0.30,9.78 ± 0.21,304.0 ± 26.6,9.50 ± 0.16,280.8 ± 27.6,18.0 ± 1.6,12.36 ± 0.11
+"FedAvg K=1 (pooled data, Adam reset every round)",ablation_fedavg_k1,default,5,5,13.94 ± 0.89,15.96 ± 1.62,10.35 ± 0.66,388.1 ± 99.6,11.66 ± 1.36,603.6 ± 233.1,7.2 ± 1.6,12.64 ± 0.23

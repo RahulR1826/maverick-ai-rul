@@ -1,0 +1,11 @@
+Setting,method,n_complete,n_planned,RMSE all test (selected),RMSE all test (final),RMSE FD001 test (selected),RMSE FD002 test (selected),RMSE own regime (selected),NASA all test (selected)
+FD001+FD002 pooled reference,centralized,5,5,15.88 ± 1.10,19.64 ± 0.31,14.55 ± 1.03,16.35 ± 1.27,-,2248.6 ± 533.3
+"FD001+FD002, regime purity 0.5",FedAvg K=6,5,5,15.62 ± 0.33,17.73 ± 0.57,15.09 ± 0.28,15.82 ± 0.44,15.47 ± 0.27,2061.6 ± 309.2
+"FD001+FD002, regime purity 0.5",Local-only (mean of 6),5,5,18.68 ± 0.83,20.62 ± 0.80,18.58 ± 0.70,18.67 ± 0.89,18.67 ± 0.78,3816.5 ± 752.0
+"FD001+FD002, regime purity 0.8",FedAvg K=6,5,5,15.96 ± 0.80,17.31 ± 0.68,15.48 ± 1.72,16.12 ± 0.72,15.82 ± 1.01,2438.9 ± 825.6
+"FD001+FD002, regime purity 0.8",Local-only (mean of 6),5,5,19.49 ± 0.73,21.78 ± 0.87,19.08 ± 0.81,19.52 ± 0.90,18.42 ± 0.63,4626.4 ± 1342.0
+"FD001+FD002, regime purity 1.0",FedAvg K=6,5,5,15.70 ± 0.26,17.72 ± 0.60,15.04 ± 0.52,15.94 ± 0.34,15.49 ± 0.28,2156.0 ± 198.9
+"FD001+FD002, regime purity 1.0",Local-only (mean of 6),5,5,19.13 ± 0.37,21.73 ± 0.60,18.47 ± 0.71,19.27 ± 0.39,17.23 ± 0.41,6321.5 ± 4025.4
+"FD002 only, pooled",centralized,5,5,14.69 ± 0.31,18.88 ± 0.84,-,-,-,1184.7 ± 56.4
+"FD002 only, whole engines K=5",FedAvg K=5,5,5,15.93 ± 0.81,16.79 ± 0.26,-,-,-,1770.7 ± 294.6
+"FD002 only, whole engines K=5",Local-only (mean of 5),5,5,16.53 ± 0.56,19.53 ± 0.42,-,-,-,1573.1 ± 107.2

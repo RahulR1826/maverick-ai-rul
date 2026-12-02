@@ -1,0 +1,293 @@
+{
+  "run_id": "centralized-97e85d4e52-s42",
+  "method": "centralized",
+  "seed": 42,
+  "experiment": "regime_centralized",
+  "grid_point": {},
+  "config_hash": "97e85d4e52",
+  "smoke": false,
+  "protocol": "configs/fd002_protocol.json",
+  "data": {
+    "dataset_id": "FD001+FD002",
+    "subsets": [
+      "FD001",
+      "FD002"
+    ],
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 180,
+    "n_val_engines": 36,
+    "n_test_engines": 359,
+    "val_units": [
+      1009,
+      1010,
+      1020,
+      1042,
+      1061,
+      1069,
+      1072,
+      1083,
+      1095,
+      1097,
+      2021,
+      2023,
+      2033,
+      2047,
+      2049,
+      2095,
+      2104,
+      2105,
+      2115,
+      2128,
+      2129,
+      2156,
+      2168,
+      2169,
+      2179,
+      2182,
+      2183,
+      2189,
+      2197,
+      2203,
+      2207,
+      2213,
+      2240,
+      2241,
+      2246,
+      2251
+    ],
+    "n_train_windows": 31848,
+    "n_val_windows": 7006,
+    "normalization": "condition_zscore",
+    "scaler": "operational settings: min-max on training engines; sensors: per-condition z-score (mean/SD of training-engine rows in that condition)",
+    "constant_sensors_per_condition": {
+      "(0, 100)": [],
+      "(10, 100)": [],
+      "(20, 100)": [],
+      "(25, 60)": [],
+      "(35, 100)": [],
+      "(42, 100)": []
+    },
+    "conditions_catalogue": [
+      [
+        0,
+        100
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        20,
+        100
+      ],
+      [
+        25,
+        60
+      ],
+      [
+        35,
+        100
+      ],
+      [
+        42,
+        100
+      ]
+    ],
+    "test_engines_padded": [
+      2028,
+      2059,
+      2083,
+      2122,
+      2201,
+      2223
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 37068,
+    "windows_per_subset": {
+      "FD001": 15630,
+      "FD002": 16218
+    },
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "test_selected": {
+    "rmse": 15.394188884936506,
+    "mae": 10.50382463314407,
+    "nasa_score": 2644.8053614244154,
+    "bias_mean_error": 2.1513295127156717,
+    "abs_err_median": 6.530202865600586,
+    "abs_err_p90": 23.662936401367183,
+    "abs_err_max": 67.03926086425781,
+    "frac_late": 0.5236768802228412,
+    "frac_early": 0.4763231197771588,
+    "frac_within_10": 0.6434540389972145,
+    "frac_within_20": 0.8356545961002786,
+    "max_late_error": 58.20055389404297,
+    "max_early_error": -67.03926086425781,
+    "n": 359
+  },
+  "test_selected_by_subset": {
+    "FD001": {
+      "rmse": 13.909806570074839,
+      "mae": 9.801608047485352,
+      "nasa_score": 455.65644887899606,
+      "bias_mean_error": 3.019241828918457,
+      "abs_err_median": 6.836529731750488,
+      "abs_err_p90": 22.657952880859376,
+      "abs_err_max": 47.99603271484375,
+      "frac_late": 0.63,
+      "frac_early": 0.37,
+      "frac_within_10": 0.64,
+      "frac_within_20": 0.83,
+      "max_late_error": 47.99603271484375,
+      "max_early_error": -35.35036849975586,
+      "n": 100
+    },
+    "FD002": {
+      "rmse": 15.930341315861812,
+      "mae": 10.774950727992996,
+      "nasa_score": 2189.14891254542,
+      "bias_mean_error": 1.816228232328496,
+      "abs_err_median": 6.290473937988281,
+      "abs_err_p90": 25.004801940917982,
+      "abs_err_max": 67.03926086425781,
+      "frac_late": 0.4826254826254826,
+      "frac_early": 0.5173745173745173,
+      "frac_within_10": 0.6447876447876448,
+      "frac_within_20": 0.8378378378378378,
+      "max_late_error": 58.20055389404297,
+      "max_early_error": -67.03926086425781,
+      "n": 259
+    }
+  },
+  "test_final": {
+    "rmse": 19.551516433012182,
+    "mae": 13.590750742091442,
+    "nasa_score": 4431.5317712892465,
+    "bias_mean_error": 1.0973177620295362,
+    "abs_err_median": 8.656255722045898,
+    "abs_err_p90": 33.77745513916014,
+    "abs_err_max": 68.65618133544922,
+    "frac_late": 0.532033426183844,
+    "frac_early": 0.467966573816156,
+    "frac_within_10": 0.5264623955431755,
+    "frac_within_20": 0.7576601671309192,
+    "max_late_error": 66.8085708618164,
+    "max_early_error": -68.65618133544922,
+    "n": 359
+  },
+  "test_final_by_subset": {
+    "FD001": {
+      "rmse": 19.095796903765475,
+      "mae": 14.215349850654603,
+      "nasa_score": 950.4404057457054,
+      "bias_mean_error": 4.7583420991897585,
+      "abs_err_median": 11.272102355957031,
+      "abs_err_p90": 29.281516265869175,
+      "abs_err_max": 52.99627685546875,
+      "frac_late": 0.67,
+      "frac_early": 0.33,
+      "frac_within_10": 0.49,
+      "frac_within_20": 0.7,
+      "max_late_error": 52.99627685546875,
+      "max_early_error": -49.17206573486328,
+      "n": 100
+    },
+    "FD002": {
+      "rmse": 19.724652705283475,
+      "mae": 13.349592785117249,
+      "nasa_score": 3481.0913655435406,
+      "bias_mean_error": -0.3162051480709356,
+      "abs_err_median": 8.247795104980469,
+      "abs_err_p90": 36.01093597412114,
+      "abs_err_max": 68.65618133544922,
+      "frac_late": 0.47876447876447875,
+      "frac_early": 0.5212355212355212,
+      "frac_within_10": 0.5405405405405406,
+      "frac_within_20": 0.7799227799227799,
+      "max_late_error": 66.8085708618164,
+      "max_early_error": -68.65618133544922,
+      "n": 259
+    }
+  },
+  "val": {
+    "best_val_rmse": 14.070372151078056,
+    "selected_at_epoch": 5,
+    "final_val_rmse": 16.54524437146018,
+    "epochs_run": 100,
+    "final_epoch": 100,
+    "early_stopped_at": null,
+    "n_candidates": 20,
+    "sample_passes": 100
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "reset_every_epochs": null,
+    "lr_schedule": "constant"
+  },
+  "timing": {
+    "wall_s": 128.4150339000007,
+    "train_compute_s": 120.94134570000551
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "total_bytes": 0,
+    "note": "No model exchange. Raw training data would have to be centralised instead.",
+    "raw_training_data_float32_bytes_estimate": 2668896,
+    "raw_training_data_float32_bytes_estimate_note": "= per-cycle table rows x (features + label) x 4 B (NOT the windows); see data_transfer",
+    "data_transfer": {
+      "n_train_windows": 31848,
+      "window_shape": [
+        30,
+        17
+      ],
+      "dtype": "float32",
+      "windows_feature_bytes": 64969920,
+      "windows_label_bytes": 127392,
+      "windows_total_bytes": 65097312,
+      "windows_total_MB": 65.097312,
+      "windows_total_MiB": 62.081634521484375,
+      "windows_feature_MB": 64.96992,
+      "windows_feature_MiB": 61.96014404296875,
+      "metadata_note": "No metadata (engine ids, cycle numbers, scaler) included; engine id + cycle as int32 would add 254784 bytes for windows or 296544 for the cycle table.",
+      "n_train_cycle_rows": 37068,
+      "cycle_table_feature_bytes": 2520624,
+      "cycle_table_label_bytes": 148272,
+      "cycle_table_total_bytes": 2668896,
+      "cycle_table_total_MB": 2.668896,
+      "cycle_table_total_MiB": 2.545257568359375
+    }
+  },
+  "finished": "2026-12-02T22:06:06",
+  "status": "complete"
+}

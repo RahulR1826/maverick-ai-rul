@@ -1,0 +1,233 @@
+{
+  "run_id": "local-f02e1bbbe4-s42",
+  "method": "local",
+  "seed": 42,
+  "experiment": "local_quantity_matched",
+  "grid_point": {
+    "fed.dirichlet_alpha": 1.0
+  },
+  "config_hash": "f02e1bbbe4",
+  "smoke": false,
+  "protocol": "configs/fd001_protocol.json",
+  "data": {
+    "dataset_id": "FD001",
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 90,
+    "n_val_engines": 10,
+    "n_test_engines": 100,
+    "val_units": [
+      9,
+      10,
+      20,
+      42,
+      61,
+      69,
+      72,
+      83,
+      95,
+      97
+    ],
+    "n_train_windows": 15630,
+    "n_val_windows": 2101,
+    "scaler": "MinMaxScaler(0,1) fitted on training engines only",
+    "constant_train_features": [
+      "os_3"
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 18240,
+    "subsets": [
+      "FD001"
+    ],
+    "normalization": "minmax_global",
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "partition": {
+    "kind": "quantity_matched",
+    "num_clients": 5,
+    "alpha": 1.0,
+    "quantity_alpha": null,
+    "regime_purity": null,
+    "attempts": 1,
+    "min_client_windows": 256,
+    "partition_seed": 463176641,
+    "client_windows": [
+      2545,
+      2026,
+      2020,
+      3184,
+      5855
+    ],
+    "client_engines": [
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "client_rul_mean": [
+      79.95,
+      80.49,
+      79.7,
+      79.05,
+      79.7
+    ],
+    "size_max_over_min": 2.8985148514851486,
+    "size_cv": 0.4573887806446474,
+    "label_skew_tv_weighted": 0.017137307104592808,
+    "client_cond_dist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "engine_groups": null
+  },
+  "test_selected": {
+    "rmse": 14.53310019252513,
+    "mae": 10.730371253013612,
+    "nasa_score": 406.9352360281902,
+    "bias_mean_error": 3.9726733121871947
+  },
+  "test_final": {
+    "rmse": 14.169489245018895,
+    "mae": 10.424281322002411,
+    "nasa_score": 339.0973079451725,
+    "bias_mean_error": 0.7615368294715881
+  },
+  "test_aggregation_note": "Local-only metrics are the unweighted MEAN over the K client models, each evaluated on all test engines.",
+  "local_client_spread": {
+    "sel_rmse_min": 13.462485593339126,
+    "sel_rmse_max": 15.410580266527223,
+    "sel_rmse_std_across_clients": 0.6852873167860773
+  },
+  "client_level": [
+    {
+      "client_id": 0,
+      "n_windows": 2545,
+      "sel_rmse": 15.043172680827878,
+      "fin_rmse": 13.712167618901017,
+      "sel_rmse_own_regime": 15.043172680827878,
+      "fin_rmse_own_regime": 13.712167618901017
+    },
+    {
+      "client_id": 1,
+      "n_windows": 2026,
+      "sel_rmse": 13.462485593339126,
+      "fin_rmse": 15.057375942971397,
+      "sel_rmse_own_regime": 13.462485593339126,
+      "fin_rmse_own_regime": 15.057375942971397
+    },
+    {
+      "client_id": 2,
+      "n_windows": 2020,
+      "sel_rmse": 15.410580266527223,
+      "fin_rmse": 14.083924985269597,
+      "sel_rmse_own_regime": 15.410580266527223,
+      "fin_rmse_own_regime": 14.083924985269597
+    },
+    {
+      "client_id": 3,
+      "n_windows": 3184,
+      "sel_rmse": 14.621114326941296,
+      "fin_rmse": 14.621114326941296,
+      "sel_rmse_own_regime": 14.621114326941296,
+      "fin_rmse_own_regime": 14.621114326941296
+    },
+    {
+      "client_id": 4,
+      "n_windows": 5855,
+      "sel_rmse": 14.128148094990127,
+      "fin_rmse": 13.37286335101117,
+      "sel_rmse_own_regime": 14.128148094990127,
+      "fin_rmse_own_regime": 13.37286335101117
+    }
+  ],
+  "val": {
+    "best_val_rmse": 13.317345644811855,
+    "sample_passes": 100,
+    "final_epoch": 100,
+    "n_candidates": 20
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "client_state": "one state per client for the whole run"
+  },
+  "timing": {
+    "wall_s": 61.45372550000047,
+    "train_compute_s": 50.55485319999843
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "total_bytes": 0,
+    "note": "No communication."
+  },
+  "finished": "2026-12-02T21:09:55",
+  "status": "complete"
+}

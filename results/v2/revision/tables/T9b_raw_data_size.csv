@@ -1,0 +1,3 @@
+data,training windows,window shape,window features bytes,window labels bytes,windows total MB (10^6),windows total MiB,per-cycle table rows,per-cycle table bytes (features+label),per-cycle table MB,per-cycle table MiB
+FD001+FD002 (90 + 90 engines),31848,30x17,64969920,127392,65.0973,62.0816,37068,2668896,2.6689,2.5453
+FD002 (234 training engines),41314,30x17,84280560,165256,84.4458,80.5338,48100,3463200,3.4632,3.3028

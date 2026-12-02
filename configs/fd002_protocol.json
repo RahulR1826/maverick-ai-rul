@@ -1,0 +1,98 @@
+{
+  "_comment": "FD002 and FD001+FD002 protocol (REVISION, reviewer 1 item 2: a genuinely heterogeneous setting). Kept separate from configs/fd001_protocol.json. FD002 has six operating conditions and one fault mode (HPC); every FD002 engine visits all six conditions (7-31% of its cycles each), so operating-condition skew cannot be created between FD002 clients that own whole engines. Operating-regime heterogeneity is therefore studied with clients owning whole engines from FD001 (one condition) and/or FD002 (six conditions); both subsets share the same fault mode. Sensors are z-scored per operating condition with training-engine statistics; the 17-feature input and the LSTM are unchanged. Run with: python -m research.run --protocol configs/fd002_protocol.json --suite ...",
+
+  "base": {
+    "data": {
+      "dataset_id": "FD002",
+      "subsets": ["FD002"],
+      "normalization": "condition_zscore",
+      "train_engines_per_subset": null,
+      "rul_cap": 125,
+      "window_size": 30,
+      "stride": 1,
+      "val_fraction": 0.10,
+      "val_split_seed": 42,
+      "drop_sensors": [1, 5, 6, 10, 16, 18, 19],
+      "cap_test_rul": true
+    },
+    "model": {
+      "hidden_size": 128,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "bidirectional": false
+    },
+    "train": {
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 1e-05,
+      "grad_clip": 1.0,
+      "device": "auto",
+      "deterministic": true
+    },
+    "fed": {
+      "num_clients": 5,
+      "num_rounds": 20,
+      "local_epochs": 5,
+      "fraction_fit": 1.0,
+      "partition": "engine",
+      "dirichlet_alpha": null,
+      "n_rul_bins": 10,
+      "min_client_windows": 256,
+      "max_partition_attempts": 100
+    },
+    "centralized": {
+      "epochs": null,
+      "select_every": null,
+      "early_stopping": false,
+      "patience": 10,
+      "min_delta": 0.0001,
+      "lr_plateau": false,
+      "max_epochs_es": 50
+    }
+  },
+
+  "seeds": {
+    "primary": [42, 123, 2026, 3407, 9001],
+    "fallback": [42, 123, 2026]
+  },
+
+  "experiments": {
+    "fd002_centralized": {
+      "description": "FD002 alone (234 training / 26 validation engines, 259 test engines), pooled LSTM, same budget and checkpoint rule as FD001 (100 epochs, candidate every 5).",
+      "method": "centralized",
+      "suites": ["fd002_baseline", "all_revision"]
+    },
+    "fd002_fedavg_engine": {
+      "description": "FD002 alone, FedAvg K=5 with whole-engine ownership (random engine assignment). All clients see all six operating conditions in similar proportions.",
+      "method": "fedavg",
+      "suites": ["fd002_baseline", "all_revision"]
+    },
+    "fd002_local_engine": {
+      "description": "FD002 alone, local-only counterpart of fd002_fedavg_engine (same partition per seed).",
+      "method": "local",
+      "suites": ["fd002_baseline", "all_revision"]
+    },
+    "regime_centralized": {
+      "description": "FD001+FD002 pooled reference: 90 FD001 + 90 FD002 training engines (FD002 engines drawn once with a fixed seed from its 234 non-validation engines; the remaining 144 are unused), 10 + 26 validation engines, 100 + 259 test engines.",
+      "method": "centralized",
+      "overrides": {"data": {"dataset_id": "FD001+FD002", "subsets": ["FD001", "FD002"], "train_engines_per_subset": {"FD002": 90}}},
+      "suites": ["heterogeneity", "operating_condition", "all_revision"]
+    },
+    "regime_fedavg": {
+      "description": "FD001+FD002, FedAvg K=6, whole-engine ownership with 30 engines per client. regime_purity = fraction of a client's engines drawn from its dominant subset (3 clients FD001-dominant, 3 FD002-dominant): 0.5 = every client mixes both regimes (no regime skew), 1.0 = each client operates in one regime only. Engine ownership and engines per client are identical across purity levels.",
+      "method": "fedavg",
+      "overrides": {"data": {"dataset_id": "FD001+FD002", "subsets": ["FD001", "FD002"], "train_engines_per_subset": {"FD002": 90}},
+                    "fed": {"num_clients": 6, "partition": "regime_engine", "regime_purity": 0.5}},
+      "grid": {"fed.regime_purity": [0.5, 0.8, 1.0]},
+      "suites": ["heterogeneity", "operating_condition", "all_revision"]
+    },
+    "regime_local": {
+      "description": "FD001+FD002 local-only counterpart of regime_fedavg (same partition per seed and purity).",
+      "method": "local",
+      "overrides": {"data": {"dataset_id": "FD001+FD002", "subsets": ["FD001", "FD002"], "train_engines_per_subset": {"FD002": 90}},
+                    "fed": {"num_clients": 6, "partition": "regime_engine", "regime_purity": 0.5}},
+      "grid": {"fed.regime_purity": [0.5, 0.8, 1.0]},
+      "suites": ["heterogeneity", "operating_condition", "all_revision"]
+    }
+  }
+}

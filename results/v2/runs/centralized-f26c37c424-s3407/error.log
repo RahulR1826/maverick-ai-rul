@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

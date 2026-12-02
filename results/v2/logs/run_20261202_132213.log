@@ -1,0 +1,3 @@
+2026-12-02 13:22:13 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning'] | experiments: [] | 36 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_132213.log
+2026-12-02 13:22:13 | INFO    | [1/36]
+2026-12-02 13:22:13 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5c3d679470-s123.prev_20261202_132213

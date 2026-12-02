@@ -1,0 +1,557 @@
+2026-12-02 19:04:28 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning'] | experiments: [] | 108 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_190428.log
+2026-12-02 19:04:28 | INFO    | [1/108]
+2026-12-02 19:04:28 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5c3d679470-s2026.prev_20261202_190428
+2026-12-02 19:04:32 | INFO    | RUN centralized-5c3d679470-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=constant | seed=2026
+2026-12-02 19:04:36 | INFO    |     epoch   1/100 loss= 5614.211 val_rmse=65.853
+2026-12-02 19:04:42 | INFO    |     epoch   5/100 loss=  658.172 val_rmse=23.230
+2026-12-02 19:04:49 | INFO    |     epoch  10/100 loss=  265.119 val_rmse=18.308
+2026-12-02 19:04:57 | INFO    |     epoch  15/100 loss=  212.638 val_rmse=14.396
+2026-12-02 19:05:05 | INFO    |     epoch  20/100 loss=  196.304 val_rmse=13.737
+2026-12-02 19:05:13 | INFO    |     epoch  25/100 loss=  182.486 val_rmse=13.644
+2026-12-02 19:05:23 | INFO    |     epoch  30/100 loss=  177.861 val_rmse=13.665
+2026-12-02 19:05:32 | INFO    |     epoch  35/100 loss=  167.309 val_rmse=12.591
+2026-12-02 19:05:41 | INFO    |     epoch  40/100 loss=  156.611 val_rmse=13.492
+2026-12-02 19:05:49 | INFO    |     epoch  45/100 loss=  148.923 val_rmse=13.001
+2026-12-02 19:05:57 | INFO    |     epoch  50/100 loss=  137.171 val_rmse=13.353
+2026-12-02 19:06:04 | INFO    |     epoch  55/100 loss=  131.282 val_rmse=14.200
+2026-12-02 19:06:12 | INFO    |     epoch  60/100 loss=  118.724 val_rmse=14.841
+2026-12-02 19:06:22 | INFO    |     epoch  65/100 loss=  110.349 val_rmse=16.650
+2026-12-02 19:06:31 | INFO    |     epoch  70/100 loss=   97.712 val_rmse=14.866
+2026-12-02 19:06:41 | INFO    |     epoch  75/100 loss=   94.134 val_rmse=15.379
+2026-12-02 19:06:51 | INFO    |     epoch  80/100 loss=   86.125 val_rmse=15.183
+2026-12-02 19:07:01 | INFO    |     epoch  85/100 loss=   73.700 val_rmse=15.284
+2026-12-02 19:07:09 | INFO    |     epoch  90/100 loss=   67.648 val_rmse=15.948
+2026-12-02 19:07:18 | INFO    |     epoch  95/100 loss=   64.139 val_rmse=16.334
+2026-12-02 19:07:26 | INFO    |     epoch 100/100 loss=   60.542 val_rmse=16.226
+2026-12-02 19:07:26 | INFO    | DONE centralized-5c3d679470-s2026 | validation-only run | best val RMSE=12.591
+2026-12-02 19:07:26 | INFO    | [2/108]
+2026-12-02 19:07:26 | INFO    | SKIP centralized-5c3d679470-s42 (complete)
+2026-12-02 19:07:26 | INFO    | [3/108]
+2026-12-02 19:07:26 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5c3d679470-s3407.prev_20261202_190726
+2026-12-02 19:07:27 | INFO    | RUN centralized-5c3d679470-s3407 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=constant | seed=3407
+2026-12-02 19:07:29 | INFO    |     epoch   1/100 loss= 5420.139 val_rmse=64.128
+2026-12-02 19:07:35 | INFO    |     epoch   5/100 loss=  575.206 val_rmse=21.619
+2026-12-02 19:07:43 | INFO    |     epoch  10/100 loss=  267.807 val_rmse=14.389
+2026-12-02 19:07:51 | INFO    |     epoch  15/100 loss=  208.677 val_rmse=13.785
+2026-12-02 19:07:57 | INFO    |     epoch  20/100 loss=  199.162 val_rmse=13.510
+2026-12-02 19:08:05 | INFO    |     epoch  25/100 loss=  187.421 val_rmse=13.539
+2026-12-02 19:08:12 | INFO    |     epoch  30/100 loss=  178.517 val_rmse=13.677
+2026-12-02 19:08:19 | INFO    |     epoch  35/100 loss=  170.431 val_rmse=12.826
+2026-12-02 19:08:25 | INFO    |     epoch  40/100 loss=  159.243 val_rmse=13.407
+2026-12-02 19:08:32 | INFO    |     epoch  45/100 loss=  152.845 val_rmse=14.134
+2026-12-02 19:08:39 | INFO    |     epoch  50/100 loss=  139.286 val_rmse=13.986
+2026-12-02 19:08:46 | INFO    |     epoch  55/100 loss=  128.527 val_rmse=14.400
+2026-12-02 19:08:52 | INFO    |     epoch  60/100 loss=  120.109 val_rmse=15.606
+2026-12-02 19:08:58 | INFO    |     epoch  65/100 loss=  114.884 val_rmse=16.130
+2026-12-02 19:09:05 | INFO    |     epoch  70/100 loss=  100.569 val_rmse=15.504
+2026-12-02 19:09:11 | INFO    |     epoch  75/100 loss=   96.224 val_rmse=15.230
+2026-12-02 19:09:18 | INFO    |     epoch  80/100 loss=   85.543 val_rmse=16.687
+2026-12-02 19:09:24 | INFO    |     epoch  85/100 loss=   79.492 val_rmse=15.000
+2026-12-02 19:09:31 | INFO    |     epoch  90/100 loss=   74.273 val_rmse=15.942
+2026-12-02 19:09:37 | INFO    |     epoch  95/100 loss=   66.967 val_rmse=17.156
+2026-12-02 19:09:44 | INFO    |     epoch 100/100 loss=   62.911 val_rmse=16.574
+2026-12-02 19:09:44 | INFO    | DONE centralized-5c3d679470-s3407 | validation-only run | best val RMSE=12.826
+2026-12-02 19:09:44 | INFO    | [4/108]
+2026-12-02 19:09:44 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-cccd52e602-s2026.prev_20261202_190944
+2026-12-02 19:09:44 | INFO    | RUN centralized-cccd52e602-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=cosine | seed=2026
+2026-12-02 19:09:46 | INFO    |     epoch   1/100 loss= 5614.211 val_rmse=65.853
+2026-12-02 19:09:53 | INFO    |     epoch   5/100 loss=  658.627 val_rmse=22.567
+2026-12-02 19:10:01 | INFO    |     epoch  10/100 loss=  255.207 val_rmse=16.017
+2026-12-02 19:10:09 | INFO    |     epoch  15/100 loss=  219.957 val_rmse=12.943
+2026-12-02 19:10:16 | INFO    |     epoch  20/100 loss=  195.004 val_rmse=13.656
+2026-12-02 19:10:25 | INFO    |     epoch  25/100 loss=  186.055 val_rmse=13.107
+2026-12-02 19:10:34 | INFO    |     epoch  30/100 loss=  178.206 val_rmse=12.805
+2026-12-02 19:10:42 | INFO    |     epoch  35/100 loss=  168.165 val_rmse=13.141
+2026-12-02 19:10:49 | INFO    |     epoch  40/100 loss=  157.692 val_rmse=13.775
+2026-12-02 19:10:57 | INFO    |     epoch  45/100 loss=  150.540 val_rmse=13.458
+2026-12-02 19:11:06 | INFO    |     epoch  50/100 loss=  138.990 val_rmse=13.196
+2026-12-02 19:11:14 | INFO    |     epoch  55/100 loss=  129.283 val_rmse=13.741
+2026-12-02 19:11:21 | INFO    |     epoch  60/100 loss=  121.528 val_rmse=13.727
+2026-12-02 19:11:30 | INFO    |     epoch  65/100 loss=  112.855 val_rmse=14.490
+2026-12-02 19:11:37 | INFO    |     epoch  70/100 loss=  104.148 val_rmse=14.502
+2026-12-02 19:11:45 | INFO    |     epoch  75/100 loss=   98.714 val_rmse=14.253
+2026-12-02 19:11:53 | INFO    |     epoch  80/100 loss=   94.368 val_rmse=14.491
+2026-12-02 19:12:01 | INFO    |     epoch  85/100 loss=   89.797 val_rmse=14.870
+2026-12-02 19:12:09 | INFO    |     epoch  90/100 loss=   88.913 val_rmse=14.778
+2026-12-02 19:12:17 | INFO    |     epoch  95/100 loss=   87.524 val_rmse=14.925
+2026-12-02 19:12:26 | INFO    |     epoch 100/100 loss=   86.992 val_rmse=14.898
+2026-12-02 19:12:26 | INFO    | DONE centralized-cccd52e602-s2026 | validation-only run | best val RMSE=12.805
+2026-12-02 19:12:26 | INFO    | [5/108]
+2026-12-02 19:12:26 | INFO    | SKIP centralized-cccd52e602-s42 (complete)
+2026-12-02 19:12:26 | INFO    | [6/108]
+2026-12-02 19:12:26 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-cccd52e602-s3407.prev_20261202_191226
+2026-12-02 19:12:26 | INFO    | RUN centralized-cccd52e602-s3407 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=cosine | seed=3407
+2026-12-02 19:12:27 | INFO    |     epoch   1/100 loss= 5420.139 val_rmse=64.128
+2026-12-02 19:12:34 | INFO    |     epoch   5/100 loss=  537.972 val_rmse=22.728
+2026-12-02 19:12:41 | INFO    |     epoch  10/100 loss=  278.606 val_rmse=15.292
+2026-12-02 19:12:49 | INFO    |     epoch  15/100 loss=  222.847 val_rmse=17.285
+2026-12-02 19:12:57 | INFO    |     epoch  20/100 loss=  194.253 val_rmse=13.361
+2026-12-02 19:13:05 | INFO    |     epoch  25/100 loss=  185.301 val_rmse=13.502
+2026-12-02 19:13:12 | INFO    |     epoch  30/100 loss=  177.826 val_rmse=13.538
+2026-12-02 19:13:20 | INFO    |     epoch  35/100 loss=  169.263 val_rmse=12.665
+2026-12-02 19:13:28 | INFO    |     epoch  40/100 loss=  159.901 val_rmse=13.326
+2026-12-02 19:13:35 | INFO    |     epoch  45/100 loss=  145.456 val_rmse=13.982
+2026-12-02 19:13:43 | INFO    |     epoch  50/100 loss=  132.998 val_rmse=13.477
+2026-12-02 19:13:50 | INFO    |     epoch  55/100 loss=  124.697 val_rmse=14.103
+2026-12-02 19:13:58 | INFO    |     epoch  60/100 loss=  118.215 val_rmse=14.491
+2026-12-02 19:14:05 | INFO    |     epoch  65/100 loss=  109.979 val_rmse=14.839
+2026-12-02 19:14:13 | INFO    |     epoch  70/100 loss=  102.853 val_rmse=15.287
+2026-12-02 19:14:21 | INFO    |     epoch  75/100 loss=   99.246 val_rmse=15.114
+2026-12-02 19:14:29 | INFO    |     epoch  80/100 loss=   94.367 val_rmse=15.021
+2026-12-02 19:14:36 | INFO    |     epoch  85/100 loss=   91.212 val_rmse=15.585
+2026-12-02 19:14:44 | INFO    |     epoch  90/100 loss=   89.217 val_rmse=15.375
+2026-12-02 19:14:51 | INFO    |     epoch  95/100 loss=   87.091 val_rmse=15.470
+2026-12-02 19:14:59 | INFO    |     epoch 100/100 loss=   87.067 val_rmse=15.346
+2026-12-02 19:14:59 | INFO    | DONE centralized-cccd52e602-s3407 | validation-only run | best val RMSE=12.665
+2026-12-02 19:14:59 | INFO    | [7/108]
+2026-12-02 19:14:59 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-f26c37c424-s2026.prev_20261202_191459
+2026-12-02 19:14:59 | INFO    | RUN centralized-f26c37c424-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=256,lr_schedule=constant | seed=2026
+2026-12-02 19:15:00 | INFO    |     epoch   1/100 loss= 6764.373 val_rmse=79.609
+2026-12-02 19:15:04 | INFO    |     epoch   5/100 loss= 1756.543 val_rmse=42.393
+2026-12-02 19:15:10 | INFO    |     epoch  10/100 loss=  578.855 val_rmse=28.127
+2026-12-02 19:15:15 | INFO    |     epoch  15/100 loss=  311.386 val_rmse=17.540
+2026-12-02 19:15:21 | INFO    |     epoch  20/100 loss=  252.020 val_rmse=19.086
+2026-12-02 19:15:27 | INFO    |     epoch  25/100 loss=  226.971 val_rmse=13.507
+2026-12-02 19:15:32 | INFO    |     epoch  30/100 loss=  216.257 val_rmse=13.654
+2026-12-02 19:15:38 | INFO    |     epoch  35/100 loss=  202.754 val_rmse=13.307
+2026-12-02 19:15:43 | INFO    |     epoch  40/100 loss=  194.877 val_rmse=13.553
+2026-12-02 19:15:49 | INFO    |     epoch  45/100 loss=  186.436 val_rmse=13.320
+2026-12-02 19:15:54 | INFO    |     epoch  50/100 loss=  177.417 val_rmse=13.401
+2026-12-02 19:16:00 | INFO    |     epoch  55/100 loss=  168.192 val_rmse=13.122
+2026-12-02 19:16:05 | INFO    |     epoch  60/100 loss=  164.463 val_rmse=13.047
+2026-12-02 19:16:11 | INFO    |     epoch  65/100 loss=  164.834 val_rmse=13.673
+2026-12-02 19:16:16 | INFO    |     epoch  70/100 loss=  150.436 val_rmse=14.057
+2026-12-02 19:16:22 | INFO    |     epoch  75/100 loss=  144.681 val_rmse=13.866
+2026-12-02 19:16:27 | INFO    |     epoch  80/100 loss=  139.826 val_rmse=13.588
+2026-12-02 19:16:33 | INFO    |     epoch  85/100 loss=  126.592 val_rmse=14.293
+2026-12-02 19:16:38 | INFO    |     epoch  90/100 loss=  120.567 val_rmse=15.258
+2026-12-02 19:16:44 | INFO    |     epoch  95/100 loss=  111.967 val_rmse=15.231
+2026-12-02 19:16:49 | INFO    |     epoch 100/100 loss=  110.066 val_rmse=14.921
+2026-12-02 19:16:49 | INFO    | DONE centralized-f26c37c424-s2026 | validation-only run | best val RMSE=13.047
+2026-12-02 19:16:49 | INFO    | [8/108]
+2026-12-02 19:16:49 | INFO    | SKIP centralized-f26c37c424-s42 (complete)
+2026-12-02 19:16:49 | INFO    | [9/108]
+2026-12-02 19:16:49 | INFO    | SKIP centralized-f26c37c424-s3407 (complete)
+2026-12-02 19:16:49 | INFO    | [10/108]
+2026-12-02 19:16:49 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-26eddaf402-s2026.prev_20261202_191649
+2026-12-02 19:16:49 | INFO    | RUN centralized-26eddaf402-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=256,lr_schedule=cosine | seed=2026
+2026-12-02 19:16:50 | INFO    |     epoch   1/100 loss= 6764.373 val_rmse=79.609
+2026-12-02 19:16:55 | INFO    |     epoch   5/100 loss= 1756.716 val_rmse=42.390
+2026-12-02 19:17:00 | INFO    |     epoch  10/100 loss=  537.056 val_rmse=24.153
+2026-12-02 19:17:06 | INFO    |     epoch  15/100 loss=  329.851 val_rmse=16.448
+2026-12-02 19:17:11 | INFO    |     epoch  20/100 loss=  253.250 val_rmse=14.975
+2026-12-02 19:17:17 | INFO    |     epoch  25/100 loss=  231.020 val_rmse=15.327
+2026-12-02 19:17:22 | INFO    |     epoch  30/100 loss=  216.743 val_rmse=15.809
+2026-12-02 19:17:28 | INFO    |     epoch  35/100 loss=  195.226 val_rmse=14.172
+2026-12-02 19:17:33 | INFO    |     epoch  40/100 loss=  188.079 val_rmse=14.008
+2026-12-02 19:17:39 | INFO    |     epoch  45/100 loss=  174.011 val_rmse=13.828
+2026-12-02 19:17:44 | INFO    |     epoch  50/100 loss=  164.763 val_rmse=13.852
+2026-12-02 19:17:50 | INFO    |     epoch  55/100 loss=  157.547 val_rmse=13.967
+2026-12-02 19:17:56 | INFO    |     epoch  60/100 loss=  152.038 val_rmse=13.585
+2026-12-02 19:18:01 | INFO    |     epoch  65/100 loss=  148.013 val_rmse=14.077
+2026-12-02 19:18:07 | INFO    |     epoch  70/100 loss=  143.259 val_rmse=13.849
+2026-12-02 19:18:12 | INFO    |     epoch  75/100 loss=  137.907 val_rmse=13.972
+2026-12-02 19:18:18 | INFO    |     epoch  80/100 loss=  132.989 val_rmse=14.444
+2026-12-02 19:18:23 | INFO    |     epoch  85/100 loss=  129.431 val_rmse=14.272
+2026-12-02 19:18:29 | INFO    |     epoch  90/100 loss=  127.046 val_rmse=14.336
+2026-12-02 19:18:34 | INFO    |     epoch  95/100 loss=  126.524 val_rmse=14.285
+2026-12-02 19:18:40 | INFO    |     epoch 100/100 loss=  127.941 val_rmse=14.296
+2026-12-02 19:18:40 | INFO    | DONE centralized-26eddaf402-s2026 | validation-only run | best val RMSE=13.585
+2026-12-02 19:18:40 | INFO    | [11/108]
+2026-12-02 19:18:40 | INFO    | SKIP centralized-26eddaf402-s42 (complete)
+2026-12-02 19:18:40 | INFO    | [12/108]
+2026-12-02 19:18:40 | INFO    | SKIP centralized-26eddaf402-s3407 (complete)
+2026-12-02 19:18:40 | INFO    | [13/108]
+2026-12-02 19:18:40 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-d2d13ba4e6-s2026.prev_20261202_191840
+2026-12-02 19:18:40 | INFO    | RUN centralized-d2d13ba4e6-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=128,lr_schedule=constant | seed=2026
+2026-12-02 19:18:42 | INFO    |     epoch   1/100 loss= 5615.410 val_rmse=65.876
+2026-12-02 19:18:49 | INFO    |     epoch   5/100 loss=  566.729 val_rmse=21.128
+2026-12-02 19:18:57 | INFO    |     epoch  10/100 loss=  257.113 val_rmse=20.370
+2026-12-02 19:19:05 | INFO    |     epoch  15/100 loss=  223.683 val_rmse=13.940
+2026-12-02 19:19:13 | INFO    |     epoch  20/100 loss=  208.984 val_rmse=13.684
+2026-12-02 19:19:22 | INFO    |     epoch  25/100 loss=  195.128 val_rmse=13.014
+2026-12-02 19:19:30 | INFO    |     epoch  30/100 loss=  198.868 val_rmse=13.006
+2026-12-02 19:19:38 | INFO    |     epoch  35/100 loss=  188.287 val_rmse=14.011
+2026-12-02 19:19:46 | INFO    |     epoch  40/100 loss=  181.145 val_rmse=13.008
+2026-12-02 19:19:54 | INFO    |     epoch  45/100 loss=  174.390 val_rmse=12.985
+2026-12-02 19:20:02 | INFO    |     epoch  50/100 loss=  167.795 val_rmse=12.619
+2026-12-02 19:20:10 | INFO    |     epoch  55/100 loss=  162.980 val_rmse=13.708
+2026-12-02 19:20:19 | INFO    |     epoch  60/100 loss=  157.269 val_rmse=16.718
+2026-12-02 19:20:27 | INFO    |     epoch  65/100 loss=  148.981 val_rmse=13.312
+2026-12-02 19:20:35 | INFO    |     epoch  70/100 loss=  142.419 val_rmse=13.534
+2026-12-02 19:20:43 | INFO    |     epoch  75/100 loss=  140.458 val_rmse=13.639
+2026-12-02 19:20:51 | INFO    |     epoch  80/100 loss=  136.334 val_rmse=13.445
+2026-12-02 19:21:00 | INFO    |     epoch  85/100 loss=  129.789 val_rmse=14.427
+2026-12-02 19:21:08 | INFO    |     epoch  90/100 loss=  122.625 val_rmse=14.573
+2026-12-02 19:21:17 | INFO    |     epoch  95/100 loss=  122.020 val_rmse=15.663
+2026-12-02 19:21:25 | INFO    |     epoch 100/100 loss=  114.405 val_rmse=14.665
+2026-12-02 19:21:25 | INFO    | DONE centralized-d2d13ba4e6-s2026 | validation-only run | best val RMSE=12.619
+2026-12-02 19:21:25 | INFO    | [14/108]
+2026-12-02 19:21:25 | INFO    | SKIP centralized-d2d13ba4e6-s42 (complete)
+2026-12-02 19:21:25 | INFO    | [15/108]
+2026-12-02 19:21:25 | INFO    | SKIP centralized-d2d13ba4e6-s3407 (complete)
+2026-12-02 19:21:25 | INFO    | [16/108]
+2026-12-02 19:21:25 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-af7bf76487-s2026.prev_20261202_192125
+2026-12-02 19:21:26 | INFO    | RUN centralized-af7bf76487-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=128,lr_schedule=cosine | seed=2026
+2026-12-02 19:21:27 | INFO    |     epoch   1/100 loss= 5615.410 val_rmse=65.876
+2026-12-02 19:21:33 | INFO    |     epoch   5/100 loss=  621.770 val_rmse=22.851
+2026-12-02 19:21:42 | INFO    |     epoch  10/100 loss=  260.362 val_rmse=14.490
+2026-12-02 19:21:50 | INFO    |     epoch  15/100 loss=  228.508 val_rmse=14.241
+2026-12-02 19:21:57 | INFO    |     epoch  20/100 loss=  212.950 val_rmse=13.207
+2026-12-02 19:22:06 | INFO    |     epoch  25/100 loss=  200.637 val_rmse=12.971
+2026-12-02 19:22:14 | INFO    |     epoch  30/100 loss=  190.046 val_rmse=13.240
+2026-12-02 19:22:22 | INFO    |     epoch  35/100 loss=  181.751 val_rmse=13.643
+2026-12-02 19:22:30 | INFO    |     epoch  40/100 loss=  173.123 val_rmse=13.034
+2026-12-02 19:22:37 | INFO    |     epoch  45/100 loss=  167.045 val_rmse=12.826
+2026-12-02 19:22:45 | INFO    |     epoch  50/100 loss=  162.710 val_rmse=13.256
+2026-12-02 19:22:53 | INFO    |     epoch  55/100 loss=  154.351 val_rmse=12.782
+2026-12-02 19:23:00 | INFO    |     epoch  60/100 loss=  149.426 val_rmse=13.283
+2026-12-02 19:23:08 | INFO    |     epoch  65/100 loss=  142.945 val_rmse=13.654
+2026-12-02 19:23:15 | INFO    |     epoch  70/100 loss=  136.636 val_rmse=13.427
+2026-12-02 19:23:22 | INFO    |     epoch  75/100 loss=  133.562 val_rmse=13.701
+2026-12-02 19:23:30 | INFO    |     epoch  80/100 loss=  130.373 val_rmse=14.009
+2026-12-02 19:23:38 | INFO    |     epoch  85/100 loss=  127.191 val_rmse=14.019
+2026-12-02 19:23:45 | INFO    |     epoch  90/100 loss=  125.630 val_rmse=14.121
+2026-12-02 19:23:53 | INFO    |     epoch  95/100 loss=  124.120 val_rmse=14.024
+2026-12-02 19:24:00 | INFO    |     epoch 100/100 loss=  124.160 val_rmse=14.036
+2026-12-02 19:24:00 | INFO    | DONE centralized-af7bf76487-s2026 | validation-only run | best val RMSE=12.782
+2026-12-02 19:24:00 | INFO    | [17/108]
+2026-12-02 19:24:00 | INFO    | SKIP centralized-af7bf76487-s42 (complete)
+2026-12-02 19:24:00 | INFO    | [18/108]
+2026-12-02 19:24:00 | INFO    | SKIP centralized-af7bf76487-s3407 (complete)
+2026-12-02 19:24:00 | INFO    | [19/108]
+2026-12-02 19:24:00 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-dbdfd14ce1-s2026.prev_20261202_192400
+2026-12-02 19:24:00 | INFO    | RUN centralized-dbdfd14ce1-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=256,lr_schedule=constant | seed=2026
+2026-12-02 19:24:01 | INFO    |     epoch   1/100 loss= 6765.267 val_rmse=79.625
+2026-12-02 19:24:05 | INFO    |     epoch   5/100 loss= 1752.797 val_rmse=42.052
+2026-12-02 19:24:10 | INFO    |     epoch  10/100 loss=  487.546 val_rmse=27.417
+2026-12-02 19:24:15 | INFO    |     epoch  15/100 loss=  280.843 val_rmse=15.149
+2026-12-02 19:24:21 | INFO    |     epoch  20/100 loss=  233.965 val_rmse=14.473
+2026-12-02 19:24:26 | INFO    |     epoch  25/100 loss=  216.223 val_rmse=13.559
+2026-12-02 19:24:31 | INFO    |     epoch  30/100 loss=  203.627 val_rmse=13.773
+2026-12-02 19:24:36 | INFO    |     epoch  35/100 loss=  204.545 val_rmse=13.334
+2026-12-02 19:24:41 | INFO    |     epoch  40/100 loss=  194.354 val_rmse=14.275
+2026-12-02 19:24:47 | INFO    |     epoch  45/100 loss=  182.917 val_rmse=13.172
+2026-12-02 19:24:52 | INFO    |     epoch  50/100 loss=  175.008 val_rmse=13.073
+2026-12-02 19:24:57 | INFO    |     epoch  55/100 loss=  176.501 val_rmse=12.878
+2026-12-02 19:25:02 | INFO    |     epoch  60/100 loss=  168.909 val_rmse=12.681
+2026-12-02 19:25:07 | INFO    |     epoch  65/100 loss=  174.028 val_rmse=13.719
+2026-12-02 19:25:13 | INFO    |     epoch  70/100 loss=  160.543 val_rmse=13.811
+2026-12-02 19:25:18 | INFO    |     epoch  75/100 loss=  163.896 val_rmse=13.948
+2026-12-02 19:25:23 | INFO    |     epoch  80/100 loss=  155.782 val_rmse=14.622
+2026-12-02 19:25:28 | INFO    |     epoch  85/100 loss=  147.772 val_rmse=13.987
+2026-12-02 19:25:34 | INFO    |     epoch  90/100 loss=  143.044 val_rmse=14.402
+2026-12-02 19:25:39 | INFO    |     epoch  95/100 loss=  139.502 val_rmse=15.172
+2026-12-02 19:25:44 | INFO    |     epoch 100/100 loss=  135.376 val_rmse=13.322
+2026-12-02 19:25:44 | INFO    | DONE centralized-dbdfd14ce1-s2026 | validation-only run | best val RMSE=12.681
+2026-12-02 19:25:44 | INFO    | [20/108]
+2026-12-02 19:25:44 | INFO    | SKIP centralized-dbdfd14ce1-s42 (complete)
+2026-12-02 19:25:44 | INFO    | [21/108]
+2026-12-02 19:25:44 | INFO    | SKIP centralized-dbdfd14ce1-s3407 (complete)
+2026-12-02 19:25:44 | INFO    | [22/108]
+2026-12-02 19:25:44 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-fef2048168-s2026.prev_20261202_192544
+2026-12-02 19:25:44 | INFO    | RUN centralized-fef2048168-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=256,lr_schedule=cosine | seed=2026
+2026-12-02 19:25:45 | INFO    |     epoch   1/100 loss= 6765.267 val_rmse=79.625
+2026-12-02 19:25:49 | INFO    |     epoch   5/100 loss= 1753.306 val_rmse=41.740
+2026-12-02 19:25:55 | INFO    |     epoch  10/100 loss=  500.363 val_rmse=29.161
+2026-12-02 19:26:00 | INFO    |     epoch  15/100 loss=  298.709 val_rmse=15.997
+2026-12-02 19:26:05 | INFO    |     epoch  20/100 loss=  244.371 val_rmse=14.064
+2026-12-02 19:26:10 | INFO    |     epoch  25/100 loss=  219.915 val_rmse=14.641
+2026-12-02 19:26:15 | INFO    |     epoch  30/100 loss=  216.503 val_rmse=13.544
+2026-12-02 19:26:21 | INFO    |     epoch  35/100 loss=  197.716 val_rmse=13.370
+2026-12-02 19:26:26 | INFO    |     epoch  40/100 loss=  194.801 val_rmse=13.173
+2026-12-02 19:26:31 | INFO    |     epoch  45/100 loss=  185.170 val_rmse=13.797
+2026-12-02 19:26:36 | INFO    |     epoch  50/100 loss=  178.788 val_rmse=13.363
+2026-12-02 19:26:42 | INFO    |     epoch  55/100 loss=  169.882 val_rmse=13.354
+2026-12-02 19:26:47 | INFO    |     epoch  60/100 loss=  167.329 val_rmse=13.156
+2026-12-02 19:26:52 | INFO    |     epoch  65/100 loss=  162.955 val_rmse=13.168
+2026-12-02 19:26:57 | INFO    |     epoch  70/100 loss=  157.289 val_rmse=13.488
+2026-12-02 19:27:02 | INFO    |     epoch  75/100 loss=  155.112 val_rmse=13.321
+2026-12-02 19:27:08 | INFO    |     epoch  80/100 loss=  150.722 val_rmse=13.193
+2026-12-02 19:27:13 | INFO    |     epoch  85/100 loss=  147.135 val_rmse=13.428
+2026-12-02 19:27:18 | INFO    |     epoch  90/100 loss=  145.175 val_rmse=13.456
+2026-12-02 19:27:23 | INFO    |     epoch  95/100 loss=  143.912 val_rmse=13.401
+2026-12-02 19:27:28 | INFO    |     epoch 100/100 loss=  146.373 val_rmse=13.409
+2026-12-02 19:27:28 | INFO    | DONE centralized-fef2048168-s2026 | validation-only run | best val RMSE=13.156
+2026-12-02 19:27:28 | INFO    | [23/108]
+2026-12-02 19:27:28 | INFO    | SKIP centralized-fef2048168-s42 (complete)
+2026-12-02 19:27:28 | INFO    | [24/108]
+2026-12-02 19:27:28 | INFO    | SKIP centralized-fef2048168-s3407 (complete)
+2026-12-02 19:27:28 | INFO    | [25/108]
+2026-12-02 19:27:28 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-63a7f0e7c1-s2026.prev_20261202_192728
+2026-12-02 19:27:29 | INFO    | RUN centralized-63a7f0e7c1-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=128,lr_schedule=constant | seed=2026
+2026-12-02 19:27:30 | INFO    |     epoch   1/100 loss= 5631.489 val_rmse=66.104
+2026-12-02 19:27:36 | INFO    |     epoch   5/100 loss=  490.208 val_rmse=19.503
+2026-12-02 19:27:44 | INFO    |     epoch  10/100 loss=  272.562 val_rmse=19.059
+2026-12-02 19:27:51 | INFO    |     epoch  15/100 loss=  250.430 val_rmse=14.216
+2026-12-02 19:27:59 | INFO    |     epoch  20/100 loss=  230.212 val_rmse=13.927
+2026-12-02 19:28:07 | INFO    |     epoch  25/100 loss=  222.045 val_rmse=14.113
+2026-12-02 19:28:14 | INFO    |     epoch  30/100 loss=  223.554 val_rmse=14.500
+2026-12-02 19:28:22 | INFO    |     epoch  35/100 loss=  214.652 val_rmse=14.088
+2026-12-02 19:28:30 | INFO    |     epoch  40/100 loss=  220.576 val_rmse=14.134
+2026-12-02 19:28:38 | INFO    |     epoch  45/100 loss=  214.175 val_rmse=14.306
+2026-12-02 19:28:45 | INFO    |     epoch  50/100 loss=  215.833 val_rmse=15.201
+2026-12-02 19:28:53 | INFO    |     epoch  55/100 loss=  201.055 val_rmse=13.754
+2026-12-02 19:29:01 | INFO    |     epoch  60/100 loss=  213.331 val_rmse=17.200
+2026-12-02 19:29:08 | INFO    |     epoch  65/100 loss=  206.606 val_rmse=14.205
+2026-12-02 19:29:16 | INFO    |     epoch  70/100 loss=  203.284 val_rmse=13.629
+2026-12-02 19:29:24 | INFO    |     epoch  75/100 loss=  201.938 val_rmse=13.908
+2026-12-02 19:29:31 | INFO    |     epoch  80/100 loss=  200.892 val_rmse=14.174
+2026-12-02 19:29:39 | INFO    |     epoch  85/100 loss=  196.123 val_rmse=14.035
+2026-12-02 19:29:47 | INFO    |     epoch  90/100 loss=  194.378 val_rmse=14.642
+2026-12-02 19:29:55 | INFO    |     epoch  95/100 loss=  197.950 val_rmse=14.840
+2026-12-02 19:30:02 | INFO    |     epoch 100/100 loss=  187.902 val_rmse=13.475
+2026-12-02 19:30:02 | INFO    | DONE centralized-63a7f0e7c1-s2026 | validation-only run | best val RMSE=13.475
+2026-12-02 19:30:02 | INFO    | [26/108]
+2026-12-02 19:30:02 | INFO    | SKIP centralized-63a7f0e7c1-s42 (complete)
+2026-12-02 19:30:02 | INFO    | [27/108]
+2026-12-02 19:30:02 | INFO    | SKIP centralized-63a7f0e7c1-s3407 (complete)
+2026-12-02 19:30:02 | INFO    | [28/108]
+2026-12-02 19:30:02 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-6d9aef7c53-s2026.prev_20261202_193002
+2026-12-02 19:30:02 | INFO    | RUN centralized-6d9aef7c53-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=128,lr_schedule=cosine | seed=2026
+2026-12-02 19:30:04 | INFO    |     epoch   1/100 loss= 5631.489 val_rmse=66.104
+2026-12-02 19:30:10 | INFO    |     epoch   5/100 loss=  488.583 val_rmse=19.325
+2026-12-02 19:30:18 | INFO    |     epoch  10/100 loss=  270.250 val_rmse=19.676
+2026-12-02 19:30:25 | INFO    |     epoch  15/100 loss=  254.246 val_rmse=15.585
+2026-12-02 19:30:33 | INFO    |     epoch  20/100 loss=  236.959 val_rmse=14.147
+2026-12-02 19:30:41 | INFO    |     epoch  25/100 loss=  222.724 val_rmse=14.644
+2026-12-02 19:30:48 | INFO    |     epoch  30/100 loss=  220.075 val_rmse=16.056
+2026-12-02 19:30:56 | INFO    |     epoch  35/100 loss=  213.131 val_rmse=14.852
+2026-12-02 19:31:03 | INFO    |     epoch  40/100 loss=  213.184 val_rmse=13.950
+2026-12-02 19:31:10 | INFO    |     epoch  45/100 loss=  208.458 val_rmse=13.934
+2026-12-02 19:31:17 | INFO    |     epoch  50/100 loss=  205.671 val_rmse=14.433
+2026-12-02 19:31:24 | INFO    |     epoch  55/100 loss=  199.322 val_rmse=13.877
+2026-12-02 19:31:31 | INFO    |     epoch  60/100 loss=  198.955 val_rmse=14.482
+2026-12-02 19:31:38 | INFO    |     epoch  65/100 loss=  194.265 val_rmse=14.060
+2026-12-02 19:31:45 | INFO    |     epoch  70/100 loss=  193.793 val_rmse=13.590
+2026-12-02 19:31:52 | INFO    |     epoch  75/100 loss=  190.282 val_rmse=13.799
+2026-12-02 19:31:59 | INFO    |     epoch  80/100 loss=  187.314 val_rmse=13.838
+2026-12-02 19:32:06 | INFO    |     epoch  85/100 loss=  183.538 val_rmse=13.668
+2026-12-02 19:32:13 | INFO    |     epoch  90/100 loss=  184.642 val_rmse=13.543
+2026-12-02 19:32:20 | INFO    |     epoch  95/100 loss=  182.972 val_rmse=13.649
+2026-12-02 19:32:27 | INFO    |     epoch 100/100 loss=  181.629 val_rmse=13.659
+2026-12-02 19:32:27 | INFO    | DONE centralized-6d9aef7c53-s2026 | validation-only run | best val RMSE=13.543
+2026-12-02 19:32:27 | INFO    | [29/108]
+2026-12-02 19:32:27 | INFO    | SKIP centralized-6d9aef7c53-s42 (complete)
+2026-12-02 19:32:27 | INFO    | [30/108]
+2026-12-02 19:32:27 | INFO    | SKIP centralized-6d9aef7c53-s3407 (complete)
+2026-12-02 19:32:27 | INFO    | [31/108]
+2026-12-02 19:32:27 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-2d92df6184-s2026.prev_20261202_193227
+2026-12-02 19:32:27 | INFO    | RUN centralized-2d92df6184-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=256,lr_schedule=constant | seed=2026
+2026-12-02 19:32:28 | INFO    |     epoch   1/100 loss= 6775.348 val_rmse=79.787
+2026-12-02 19:32:32 | INFO    |     epoch   5/100 loss= 1559.759 val_rmse=33.900
+2026-12-02 19:32:37 | INFO    |     epoch  10/100 loss=  392.469 val_rmse=19.119
+2026-12-02 19:32:42 | INFO    |     epoch  15/100 loss=  302.379 val_rmse=15.505
+2026-12-02 19:32:48 | INFO    |     epoch  20/100 loss=  276.375 val_rmse=14.518
+2026-12-02 19:32:53 | INFO    |     epoch  25/100 loss=  277.087 val_rmse=14.908
+2026-12-02 19:32:58 | INFO    |     epoch  30/100 loss=  262.494 val_rmse=18.097
+2026-12-02 19:33:03 | INFO    |     epoch  35/100 loss=  232.763 val_rmse=14.872
+2026-12-02 19:33:08 | INFO    |     epoch  40/100 loss=  233.752 val_rmse=13.821
+2026-12-02 19:33:14 | INFO    |     epoch  45/100 loss=  232.991 val_rmse=14.842
+2026-12-02 19:33:19 | INFO    |     epoch  50/100 loss=  214.790 val_rmse=14.224
+2026-12-02 19:33:24 | INFO    |     epoch  55/100 loss=  233.082 val_rmse=14.140
+2026-12-02 19:33:29 | INFO    |     epoch  60/100 loss=  215.060 val_rmse=13.854
+2026-12-02 19:33:34 | INFO    |     epoch  65/100 loss=  215.940 val_rmse=13.821
+2026-12-02 19:33:40 | INFO    |     epoch  70/100 loss=  214.444 val_rmse=14.110
+2026-12-02 19:33:45 | INFO    |     epoch  75/100 loss=  211.765 val_rmse=14.421
+2026-12-02 19:33:50 | INFO    |     epoch  80/100 loss=  211.087 val_rmse=13.763
+2026-12-02 19:33:55 | INFO    |     epoch  85/100 loss=  200.394 val_rmse=14.383
+2026-12-02 19:34:00 | INFO    |     epoch  90/100 loss=  207.547 val_rmse=14.006
+2026-12-02 19:34:06 | INFO    |     epoch  95/100 loss=  202.349 val_rmse=14.086
+2026-12-02 19:34:11 | INFO    |     epoch 100/100 loss=  218.801 val_rmse=14.819
+2026-12-02 19:34:11 | INFO    | DONE centralized-2d92df6184-s2026 | validation-only run | best val RMSE=13.763
+2026-12-02 19:34:11 | INFO    | [32/108]
+2026-12-02 19:34:11 | INFO    | SKIP centralized-2d92df6184-s42 (complete)
+2026-12-02 19:34:11 | INFO    | [33/108]
+2026-12-02 19:34:11 | INFO    | SKIP centralized-2d92df6184-s3407 (complete)
+2026-12-02 19:34:11 | INFO    | [34/108]
+2026-12-02 19:34:11 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-f28bf2b621-s2026.prev_20261202_193411
+2026-12-02 19:34:11 | INFO    | RUN centralized-f28bf2b621-s2026 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=256,lr_schedule=cosine | seed=2026
+2026-12-02 19:34:12 | INFO    |     epoch   1/100 loss= 6775.348 val_rmse=79.787
+2026-12-02 19:34:16 | INFO    |     epoch   5/100 loss= 1563.003 val_rmse=34.448
+2026-12-02 19:34:22 | INFO    |     epoch  10/100 loss=  403.544 val_rmse=19.991
+2026-12-02 19:34:27 | INFO    |     epoch  15/100 loss=  291.523 val_rmse=15.674
+2026-12-02 19:34:32 | INFO    |     epoch  20/100 loss=  250.175 val_rmse=14.538
+2026-12-02 19:34:37 | INFO    |     epoch  25/100 loss=  240.031 val_rmse=15.069
+2026-12-02 19:34:43 | INFO    |     epoch  30/100 loss=  247.458 val_rmse=15.484
+2026-12-02 19:34:48 | INFO    |     epoch  35/100 loss=  227.872 val_rmse=13.988
+2026-12-02 19:34:53 | INFO    |     epoch  40/100 loss=  219.122 val_rmse=13.719
+2026-12-02 19:34:58 | INFO    |     epoch  45/100 loss=  216.018 val_rmse=14.788
+2026-12-02 19:35:03 | INFO    |     epoch  50/100 loss=  210.640 val_rmse=14.009
+2026-12-02 19:35:09 | INFO    |     epoch  55/100 loss=  210.352 val_rmse=13.677
+2026-12-02 19:35:14 | INFO    |     epoch  60/100 loss=  203.206 val_rmse=13.596
+2026-12-02 19:35:19 | INFO    |     epoch  65/100 loss=  204.184 val_rmse=13.747
+2026-12-02 19:35:24 | INFO    |     epoch  70/100 loss=  201.055 val_rmse=14.446
+2026-12-02 19:35:29 | INFO    |     epoch  75/100 loss=  200.330 val_rmse=13.787
+2026-12-02 19:35:35 | INFO    |     epoch  80/100 loss=  197.284 val_rmse=13.521
+2026-12-02 19:35:40 | INFO    |     epoch  85/100 loss=  192.316 val_rmse=13.633
+2026-12-02 19:35:45 | INFO    |     epoch  90/100 loss=  192.611 val_rmse=13.640
+2026-12-02 19:35:50 | INFO    |     epoch  95/100 loss=  191.791 val_rmse=13.620
+2026-12-02 19:35:56 | INFO    |     epoch 100/100 loss=  192.563 val_rmse=13.599
+2026-12-02 19:35:56 | INFO    | DONE centralized-f28bf2b621-s2026 | validation-only run | best val RMSE=13.521
+2026-12-02 19:35:56 | INFO    | [35/108]
+2026-12-02 19:35:56 | INFO    | SKIP centralized-f28bf2b621-s42 (complete)
+2026-12-02 19:35:56 | INFO    | [36/108]
+2026-12-02 19:35:56 | INFO    | SKIP centralized-f28bf2b621-s3407 (complete)
+2026-12-02 19:35:56 | INFO    | [37/108]
+2026-12-02 19:35:56 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-8c000c7a24-s2026.prev_20261202_193556
+2026-12-02 19:35:56 | INFO    | RUN centralized-8c000c7a24-s2026 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=128,lr_schedule=constant | seed=2026
+2026-12-02 19:35:57 | INFO    |     epoch   1/100 loss= 3271.719 val_rmse=42.433
+2026-12-02 19:36:03 | INFO    |     epoch   5/100 loss=  298.340 val_rmse=14.482
+2026-12-02 19:36:11 | INFO    |     epoch  10/100 loss=  203.896 val_rmse=14.935
+2026-12-02 19:36:19 | INFO    |     epoch  15/100 loss=  194.215 val_rmse=14.588
+2026-12-02 19:36:27 | INFO    |     epoch  20/100 loss=  178.102 val_rmse=13.466
+2026-12-02 19:36:35 | INFO    |     epoch  25/100 loss=  175.992 val_rmse=14.217
+2026-12-02 19:36:42 | INFO    |     epoch  30/100 loss=  172.532 val_rmse=13.642
+2026-12-02 19:36:50 | INFO    |     epoch  35/100 loss=  161.550 val_rmse=13.161
+2026-12-02 19:36:58 | INFO    |     epoch  40/100 loss=  153.606 val_rmse=12.726
+2026-12-02 19:37:06 | INFO    |     epoch  45/100 loss=  146.400 val_rmse=13.405
+2026-12-02 19:37:13 | INFO    |     epoch  50/100 loss=  130.252 val_rmse=14.053
+2026-12-02 19:37:21 | INFO    |     epoch  55/100 loss=  124.009 val_rmse=13.890
+2026-12-02 19:37:29 | INFO    |     epoch  60/100 loss=  115.682 val_rmse=15.950
+2026-12-02 19:37:36 | INFO    |     epoch  65/100 loss=  102.647 val_rmse=15.319
+2026-12-02 19:37:44 | INFO    |     epoch  70/100 loss=   93.930 val_rmse=14.680
+2026-12-02 19:37:52 | INFO    |     epoch  75/100 loss=   81.077 val_rmse=15.222
+2026-12-02 19:37:59 | INFO    |     epoch  80/100 loss=   71.962 val_rmse=15.802
+2026-12-02 19:38:07 | INFO    |     epoch  85/100 loss=   66.117 val_rmse=14.767
+2026-12-02 19:38:15 | INFO    |     epoch  90/100 loss=   55.288 val_rmse=15.270
+2026-12-02 19:38:22 | INFO    |     epoch  95/100 loss=   50.526 val_rmse=15.772
+2026-12-02 19:38:30 | INFO    |     epoch 100/100 loss=   45.452 val_rmse=16.272
+2026-12-02 19:38:30 | INFO    | DONE centralized-8c000c7a24-s2026 | validation-only run | best val RMSE=12.726
+2026-12-02 19:38:30 | INFO    | [38/108]
+2026-12-02 19:38:30 | INFO    | SKIP centralized-8c000c7a24-s42 (complete)
+2026-12-02 19:38:30 | INFO    | [39/108]
+2026-12-02 19:38:30 | INFO    | SKIP centralized-8c000c7a24-s3407 (complete)
+2026-12-02 19:38:30 | INFO    | [40/108]
+2026-12-02 19:38:30 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5fd146b4d1-s2026.prev_20261202_193830
+2026-12-02 19:38:30 | INFO    | RUN centralized-5fd146b4d1-s2026 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=128,lr_schedule=cosine | seed=2026
+2026-12-02 19:38:32 | INFO    |     epoch   1/100 loss= 3271.719 val_rmse=42.433
+2026-12-02 19:38:38 | INFO    |     epoch   5/100 loss=  327.279 val_rmse=15.001
+2026-12-02 19:38:46 | INFO    |     epoch  10/100 loss=  225.850 val_rmse=19.356
+2026-12-02 19:38:53 | INFO    |     epoch  15/100 loss=  206.517 val_rmse=15.652
+2026-12-02 19:39:01 | INFO    |     epoch  20/100 loss=  196.130 val_rmse=13.458
+2026-12-02 19:39:09 | INFO    |     epoch  25/100 loss=  178.110 val_rmse=13.109
+2026-12-02 19:39:17 | INFO    |     epoch  30/100 loss=  173.130 val_rmse=12.933
+2026-12-02 19:39:26 | INFO    |     epoch  35/100 loss=  165.999 val_rmse=12.657
+2026-12-02 19:39:32 | INFO    |     epoch  40/100 loss=  160.839 val_rmse=13.297
+2026-12-02 19:39:38 | INFO    |     epoch  45/100 loss=  145.243 val_rmse=13.177
+2026-12-02 19:39:44 | INFO    |     epoch  50/100 loss=  128.510 val_rmse=13.397
+2026-12-02 19:39:50 | INFO    |     epoch  55/100 loss=  117.271 val_rmse=14.090
+2026-12-02 19:39:57 | INFO    |     epoch  60/100 loss=  109.945 val_rmse=13.910
+2026-12-02 19:40:03 | INFO    |     epoch  65/100 loss=   97.568 val_rmse=14.053
+2026-12-02 19:40:09 | INFO    |     epoch  70/100 loss=   85.015 val_rmse=15.212
+2026-12-02 19:40:15 | INFO    |     epoch  75/100 loss=   75.932 val_rmse=15.260
+2026-12-02 19:40:22 | INFO    |     epoch  80/100 loss=   68.156 val_rmse=16.547
+2026-12-02 19:40:28 | INFO    |     epoch  85/100 loss=   62.787 val_rmse=16.207
+2026-12-02 19:40:34 | INFO    |     epoch  90/100 loss=   59.167 val_rmse=16.430
+2026-12-02 19:40:40 | INFO    |     epoch  95/100 loss=   56.075 val_rmse=16.413
+2026-12-02 19:40:47 | INFO    |     epoch 100/100 loss=   56.419 val_rmse=16.444
+2026-12-02 19:40:47 | INFO    | DONE centralized-5fd146b4d1-s2026 | validation-only run | best val RMSE=12.657
+2026-12-02 19:40:47 | INFO    | [41/108]
+2026-12-02 19:40:47 | INFO    | SKIP centralized-5fd146b4d1-s42 (complete)
+2026-12-02 19:40:47 | INFO    | [42/108]
+2026-12-02 19:40:47 | INFO    | SKIP centralized-5fd146b4d1-s3407 (complete)
+2026-12-02 19:40:47 | INFO    | [43/108]
+2026-12-02 19:40:47 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-f8c72ef1ae-s2026.prev_20261202_194047
+2026-12-02 19:40:47 | INFO    | RUN centralized-f8c72ef1ae-s2026 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=256,lr_schedule=constant | seed=2026
+2026-12-02 19:40:48 | INFO    |     epoch   1/100 loss= 4752.661 val_rmse=50.914
+2026-12-02 19:40:51 | INFO    |     epoch   5/100 loss=  958.877 val_rmse=25.137
+2026-12-02 19:40:56 | INFO    |     epoch  10/100 loss=  281.444 val_rmse=14.954
+2026-12-02 19:41:00 | INFO    |     epoch  15/100 loss=  246.247 val_rmse=14.862
+2026-12-02 19:41:04 | INFO    |     epoch  20/100 loss=  218.376 val_rmse=14.488
+2026-12-02 19:41:09 | INFO    |     epoch  25/100 loss=  204.852 val_rmse=14.629
+2026-12-02 19:41:13 | INFO    |     epoch  30/100 loss=  193.367 val_rmse=13.354
+2026-12-02 19:41:17 | INFO    |     epoch  35/100 loss=  197.587 val_rmse=12.877
+2026-12-02 19:41:22 | INFO    |     epoch  40/100 loss=  184.296 val_rmse=13.575
+2026-12-02 19:41:28 | INFO    |     epoch  45/100 loss=  174.247 val_rmse=13.014
+2026-12-02 19:41:33 | INFO    |     epoch  50/100 loss=  165.739 val_rmse=12.980
+2026-12-02 19:41:40 | INFO    |     epoch  55/100 loss=  156.087 val_rmse=13.156
+2026-12-02 19:41:45 | INFO    |     epoch  60/100 loss=  150.880 val_rmse=13.484
+2026-12-02 19:41:55 | INFO    |     epoch  65/100 loss=  146.428 val_rmse=15.211
+2026-12-02 19:42:01 | INFO    |     epoch  70/100 loss=  140.192 val_rmse=14.290
+2026-12-02 19:42:06 | INFO    |     epoch  75/100 loss=  136.342 val_rmse=13.028
+2026-12-02 19:42:12 | INFO    |     epoch  80/100 loss=  123.200 val_rmse=13.343
+2026-12-02 19:42:17 | INFO    |     epoch  85/100 loss=  117.371 val_rmse=13.459
+2026-12-02 19:42:22 | INFO    |     epoch  90/100 loss=  105.808 val_rmse=14.459
+2026-12-02 19:42:27 | INFO    |     epoch  95/100 loss=  103.067 val_rmse=14.221
+2026-12-02 19:42:33 | INFO    |     epoch 100/100 loss=   93.901 val_rmse=13.082
+2026-12-02 19:42:33 | INFO    | DONE centralized-f8c72ef1ae-s2026 | validation-only run | best val RMSE=12.877
+2026-12-02 19:42:33 | INFO    | [44/108]
+2026-12-02 19:42:33 | INFO    | SKIP centralized-f8c72ef1ae-s42 (complete)
+2026-12-02 19:42:33 | INFO    | [45/108]
+2026-12-02 19:42:33 | INFO    | SKIP centralized-f8c72ef1ae-s3407 (complete)
+2026-12-02 19:42:33 | INFO    | [46/108]
+2026-12-02 19:42:33 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-0315a4c213-s2026.prev_20261202_194233
+2026-12-02 19:42:34 | INFO    | RUN centralized-0315a4c213-s2026 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=256,lr_schedule=cosine | seed=2026
+2026-12-02 19:42:35 | INFO    |     epoch   1/100 loss= 4752.661 val_rmse=50.914
+2026-12-02 19:42:39 | INFO    |     epoch   5/100 loss=  715.438 val_rmse=22.820
+2026-12-02 19:42:44 | INFO    |     epoch  10/100 loss=  263.659 val_rmse=17.609
+2026-12-02 19:42:49 | INFO    |     epoch  15/100 loss=  224.222 val_rmse=13.673
+2026-12-02 19:42:55 | INFO    |     epoch  20/100 loss=  192.802 val_rmse=13.753
+2026-12-02 19:43:00 | INFO    |     epoch  25/100 loss=  190.140 val_rmse=13.235
+2026-12-02 19:43:05 | INFO    |     epoch  30/100 loss=  184.857 val_rmse=13.484
+2026-12-02 19:43:10 | INFO    |     epoch  35/100 loss=  170.167 val_rmse=12.802
+2026-12-02 19:43:15 | INFO    |     epoch  40/100 loss=  164.143 val_rmse=13.417
+2026-12-02 19:43:21 | INFO    |     epoch  45/100 loss=  150.981 val_rmse=12.287
+2026-12-02 19:43:26 | INFO    |     epoch  50/100 loss=  142.544 val_rmse=12.753
+2026-12-02 19:43:31 | INFO    |     epoch  55/100 loss=  130.688 val_rmse=13.887
+2026-12-02 19:43:36 | INFO    |     epoch  60/100 loss=  121.551 val_rmse=13.736
+2026-12-02 19:43:42 | INFO    |     epoch  65/100 loss=  112.013 val_rmse=14.421
+2026-12-02 19:43:47 | INFO    |     epoch  70/100 loss=  103.844 val_rmse=15.298
+2026-12-02 19:43:52 | INFO    |     epoch  75/100 loss=   97.313 val_rmse=14.883
+2026-12-02 19:43:57 | INFO    |     epoch  80/100 loss=   88.709 val_rmse=15.486
+2026-12-02 19:44:03 | INFO    |     epoch  85/100 loss=   83.943 val_rmse=15.501
+2026-12-02 19:44:08 | INFO    |     epoch  90/100 loss=   80.618 val_rmse=15.798
+2026-12-02 19:44:13 | INFO    |     epoch  95/100 loss=   79.980 val_rmse=15.920
+2026-12-02 19:44:18 | INFO    |     epoch 100/100 loss=   80.085 val_rmse=15.893
+2026-12-02 19:44:19 | INFO    | DONE centralized-0315a4c213-s2026 | validation-only run | best val RMSE=12.287
+2026-12-02 19:44:19 | INFO    | [47/108]
+2026-12-02 19:44:19 | INFO    | SKIP centralized-0315a4c213-s42 (complete)
+2026-12-02 19:44:19 | INFO    | [48/108]
+2026-12-02 19:44:19 | INFO    | SKIP centralized-0315a4c213-s3407 (complete)
+2026-12-02 19:44:19 | INFO    | [49/108]
+2026-12-02 19:44:19 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-767c391c47-s2026.prev_20261202_194419
+2026-12-02 19:44:19 | INFO    | RUN centralized-767c391c47-s2026 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.0001,batch_size=128,lr_schedule=constant | seed=2026
+2026-12-02 19:44:20 | INFO    |     epoch   1/100 loss= 3273.541 val_rmse=42.438
+2026-12-02 19:44:26 | INFO    |     epoch   5/100 loss=  290.729 val_rmse=13.626
+2026-12-02 19:44:34 | INFO    |     epoch  10/100 loss=  220.516 val_rmse=15.829
+2026-12-02 19:44:41 | INFO    |     epoch  15/100 loss=  194.520 val_rmse=14.686
+2026-12-02 19:44:49 | INFO    |     epoch  20/100 loss=  186.387 val_rmse=13.867
+2026-12-02 19:44:57 | INFO    |     epoch  25/100 loss=  178.615 val_rmse=13.748
+2026-12-02 19:45:05 | INFO    |     epoch  30/100 loss=  177.300 val_rmse=14.287
+2026-12-02 19:45:12 | INFO    |     epoch  35/100 loss=  171.505 val_rmse=13.003
+2026-12-02 19:45:20 | INFO    |     epoch  40/100 loss=  166.565 val_rmse=13.404
+2026-12-02 19:45:28 | INFO    |     epoch  45/100 loss=  165.633 val_rmse=12.771
+2026-12-02 19:45:36 | INFO    |     epoch  50/100 loss=  156.952 val_rmse=13.575
+2026-12-02 19:45:44 | INFO    |     epoch  55/100 loss=  153.360 val_rmse=12.869
+2026-12-02 19:45:51 | INFO    |     epoch  60/100 loss=  145.846 val_rmse=14.112
+2026-12-02 19:45:59 | INFO    |     epoch  65/100 loss=  134.174 val_rmse=13.912
+2026-12-02 19:46:07 | INFO    |     epoch  70/100 loss=  128.714 val_rmse=14.449
+2026-12-02 19:46:14 | INFO    |     epoch  75/100 loss=  127.773 val_rmse=13.663
+2026-12-02 19:46:22 | INFO    |     epoch  80/100 loss=  117.651 val_rmse=12.915
+2026-12-02 19:46:30 | INFO    |     epoch  85/100 loss=  108.579 val_rmse=13.727
+2026-12-02 19:46:38 | INFO    |     epoch  90/100 loss=  101.851 val_rmse=13.610
+2026-12-02 19:46:45 | INFO    |     epoch  95/100 loss=   99.718 val_rmse=14.211
+2026-12-02 19:46:53 | INFO    |     epoch 100/100 loss=   96.434 val_rmse=15.664
+2026-12-02 19:46:53 | INFO    | DONE centralized-767c391c47-s2026 | validation-only run | best val RMSE=12.771
+2026-12-02 19:46:53 | INFO    | [50/108]
+2026-12-02 19:46:53 | INFO    | SKIP centralized-767c391c47-s42 (complete)
+2026-12-02 19:46:53 | INFO    | [51/108]
+2026-12-02 19:46:53 | INFO    | SKIP centralized-767c391c47-s3407 (complete)
+2026-12-02 19:46:53 | INFO    | [52/108]
+2026-12-02 19:46:53 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-e42fdabfae-s2026.prev_20261202_194653
+2026-12-02 19:46:53 | INFO    | RUN centralized-e42fdabfae-s2026 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.0001,batch_size=128,lr_schedule=cosine | seed=2026
+2026-12-02 19:46:55 | INFO    |     epoch   1/100 loss= 3273.541 val_rmse=42.438
+2026-12-02 19:47:01 | INFO    |     epoch   5/100 loss=  282.594 val_rmse=14.561
+2026-12-02 19:47:08 | INFO    |     epoch  10/100 loss=  213.571 val_rmse=17.584
+2026-12-02 19:47:16 | INFO    |     epoch  15/100 loss=  199.067 val_rmse=13.016
+2026-12-02 19:47:24 | INFO    |     epoch  20/100 loss=  180.886 val_rmse=13.531
+2026-12-02 19:47:32 | INFO    |     epoch  25/100 loss=  178.521 val_rmse=12.970
+2026-12-02 19:47:39 | INFO    |     epoch  30/100 loss=  173.471 val_rmse=12.869
+2026-12-02 19:47:47 | INFO    |     epoch  35/100 loss=  168.512 val_rmse=13.356
+2026-12-02 19:47:55 | INFO    |     epoch  40/100 loss=  159.061 val_rmse=13.125
+2026-12-02 19:48:01 | INFO    |     epoch  45/100 loss=  151.916 val_rmse=12.837
+2026-12-02 19:48:09 | INFO    |     epoch  50/100 loss=  141.873 val_rmse=12.589
+2026-12-02 19:48:17 | INFO    |     epoch  55/100 loss=  128.965 val_rmse=13.552
+2026-12-02 19:48:24 | INFO    |     epoch  60/100 loss=  121.564 val_rmse=14.031
+2026-12-02 19:48:31 | INFO    |     epoch  65/100 loss=  111.854 val_rmse=14.092

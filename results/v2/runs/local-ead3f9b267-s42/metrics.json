@@ -1,0 +1,533 @@
+{
+  "run_id": "local-ead3f9b267-s42",
+  "method": "local",
+  "seed": 42,
+  "experiment": "regime_local",
+  "grid_point": {
+    "fed.regime_purity": 1.0
+  },
+  "config_hash": "ead3f9b267",
+  "smoke": false,
+  "protocol": "configs/fd002_protocol.json",
+  "data": {
+    "dataset_id": "FD001+FD002",
+    "subsets": [
+      "FD001",
+      "FD002"
+    ],
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 180,
+    "n_val_engines": 36,
+    "n_test_engines": 359,
+    "val_units": [
+      1009,
+      1010,
+      1020,
+      1042,
+      1061,
+      1069,
+      1072,
+      1083,
+      1095,
+      1097,
+      2021,
+      2023,
+      2033,
+      2047,
+      2049,
+      2095,
+      2104,
+      2105,
+      2115,
+      2128,
+      2129,
+      2156,
+      2168,
+      2169,
+      2179,
+      2182,
+      2183,
+      2189,
+      2197,
+      2203,
+      2207,
+      2213,
+      2240,
+      2241,
+      2246,
+      2251
+    ],
+    "n_train_windows": 31848,
+    "n_val_windows": 7006,
+    "normalization": "condition_zscore",
+    "scaler": "operational settings: min-max on training engines; sensors: per-condition z-score (mean/SD of training-engine rows in that condition)",
+    "constant_sensors_per_condition": {
+      "(0, 100)": [],
+      "(10, 100)": [],
+      "(20, 100)": [],
+      "(25, 60)": [],
+      "(35, 100)": [],
+      "(42, 100)": []
+    },
+    "conditions_catalogue": [
+      [
+        0,
+        100
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        20,
+        100
+      ],
+      [
+        25,
+        60
+      ],
+      [
+        35,
+        100
+      ],
+      [
+        42,
+        100
+      ]
+    ],
+    "test_engines_padded": [
+      2028,
+      2059,
+      2083,
+      2122,
+      2201,
+      2223
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 37068,
+    "windows_per_subset": {
+      "FD001": 15630,
+      "FD002": 16218
+    },
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "partition": {
+    "kind": "regime_engine",
+    "num_clients": 6,
+    "alpha": null,
+    "quantity_alpha": null,
+    "regime_purity": 1.0,
+    "attempts": 1,
+    "min_client_windows": 256,
+    "partition_seed": 2889959440,
+    "client_windows": [
+      5085,
+      5275,
+      5270,
+      5569,
+      5339,
+      5310
+    ],
+    "client_engines": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "client_rul_mean": [
+      78.55,
+      80.34,
+      80.21,
+      82.64,
+      80.79,
+      80.52
+    ],
+    "size_max_over_min": 1.095181907571288,
+    "size_cv": 0.02679228609473629,
+    "label_skew_tv_weighted": 0.012287427939709338,
+    "client_cond_dist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.1494,
+        0.1502,
+        0.1475,
+        0.1482,
+        0.1543,
+        0.2504
+      ],
+      [
+        0.1532,
+        0.1522,
+        0.1491,
+        0.1492,
+        0.1489,
+        0.2473
+      ],
+      [
+        0.1528,
+        0.1541,
+        0.1559,
+        0.15,
+        0.1446,
+        0.2427
+      ]
+    ],
+    "engine_groups": [
+      [
+        1004,
+        1005,
+        1008,
+        1017,
+        1022,
+        1023,
+        1024,
+        1025,
+        1029,
+        1032,
+        1034,
+        1035,
+        1036,
+        1038,
+        1046,
+        1053,
+        1054,
+        1056,
+        1059,
+        1060,
+        1062,
+        1065,
+        1068,
+        1071,
+        1074,
+        1076,
+        1077,
+        1080,
+        1085,
+        1088
+      ],
+      [
+        1011,
+        1012,
+        1016,
+        1018,
+        1021,
+        1026,
+        1028,
+        1031,
+        1037,
+        1039,
+        1040,
+        1041,
+        1043,
+        1047,
+        1052,
+        1055,
+        1057,
+        1058,
+        1064,
+        1070,
+        1079,
+        1081,
+        1086,
+        1089,
+        1090,
+        1092,
+        1093,
+        1096,
+        1099,
+        1100
+      ],
+      [
+        1001,
+        1002,
+        1003,
+        1006,
+        1007,
+        1013,
+        1014,
+        1015,
+        1019,
+        1027,
+        1030,
+        1033,
+        1044,
+        1045,
+        1048,
+        1049,
+        1050,
+        1051,
+        1063,
+        1066,
+        1067,
+        1073,
+        1075,
+        1078,
+        1082,
+        1084,
+        1087,
+        1091,
+        1094,
+        1098
+      ],
+      [
+        2036,
+        2041,
+        2058,
+        2078,
+        2081,
+        2084,
+        2088,
+        2094,
+        2100,
+        2102,
+        2106,
+        2110,
+        2120,
+        2121,
+        2130,
+        2138,
+        2140,
+        2159,
+        2162,
+        2170,
+        2219,
+        2223,
+        2226,
+        2228,
+        2232,
+        2233,
+        2247,
+        2253,
+        2254,
+        2256
+      ],
+      [
+        2002,
+        2013,
+        2015,
+        2017,
+        2028,
+        2037,
+        2040,
+        2050,
+        2059,
+        2060,
+        2061,
+        2068,
+        2077,
+        2083,
+        2103,
+        2108,
+        2123,
+        2124,
+        2133,
+        2136,
+        2148,
+        2161,
+        2164,
+        2173,
+        2191,
+        2200,
+        2214,
+        2236,
+        2245,
+        2252
+      ],
+      [
+        2009,
+        2012,
+        2014,
+        2025,
+        2032,
+        2034,
+        2035,
+        2051,
+        2054,
+        2062,
+        2063,
+        2066,
+        2117,
+        2139,
+        2142,
+        2147,
+        2177,
+        2186,
+        2188,
+        2190,
+        2205,
+        2209,
+        2216,
+        2217,
+        2218,
+        2224,
+        2227,
+        2231,
+        2248,
+        2257
+      ]
+    ]
+  },
+  "test_selected": {
+    "rmse": 18.966981998990732,
+    "mae": 14.4979862058492,
+    "nasa_score": 3723.550249326181,
+    "bias_mean_error": 1.102947053726946,
+    "rmse_own_regime": 17.38583470962243
+  },
+  "test_final": {
+    "rmse": 22.18978086392637,
+    "mae": 16.062276413569098,
+    "nasa_score": 21552.763274406778,
+    "bias_mean_error": 1.0953208462109474,
+    "rmse_own_regime": 19.80607281963524
+  },
+  "test_aggregation_note": "Local-only metrics are the unweighted MEAN over the K client models, each evaluated on all test engines.",
+  "local_client_spread": {
+    "sel_rmse_min": 17.299814870691357,
+    "sel_rmse_max": 20.79736787808675,
+    "sel_rmse_std_across_clients": 1.151595717926174
+  },
+  "client_level": [
+    {
+      "client_id": 0,
+      "n_windows": 5085,
+      "sel_rmse": 18.0061693195938,
+      "fin_rmse": 27.203718894955127,
+      "sel_rmse_own_regime": 16.432725389888798,
+      "fin_rmse_own_regime": 18.201926571548952
+    },
+    {
+      "client_id": 1,
+      "n_windows": 5275,
+      "sel_rmse": 20.79736787808675,
+      "fin_rmse": 21.853178805736725,
+      "sel_rmse_own_regime": 17.551091015498546,
+      "fin_rmse_own_regime": 17.735697420974645
+    },
+    {
+      "client_id": 2,
+      "n_windows": 5270,
+      "sel_rmse": 19.782338413276477,
+      "fin_rmse": 21.159330511947267,
+      "sel_rmse_own_regime": 17.314916452775634,
+      "fin_rmse_own_regime": 20.991529488084208
+    },
+    {
+      "client_id": 3,
+      "n_windows": 5569,
+      "sel_rmse": 18.612302661124602,
+      "fin_rmse": 22.236715639125418,
+      "sel_rmse_own_regime": 17.911089458028435,
+      "fin_rmse_own_regime": 21.620743197743998
+    },
+    {
+      "client_id": 4,
+      "n_windows": 5339,
+      "sel_rmse": 19.303898851171407,
+      "fin_rmse": 22.10219642538306,
+      "sel_rmse_own_regime": 19.80098825585766,
+      "fin_rmse_own_regime": 22.41897738453448
+    },
+    {
+      "client_id": 5,
+      "n_windows": 5310,
+      "sel_rmse": 17.299814870691357,
+      "fin_rmse": 18.583544906410605,
+      "sel_rmse_own_regime": 15.304197685685507,
+      "fin_rmse_own_regime": 17.867562854925136
+    }
+  ],
+  "val": {
+    "best_val_rmse": 18.107586731227055,
+    "sample_passes": 100,
+    "final_epoch": 100,
+    "n_candidates": 20
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "client_state": "one state per client for the whole run"
+  },
+  "timing": {
+    "wall_s": 178.33015119999982,
+    "train_compute_s": 129.60568779998175
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "total_bytes": 0,
+    "note": "No communication."
+  },
+  "test_selected_by_subset": {
+    "FD001": {
+      "rmse": 18.532711463531374
+    },
+    "FD002": {
+      "rmse": 19.028853548297885
+    }
+  },
+  "test_final_by_subset": {
+    "FD001": {
+      "rmse": 20.377983718008867
+    },
+    "FD002": {
+      "rmse": 22.723979588319324
+    }
+  },
+  "finished": "2026-12-02T23:12:07",
+  "status": "complete"
+}

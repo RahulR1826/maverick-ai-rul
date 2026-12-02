@@ -1,0 +1,282 @@
+{
+  "run_id": "fedavg-f560d7b433-s9001",
+  "method": "fedavg",
+  "seed": 9001,
+  "experiment": "fixed_compute_reset",
+  "grid_point": {
+    "fed.num_rounds": 25,
+    "fed.local_epochs": 4
+  },
+  "config_hash": "f560d7b433",
+  "smoke": false,
+  "protocol": "configs/fd001_protocol.json",
+  "data": {
+    "dataset_id": "FD001",
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 90,
+    "n_val_engines": 10,
+    "n_test_engines": 100,
+    "val_units": [
+      9,
+      10,
+      20,
+      42,
+      61,
+      69,
+      72,
+      83,
+      95,
+      97
+    ],
+    "n_train_windows": 15630,
+    "n_val_windows": 2101,
+    "scaler": "MinMaxScaler(0,1) fitted on training engines only",
+    "constant_train_features": [
+      "os_3"
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 18240,
+    "subsets": [
+      "FD001"
+    ],
+    "normalization": "minmax_global",
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "partition": {
+    "kind": "iid_window",
+    "num_clients": 5,
+    "alpha": null,
+    "quantity_alpha": null,
+    "regime_purity": null,
+    "attempts": 1,
+    "min_client_windows": 256,
+    "partition_seed": 3467084285,
+    "client_windows": [
+      3126,
+      3126,
+      3126,
+      3126,
+      3126
+    ],
+    "client_engines": [
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "client_rul_mean": [
+      78.76,
+      79.82,
+      80.23,
+      79.23,
+      80.53
+    ],
+    "size_max_over_min": 1.0,
+    "size_cv": 0.0,
+    "label_skew_tv_weighted": 0.01689059500959693,
+    "client_cond_dist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "engine_groups": null
+  },
+  "test_selected": {
+    "rmse": 13.067974155671184,
+    "mae": 9.72173020362854,
+    "nasa_score": 280.5103926810534,
+    "bias_mean_error": 2.676071367263794,
+    "abs_err_median": 8.239616394042969,
+    "abs_err_p90": 20.66532974243164,
+    "abs_err_max": 36.22145080566406,
+    "frac_late": 0.54,
+    "frac_early": 0.46,
+    "frac_within_10": 0.57,
+    "frac_within_20": 0.88,
+    "max_late_error": 36.22145080566406,
+    "max_early_error": -35.73311233520508,
+    "n": 100
+  },
+  "test_final": {
+    "rmse": 12.776890719838264,
+    "mae": 9.318726706504822,
+    "nasa_score": 251.7916401387829,
+    "bias_mean_error": 0.26529272556304934,
+    "abs_err_median": 6.545740127563477,
+    "abs_err_p90": 21.367555236816408,
+    "abs_err_max": 38.70173263549805,
+    "frac_late": 0.49,
+    "frac_early": 0.51,
+    "frac_within_10": 0.65,
+    "frac_within_20": 0.89,
+    "max_late_error": 35.24950408935547,
+    "max_early_error": -38.70173263549805,
+    "n": 100
+  },
+  "val": {
+    "best_val_rmse": 12.437198405793087,
+    "selected_at_round": 22,
+    "final_val_rmse": 12.934830791956502,
+    "final_round": 25,
+    "n_candidates": 25,
+    "sample_passes": 100
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "client_state": "reset_each_round",
+    "lr_schedule": "constant"
+  },
+  "client_level": [
+    {
+      "client_id": 0,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.067974155671184,
+      "global_fin_rmse_own_regime": 12.776890719838264
+    },
+    {
+      "client_id": 1,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.067974155671184,
+      "global_fin_rmse_own_regime": 12.776890719838264
+    },
+    {
+      "client_id": 2,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.067974155671184,
+      "global_fin_rmse_own_regime": 12.776890719838264
+    },
+    {
+      "client_id": 3,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.067974155671184,
+      "global_fin_rmse_own_regime": 12.776890719838264
+    },
+    {
+      "client_id": 4,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.067974155671184,
+      "global_fin_rmse_own_regime": 12.776890719838264
+    }
+  ],
+  "timing": {
+    "wall_s": 74.95555559999775,
+    "mean_round_wall_s": 2.997954979999922,
+    "total_client_train_s": 72.1738789997762,
+    "mean_client_local_train_s": 0.5773910319982096,
+    "total_aggregation_s": 0.2726258000766393,
+    "total_server_val_s": 0.5308018999057822,
+    "parallel_estimate_total_s": 16.537309700041078,
+    "note": "Clients run sequentially on one device; parallel_estimate = sum over rounds of (slowest client + aggregation), a derived estimate."
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "rounds": 25,
+    "clients_per_round": 5,
+    "precision": "float32",
+    "protocol_overhead_included": false,
+    "total_upload_bytes": 108032500,
+    "total_download_bytes": 108032500,
+    "total_bytes": 216065000,
+    "label": "serialized-payload estimate (application payload only; no protocol overhead; simulated, not measured on a network)",
+    "analytical_estimate_bytes": 216065000,
+    "transport": "tcp_loopback",
+    "measured": {
+      "transport": "tcp_loopback: TCP over the local loopback interface (127.0.0.1), one process, sequential clients; application bytes counted at socket send/recv",
+      "server_sent_model_bytes": 108048625,
+      "clients_received_model_bytes": 108048625,
+      "clients_sent_update_bytes": 108048625,
+      "server_received_update_bytes": 108048625,
+      "total_upload_bytes": 108048625,
+      "total_download_bytes": 108048625,
+      "total_socket_bytes": 216097250,
+      "total_payload_bytes": 216065000,
+      "total_framing_bytes": 32250,
+      "n_messages": 250,
+      "serialize_s_total": 0.1592883002012968,
+      "deserialize_s_total": 0.34210520004853606,
+      "transfer_s_total": 0.45950119954068214,
+      "communication_s_total": 0.960894699790515,
+      "transfer_s_median_per_message": 0.0005844000115757808,
+      "transfer_s_p95_per_message": 0.012954919983167173,
+      "serialize_s_median_per_message": 0.0003497500001685694,
+      "deserialize_s_median_per_message": 0.0006587999960174784,
+      "tcp_ip_header_bytes": "not measured (needs packet capture); not included in any total"
+    }
+  },
+  "finished": "2026-12-02T12:24:46",
+  "status": "complete"
+}

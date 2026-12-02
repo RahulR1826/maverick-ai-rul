@@ -1,0 +1,6 @@
+waiting for phase-1 process 33484
+phase 1 finished Wed Dec  2 13:21:48 IST 2026
+scripts/run_revision_parallel.sh: line 29:  2711 Segmentation fault      $PY -m research.run --protocol $P1 --suite pooled_tuning --seeds $s > $LOG/par_tuning_s${s}_$TS.out 2>&1
+phase 2 finished Wed Dec  2 15:07:38 IST 2026
+TUNING SELECTION REFUSED: 36 of 36 configurations lack seeds; selection refused. First: learning_rate=0.003,weight_decay=1e-05,batch_size=128,lr_schedule=cosine missing [2026, 9001]
+phase 3 finished Wed Dec  2 15:08:23 IST 2026

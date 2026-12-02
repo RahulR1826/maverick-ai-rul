@@ -1,0 +1,259 @@
+{
+  "run_id": "fedavg-ffa53c5b71-s9001",
+  "method": "fedavg",
+  "seed": 9001,
+  "experiment": "fedavg_dirichlet_balanced",
+  "grid_point": {
+    "fed.dirichlet_alpha": 1.0
+  },
+  "config_hash": "ffa53c5b71",
+  "smoke": false,
+  "protocol": "configs/fd001_protocol.json",
+  "data": {
+    "dataset_id": "FD001",
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 90,
+    "n_val_engines": 10,
+    "n_test_engines": 100,
+    "val_units": [
+      9,
+      10,
+      20,
+      42,
+      61,
+      69,
+      72,
+      83,
+      95,
+      97
+    ],
+    "n_train_windows": 15630,
+    "n_val_windows": 2101,
+    "scaler": "MinMaxScaler(0,1) fitted on training engines only",
+    "constant_train_features": [
+      "os_3"
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 18240,
+    "subsets": [
+      "FD001"
+    ],
+    "normalization": "minmax_global",
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "partition": {
+    "kind": "dirichlet_balanced",
+    "num_clients": 5,
+    "alpha": 1.0,
+    "quantity_alpha": null,
+    "regime_purity": null,
+    "attempts": 1,
+    "min_client_windows": 256,
+    "partition_seed": 186613766,
+    "client_windows": [
+      3126,
+      3126,
+      3127,
+      3125,
+      3126
+    ],
+    "client_engines": [
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "client_rul_mean": [
+      96.54,
+      60.12,
+      71.95,
+      88.36,
+      81.59
+    ],
+    "size_max_over_min": 1.00064,
+    "size_cv": 0.00020232102752196926,
+    "label_skew_tv_weighted": 0.28857323609100244,
+    "client_cond_dist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "engine_groups": null
+  },
+  "test_selected": {
+    "rmse": 13.6213401242362,
+    "mae": 9.906661515235902,
+    "nasa_score": 351.1758522375608,
+    "bias_mean_error": 4.612596497535706,
+    "abs_err_median": 7.601186752319336,
+    "abs_err_p90": 23.375375366210946,
+    "abs_err_max": 41.81446838378906,
+    "frac_late": 0.65,
+    "frac_early": 0.35,
+    "frac_within_10": 0.59,
+    "frac_within_20": 0.86,
+    "max_late_error": 41.81446838378906,
+    "max_early_error": -35.82024383544922,
+    "n": 100
+  },
+  "test_final": {
+    "rmse": 13.99441431173766,
+    "mae": 9.808287582397462,
+    "nasa_score": 392.0924838308172,
+    "bias_mean_error": 4.491961059570312,
+    "abs_err_median": 6.27935791015625,
+    "abs_err_p90": 23.10156555175782,
+    "abs_err_max": 41.75727081298828,
+    "frac_late": 0.62,
+    "frac_early": 0.38,
+    "frac_within_10": 0.6,
+    "frac_within_20": 0.85,
+    "max_late_error": 41.75727081298828,
+    "max_early_error": -39.86143493652344,
+    "n": 100
+  },
+  "val": {
+    "best_val_rmse": 12.246074472623345,
+    "selected_at_round": 19,
+    "final_val_rmse": 12.376439376091675,
+    "final_round": 20,
+    "n_candidates": 20,
+    "sample_passes": 100
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "client_state": "reset_each_round",
+    "lr_schedule": "constant"
+  },
+  "client_level": [
+    {
+      "client_id": 0,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.6213401242362,
+      "global_fin_rmse_own_regime": 13.99441431173766
+    },
+    {
+      "client_id": 1,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.6213401242362,
+      "global_fin_rmse_own_regime": 13.99441431173766
+    },
+    {
+      "client_id": 2,
+      "n_windows": 3127,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.6213401242362,
+      "global_fin_rmse_own_regime": 13.99441431173766
+    },
+    {
+      "client_id": 3,
+      "n_windows": 3125,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.6213401242362,
+      "global_fin_rmse_own_regime": 13.99441431173766
+    },
+    {
+      "client_id": 4,
+      "n_windows": 3126,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 13.6213401242362,
+      "global_fin_rmse_own_regime": 13.99441431173766
+    }
+  ],
+  "timing": {
+    "wall_s": 51.604622700000164,
+    "mean_round_wall_s": 2.5800168150000444,
+    "total_client_train_s": 51.010967199998504,
+    "mean_client_local_train_s": 0.510109671999985,
+    "total_aggregation_s": 0.07432660000040414,
+    "total_server_val_s": 0.4211859999995795,
+    "parallel_estimate_total_s": 10.383147899999585,
+    "note": "Clients run sequentially on one device; parallel_estimate = sum over rounds of (slowest client + aggregation), a derived estimate."
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "rounds": 20,
+    "clients_per_round": 5,
+    "precision": "float32",
+    "protocol_overhead_included": false,
+    "total_upload_bytes": 86426000,
+    "total_download_bytes": 86426000,
+    "total_bytes": 172852000,
+    "label": "serialized-payload estimate (application payload only; no protocol overhead; simulated, not measured on a network)",
+    "analytical_estimate_bytes": 172852000,
+    "transport": "inmemory"
+  },
+  "finished": "2026-12-02T20:44:46",
+  "status": "complete"
+}

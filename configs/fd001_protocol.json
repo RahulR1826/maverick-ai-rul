@@ -1,5 +1,5 @@
 {
-  "_comment": "Experimental protocol for the NICEDT-2027 FL-RUL paper. Every run = base config + experiment overrides + one grid point + one seed. Edit here, not in code.",
+  "_comment": "FD001 experimental protocol for the NICEDT-2027 FL-RUL paper: original manuscript experiments plus experiments marked REVISION for the reviewer revision (FD002 and FD001+FD002 experiments are in configs/fd002_protocol.json). Every run = base config + experiment overrides + one grid point + one seed. Edit here, not in code.",
 
   "base": {
     "data": {
@@ -57,57 +57,57 @@
     "centralized": {
       "description": "Centralized LSTM on pooled training windows. Fixed budget = num_rounds x local_epochs epochs (100), constant LR, checkpoint selected on the shared validation engines every local_epochs epochs (20 candidates) -- the same policy as FedAvg.",
       "method": "centralized",
-      "suites": ["essential", "main"]
+      "suites": ["essential", "main", "baseline", "all_revision"]
     },
     "centralized_legacy_es": {
-      "description": "Original repository protocol for reference only: max 50 epochs, early stopping (patience 10) and ReduceLROnPlateau on validation loss, checkpoint selection every epoch. NOT budget-matched to FedAvg.",
+      "description": "Legacy reference protocol of the pre-v2 repository code (training/): at most 50 epochs; validation every epoch; early stopping when validation MSE has not improved by >= 1e-4 for 10 consecutive epochs; ReduceLROnPlateau(factor 0.5, patience 5, min_lr 1e-6) on validation MSE; one Adam state for the whole run; selected checkpoint = lowest validation RMSE over ALL evaluated epochs (candidate every epoch); final checkpoint = model at the epoch training stopped. NOT budget-matched to FedAvg; reference only.",
       "method": "centralized",
       "overrides": {"centralized": {"early_stopping": true, "lr_plateau": true, "select_every": 1}},
-      "suites": ["essential", "main"]
+      "suites": ["essential", "main", "baseline", "all_revision"]
     },
     "fedavg_iid": {
       "description": "FedAvg, K=5, R=20, E=5, IID window-level partition of the same pooled training windows.",
       "method": "fedavg",
       "overrides": {"fed": {"partition": "iid_window"}},
-      "suites": ["essential", "main"]
+      "suites": ["essential", "main", "baseline", "all_revision"]
     },
     "local_iid": {
       "description": "Local-only LSTM: each of the K=5 IID window-level clients trains alone for R x E epochs on its shard; no aggregation.",
       "method": "local",
       "overrides": {"fed": {"partition": "iid_window"}},
-      "suites": ["essential", "main"]
+      "suites": ["essential", "main", "baseline", "all_revision"]
     },
     "fedavg_engine": {
       "description": "FedAvg with whole-engine ownership: the 90 training engines are randomly (seeded) assigned to K=5 clients, 18 engines each.",
       "method": "fedavg",
       "overrides": {"fed": {"partition": "engine"}},
-      "suites": ["essential", "main"]
+      "suites": ["essential", "main", "baseline", "all_revision"]
     },
     "local_engine": {
       "description": "Local-only LSTM under whole-engine ownership (each airline trains on its own 18 engines only).",
       "method": "local",
       "overrides": {"fed": {"partition": "engine"}},
-      "suites": ["essential", "main"]
+      "suites": ["essential", "main", "baseline", "all_revision"]
     },
     "fedavg_dirichlet": {
       "description": "FedAvg with window-level Dirichlet label skew over 10 RUL bins. Also induces quantity skew (unequal client sizes).",
       "method": "fedavg",
       "overrides": {"fed": {"partition": "dirichlet_window"}},
       "grid": {"fed.dirichlet_alpha": [1.0, 0.5, 0.1]},
-      "suites": ["essential", "heterogeneity"]
+      "suites": ["essential", "heterogeneity", "all_revision"]
     },
     "local_dirichlet": {
       "description": "Local-only counterpart of the Dirichlet partitions (optional; shows how much each skewed client gains from federation).",
       "method": "local",
       "overrides": {"fed": {"partition": "dirichlet_window"}},
       "grid": {"fed.dirichlet_alpha": [1.0, 0.5, 0.1]},
-      "suites": ["heterogeneity_extra"]
+      "suites": ["heterogeneity_extra", "heterogeneity", "all_revision"]
     },
     "ablation_fedavg_k1": {
       "description": "Ablation: FedAvg with a single client holding all training windows (K=1, R=20, E=5). Mathematically centralized training on pooled data with the Adam state reset every 5 epochs and the same selection rule; separates the effect of federation from the effect of FedAvg's per-round optimizer reset.",
       "method": "fedavg",
       "overrides": {"fed": {"num_clients": 1, "partition": "iid_window"}},
-      "suites": ["ablation"]
+      "suites": ["ablation", "ablations", "all_revision"]
     },
     "sweep_rounds": {
       "description": "Communication-round sweep: K=5, E=5, IID window-level; R varies.",
@@ -133,6 +133,77 @@
       "overrides": {"fed": {"partition": "engine"}},
       "grid": {"fed.num_clients": [2, 5, 10]},
       "suites": ["sweeps"]
+    },
+    "pooled_tuning_grid": {
+      "description": "REVISION (Decision B). Validation-only hyperparameter search for the pooled (centralized) LSTM: same architecture, data, 100-epoch budget and checkpoint rule (candidate every 5 epochs) as the original centralized baseline. 3 learning rates x 3 weight decays x 2 batch sizes x 2 LR schedules = 36 configurations x 5 seeds. The TEST SET IS NOT EVALUATED (eval.skip_test). Pre-registered selection rule: lowest mean (over the 5 seeds) of the selected-checkpoint validation RMSE; ties broken by grid order. Run python -m research.tuning to write the selection.",
+      "method": "centralized",
+      "overrides": {"train": {"lr_schedule": "constant"}, "eval": {"skip_test": true}},
+      "grid": {"train.learning_rate": [0.0003, 0.001, 0.003],
+               "train.weight_decay": [1e-05, 0.0001, 0.001],
+               "train.batch_size": [128, 256],
+               "train.lr_schedule": ["constant", "cosine"]},
+      "suites": ["pooled_tuning", "all_revision"]
+    },
+    "centralized_tuned": {
+      "description": "REVISION (Decision B). Fine-tuned pooled baseline: the configuration selected on validation data by research.tuning from pooled_tuning_grid, retrained with the same 5 seeds and evaluated on the test set once. Same LSTM, data, budget and checkpoint rule as the original centralized baseline, which is kept unchanged.",
+      "method": "centralized",
+      "tuned_from": "pooled_tuning_grid",
+      "overrides": {"train": {"lr_schedule": "constant"}},
+      "suites": ["pooled_tuning_final", "all_revision"]
+    },
+    "centralized_optreset": {
+      "description": "REVISION (K=1 interpretation). Pooled training with the FedAvg optimizer-reset schedule: identical to centralized except that Adam is re-created every 5 epochs, as a K=1 FedAvg client is every round. Differs from ablation_fedavg_k1 only in the mini-batch shuffle stream and in validating every epoch (the 20 candidate epochs are the same).",
+      "method": "centralized",
+      "overrides": {"centralized": {"optimizer_reset_every": 5}},
+      "suites": ["ablations", "all_revision"]
+    },
+    "ablation_fedavg_k1_persist": {
+      "description": "REVISION (K=1 interpretation). FedAvg with K=1 and a persistent client optimizer: mathematically pooled training with one Adam state (the original centralized baseline up to shuffle order). Completes the 2x2 design {K=1, K=5} x {reset, persist}.",
+      "method": "fedavg",
+      "overrides": {"fed": {"num_clients": 1, "partition": "iid_window", "optimizer_state": "persist_per_client"}},
+      "suites": ["ablations", "all_revision"]
+    },
+    "fixed_compute_reset": {
+      "description": "REVISION (reviewer 1, item 4). Fixed-compute communication-frequency sweep: R x E = 100 local epochs, K=5, IID windows, original FedAvg optimizer policy (fresh Adam every round), real TCP loopback transport with measured bytes. Because R also changes the number of optimizer resets, this sweep measures the JOINT effect of communication frequency and reset frequency.",
+      "method": "fedavg",
+      "overrides": {"fed": {"partition": "iid_window", "optimizer_state": "reset_each_round", "transport": "tcp_loopback", "compute_budget_epochs": 100}},
+      "grid_zip": {"fed.num_rounds": [5, 10, 20, 25, 50, 100], "fed.local_epochs": [20, 10, 5, 4, 2, 1]},
+      "suites": ["fixed_compute", "communication", "all_revision"]
+    },
+    "fixed_compute_persist": {
+      "description": "REVISION (reviewer 1, item 4). The same sweep with every client keeping its own Adam state across rounds (persist_per_client): the number of optimizer resets is constant (zero) across R, so only the averaging / communication frequency varies.",
+      "method": "fedavg",
+      "overrides": {"fed": {"partition": "iid_window", "optimizer_state": "persist_per_client", "transport": "tcp_loopback", "compute_budget_epochs": 100}},
+      "grid_zip": {"fed.num_rounds": [5, 10, 20, 25, 50, 100], "fed.local_epochs": [20, 10, 5, 4, 2, 1]},
+      "suites": ["fixed_compute", "communication", "all_revision"]
+    },
+    "fedavg_dirichlet_balanced": {
+      "description": "REVISION (heterogeneity, label skew ONLY). Dirichlet RUL-bin preferences per client with client sizes held equal (Sinkhorn allocation). Compare with fedavg_dirichlet (label + quantity skew) and fedavg_quantity_matched (quantity only) at the same alpha.",
+      "method": "fedavg",
+      "overrides": {"fed": {"partition": "dirichlet_balanced"}},
+      "grid": {"fed.dirichlet_alpha": [1.0, 0.5, 0.1]},
+      "suites": ["heterogeneity", "all_revision"]
+    },
+    "local_dirichlet_balanced": {
+      "description": "REVISION. Local-only counterpart of fedavg_dirichlet_balanced (same partition per seed).",
+      "method": "local",
+      "overrides": {"fed": {"partition": "dirichlet_balanced"}},
+      "grid": {"fed.dirichlet_alpha": [1.0, 0.5, 0.1]},
+      "suites": ["heterogeneity", "all_revision"]
+    },
+    "fedavg_quantity_matched": {
+      "description": "REVISION (heterogeneity, quantity skew ONLY). Client sizes copied from the fedavg_dirichlet partition with the same seed and alpha; windows assigned uniformly at random (no label skew).",
+      "method": "fedavg",
+      "overrides": {"fed": {"partition": "quantity_matched"}},
+      "grid": {"fed.dirichlet_alpha": [1.0, 0.5, 0.1]},
+      "suites": ["heterogeneity", "all_revision"]
+    },
+    "local_quantity_matched": {
+      "description": "REVISION. Local-only counterpart of fedavg_quantity_matched (same partition per seed).",
+      "method": "local",
+      "overrides": {"fed": {"partition": "quantity_matched"}},
+      "grid": {"fed.dirichlet_alpha": [1.0, 0.5, 0.1]},
+      "suites": ["heterogeneity", "all_revision"]
     }
   }
 }

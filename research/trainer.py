@@ -27,7 +27,10 @@ Both are evaluated once on the untouched test set and both are reported.
 Unavoidable differences (documented, not hidden):
   * FedAvg clients start every round with a fresh Adam state (optimizer state is
     not communicated in FedAvg); centralized/local-only keep one Adam state for
-    the whole run.
+    the whole run.  Revision controls: ``fed.optimizer_state =
+    persist_per_client`` (each client keeps its own Adam state across rounds)
+    and ``centralized.optimizer_reset_every = E`` (pooled training with FedAvg's
+    reset schedule), so the reset effect can be separated from averaging.
   * Validation for FedAvg is computed on the server with a held-out set of
     engines; a real deployment may not have such a server-side set.
 """
@@ -165,10 +168,21 @@ def test_eval(model, T: Tensors) -> Tuple[Dict[str, float], np.ndarray]:
 def train_single(model, X, y, T: Tensors, train_cfg: Dict, epochs: int, select_every: int,
                  gen: torch.Generator, device, early_stopping: bool = False, patience: int = 10,
                  min_delta: float = 1e-4, lr_plateau: bool = False,
-                 log: Optional[Callable[[str], None]] = None) -> Dict:
+                 log: Optional[Callable[[str], None]] = None,
+                 optimizer_reset_every: Optional[int] = None) -> Dict:
+    """``train_cfg["lr_schedule"]`` (revision, optional): "constant" (default) or
+    "cosine" (CosineAnnealingLR, T_max = epochs, stepped once per epoch).
+    ``optimizer_reset_every`` (revision, optional): re-create Adam every N epochs,
+    i.e. the optimizer-state schedule of FedAvg with E = N (K = 1 control)."""
     opt = make_optimizer(model, train_cfg)
+    schedule = train_cfg.get("lr_schedule", "constant")
+    if optimizer_reset_every and (lr_plateau or schedule != "constant"):
+        raise ValueError("optimizer_reset_every is only defined with a constant learning rate")
     sched = (torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="min", factor=0.5, patience=5, min_lr=1e-6)
              if lr_plateau else None)
+    cos = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs) if schedule == "cosine" else None
+    if cos is not None and lr_plateau:
+        raise ValueError("cosine schedule and lr_plateau are mutually exclusive")
     hist, best, best_state, best_epoch = [], float("inf"), None, None
     es_best, es_wait, stopped_epoch = float("inf"), 0, None
     t0 = now(device)
@@ -184,6 +198,10 @@ def train_single(model, X, y, T: Tensors, train_cfg: Dict, epochs: int, select_e
         hist.append(row)
         if sched is not None:
             sched.step(vm["val_mse"])
+        if cos is not None:
+            cos.step()
+        if optimizer_reset_every and ep % int(optimizer_reset_every) == 0:
+            opt = make_optimizer(model, train_cfg)     # fresh Adam moments and step counter
         if is_candidate and vm["val_rmse"] < best:
             best, best_state, best_epoch = vm["val_rmse"], snapshot(model), ep
         if early_stopping:
@@ -221,35 +239,71 @@ def fedavg_aggregate(states: List[Dict[str, torch.Tensor]], weights: List[int]) 
     return out
 
 
+def _to_arrays(state: Dict[str, torch.Tensor]) -> List[np.ndarray]:
+    return [v.detach().cpu().numpy() for v in state.values()]
+
+
+def _from_arrays(keys: List[str], arrays: List[np.ndarray], device) -> Dict[str, torch.Tensor]:
+    if len(keys) != len(arrays):
+        raise ValueError("received tensor count does not match the model")
+    return {k: torch.from_numpy(np.array(a, copy=True)).to(device) for k, a in zip(keys, arrays)}
+
+
 def run_fedavg(model, client_idx: List[np.ndarray], T: Tensors, train_cfg: Dict, fed_cfg: Dict,
                seed: int, device, log: Optional[Callable[[str], None]] = None,
-               on_round: Optional[Callable[[Dict], None]] = None) -> Dict:
-    """``on_round`` (optional) receives each round's history row; it may raise to abort training."""
+               on_round: Optional[Callable[[Dict], None]] = None, transport=None) -> Dict:
+    """``on_round`` (optional) receives each round's history row; it may raise to abort training.
+
+    Optimizer-state policy (``fed_cfg["optimizer_state"]``):
+      * ``reset_each_round`` (default; manuscript v1 protocol): every client starts
+        every round with a fresh Adam state (moments and bias-correction step).
+      * ``persist_per_client`` (revision): each client keeps ITS OWN Adam state
+        across rounds (valid here because participation is full, so every client
+        trains in every round); only the model weights are replaced by the global
+        model at each download.  Optimizer state is never communicated.
+    ``transport`` (optional, e.g. ``research.transport.LoopbackFederation``): the
+    global model and the client updates travel through it, and the received
+    tensors / sample counts are the ones used -- not in-memory copies.
+    """
     R, E, K = fed_cfg["num_rounds"], fed_cfg["local_epochs"], len(client_idx)
+    policy = fed_cfg.get("optimizer_state", "reset_each_round")
     idx_t = [torch.from_numpy(i).to(device) for i in client_idx]
     shards = [(T.Xtr[i], T.ytr[i]) for i in idx_t]
     gens = [torch.Generator().manual_seed(derive_seed(seed, "shuffle", "client", c)) for c in range(K)]
     sizes = [int(len(i)) for i in client_idx]
     global_state = snapshot(model)
+    keys = list(global_state.keys())
+    persistent_opts = [make_optimizer(model, train_cfg) for _ in range(K)] if policy == "persist_per_client" else None
     hist, client_rows = [], []
     best, best_state, best_round = float("inf"), None, None
     t0 = now(device)
     for r in range(1, R + 1):
         r0 = now(device)
-        states, ctimes = [], []
+        states, ctimes, weights = [], [], []
         for c in range(K):
-            model.load_state_dict(global_state)          # download
-            opt = make_optimizer(model, train_cfg)        # fresh local optimizer each round
+            if transport is None:
+                model.load_state_dict(global_state)          # download
+            else:
+                rx = transport.download(r, c, _to_arrays(global_state))
+                model.load_state_dict(_from_arrays(keys, rx, device))
+            # fresh local optimizer each round (v1), or the client's own persistent one
+            opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
             c0 = now(device)
             losses = [train_epoch(model, shards[c][0], shards[c][1], opt, gens[c],
                                   train_cfg["batch_size"], train_cfg["grad_clip"]) for _ in range(E)]
             ct = now(device) - c0
             ctimes.append(ct)
-            states.append(snapshot(model))                # upload
+            if transport is None:
+                states.append(snapshot(model))                # upload
+                weights.append(sizes[c])
+            else:
+                rx, n_rx = transport.upload(r, c, _to_arrays(snapshot(model)), sizes[c])
+                states.append(_from_arrays(keys, rx, device))
+                weights.append(n_rx)
             client_rows.append({"round": r, "client_id": c, "n_windows": sizes[c],
                                 "local_train_s": ct, "last_epoch_loss": losses[-1], "first_epoch_loss": losses[0]})
         a0 = now(device)
-        global_state = fedavg_aggregate(states, sizes)
+        global_state = fedavg_aggregate(states, weights)
         agg_t = now(device) - a0
         model.load_state_dict(global_state)
         v0 = now(device)

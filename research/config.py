@@ -24,7 +24,15 @@ DEFAULT_CKPT_DIR = os.path.join(BASE_DIR, "checkpoints", "v2")
 DATA_DIR = os.path.join(BASE_DIR, "CMAPSSData")
 
 METHODS = ("centralized", "fedavg", "local")
-PARTITIONS = ("iid_window", "dirichlet_window", "engine")
+# Original partitions (manuscript v1) + revision partitions.  New options are
+# opt-in through experiment overrides only, so the resolved configuration -- and
+# therefore the content hash -- of every original experiment is unchanged
+# (asserted in tests/test_revision.py against docs/provenance/).
+PARTITIONS = ("iid_window", "dirichlet_window", "engine",
+              "quantity_window", "quantity_matched", "dirichlet_balanced", "regime_engine")
+OPTIMIZER_STATE_POLICIES = ("reset_each_round", "persist_per_client")
+TRANSPORTS = ("inmemory", "tcp_loopback")
+LR_SCHEDULES = ("constant", "cosine")
 
 
 def load_protocol(path: str = DEFAULT_PROTOCOL) -> Dict[str, Any]:
@@ -70,16 +78,33 @@ def resolve_derived(cfg: Dict[str, Any]) -> Dict[str, Any]:
             cen["select_every"] = fed["local_epochs"]
         # Partition settings are irrelevant for the pooled baseline.
         cfg["fed"] = {k: fed[k] for k in ("num_rounds", "local_epochs")}
+        if cen.get("optimizer_reset_every") is not None and int(cen["optimizer_reset_every"]) < 1:
+            raise ValueError("centralized.optimizer_reset_every must be >= 1")
     else:
         cfg.pop("centralized", None)
         if fed["partition"] not in PARTITIONS:
             raise ValueError(f"Unknown partition {fed['partition']}")
-        if fed["partition"] == "dirichlet_window" and fed["dirichlet_alpha"] is None:
-            raise ValueError("dirichlet_window partition requires fed.dirichlet_alpha")
-        if fed["partition"] != "dirichlet_window":
+        alpha_kinds = ("dirichlet_window", "dirichlet_balanced", "quantity_matched")
+        if fed["partition"] in alpha_kinds and fed["dirichlet_alpha"] is None:
+            raise ValueError(f"{fed['partition']} partition requires fed.dirichlet_alpha")
+        if fed["partition"] not in alpha_kinds:
             fed["dirichlet_alpha"] = None
+        if fed["partition"] == "quantity_window" and fed.get("quantity_alpha") is None:
+            raise ValueError("quantity_window partition requires fed.quantity_alpha")
+        if fed["partition"] == "regime_engine" and fed.get("regime_purity") is None:
+            raise ValueError("regime_engine partition requires fed.regime_purity")
         if fed["fraction_fit"] != 1.0:
             raise NotImplementedError("Only full participation (fraction_fit=1.0) is implemented.")
+        if fed.get("optimizer_state", "reset_each_round") not in OPTIMIZER_STATE_POLICIES:
+            raise ValueError(f"Unknown fed.optimizer_state {fed.get('optimizer_state')}")
+        if fed.get("transport", "inmemory") not in TRANSPORTS:
+            raise ValueError(f"Unknown fed.transport {fed.get('transport')}")
+        if fed.get("compute_budget_epochs") is not None:
+            if fed["num_rounds"] * fed["local_epochs"] != fed["compute_budget_epochs"]:
+                raise ValueError(f"Fixed-compute violation: R x E = {fed['num_rounds']} x {fed['local_epochs']} "
+                                 f"!= {fed['compute_budget_epochs']}")
+    if cfg["train"].get("lr_schedule", "constant") not in LR_SCHEDULES:
+        raise ValueError(f"Unknown train.lr_schedule {cfg['train'].get('lr_schedule')}")
     if cfg["method"] not in METHODS:
         raise ValueError(f"Unknown method {cfg['method']}")
     return cfg
@@ -96,14 +121,51 @@ def grid_label(point: Dict[str, Any]) -> str:
     return ",".join(f"{k.split('.')[-1]}={v}" for k, v in point.items())
 
 
-def expand_experiment(protocol: Dict[str, Any], name: str) -> List[Dict[str, Any]]:
-    """Return one resolved config per grid point of experiment ``name``."""
-    exp = protocol["experiments"][name]
-    base = deep_update(protocol["base"], exp.get("overrides", {}))
-    base["method"] = exp["method"]
+class UnresolvedExperiment(RuntimeError):
+    """An experiment whose configuration depends on an output that does not exist yet
+    (``centralized_tuned`` before the tuning grid has been run and selected)."""
+
+
+def tuning_selection_path(out_dir: str, grid_experiment: str) -> str:
+    return os.path.join(out_dir, "tuning", f"{grid_experiment}.selection.json")
+
+
+def _grid_points(exp: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Cartesian product over ``grid``; ``grid_zip`` holds lists that vary TOGETHER
+    (e.g. rounds and local epochs of the fixed-compute sweep)."""
     grid = exp.get("grid", {})
     keys = list(grid.keys())
     points = [dict(zip(keys, vals)) for vals in itertools.product(*[grid[k] for k in keys])] or [{}]
+    z = exp.get("grid_zip")
+    if z:
+        if len({len(v) for v in z.values()}) != 1:
+            raise ValueError("grid_zip lists must have equal length")
+        zkeys = list(z.keys())
+        zpoints = [dict(zip(zkeys, vals)) for vals in zip(*[z[k] for k in zkeys])]
+        points = [dict(p, **zp) for p in points for zp in zpoints]
+    return points
+
+
+def expand_experiment(protocol: Dict[str, Any], name: str, out_dir: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Return one resolved config per grid point of experiment ``name``.
+
+    ``tuned_from`` experiments take their training hyperparameters from the
+    validation-only selection file written by ``research.tuning``; while that
+    file does not exist the experiment is unresolved (``UnresolvedExperiment``).
+    """
+    exp = protocol["experiments"][name]
+    base = deep_update(protocol["base"], exp.get("overrides", {}))
+    base["method"] = exp["method"]
+    if exp.get("tuned_from"):
+        sel_path = tuning_selection_path(out_dir or DEFAULT_OUT_DIR, exp["tuned_from"])
+        if not os.path.exists(sel_path):
+            raise UnresolvedExperiment(f"{name}: selection file {sel_path} not found; run the "
+                                       f"'{exp['tuned_from']}' grid and `python -m research.tuning` first")
+        with open(sel_path, "r", encoding="utf-8") as f:
+            sel = json.load(f)
+        for k, v in sel["selected_grid_point"].items():
+            set_dotted(base, k, v)
+    points = _grid_points(exp)
     out = []
     for point in points:
         cfg = copy.deepcopy(base)
@@ -130,13 +192,25 @@ def all_suites(protocol: Dict[str, Any]) -> List[str]:
     return sorted({s for e in protocol["experiments"].values() for s in e.get("suites", [])})
 
 
-def plan_runs(protocol: Dict[str, Any], experiments: List[str], seeds: List[int]) -> List[Dict[str, Any]]:
-    """Expand experiments x grid x seeds; identical resolved configs are de-duplicated."""
+def plan_runs(protocol: Dict[str, Any], experiments: List[str], seeds: List[int],
+              out_dir: Optional[str] = None, unresolved: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    """Expand experiments x grid x seeds; identical resolved configs are de-duplicated.
+
+    If ``unresolved`` is a list, experiments that cannot be resolved yet are
+    reported in it and skipped; otherwise ``UnresolvedExperiment`` propagates.
+    """
     plan, seen = [], {}
     for name in experiments:
         if name not in protocol["experiments"]:
             raise KeyError(f"Unknown experiment '{name}'. Known: {list(protocol['experiments'])}")
-        for point in expand_experiment(protocol, name):
+        try:
+            points = expand_experiment(protocol, name, out_dir)
+        except UnresolvedExperiment as ex:
+            if unresolved is None:
+                raise
+            unresolved.append(str(ex))
+            continue
+        for point in points:
             for seed in seeds:
                 rid = run_id(point["config"]["method"], point["config_hash"], seed)
                 entry = seen.get(rid)
@@ -156,8 +230,11 @@ def smoke_override(cfg: Dict[str, Any]) -> Dict[str, Any]:
         cfg["centralized"]["epochs"] = 2
         cfg["centralized"]["max_epochs_es"] = 2
         cfg["centralized"]["select_every"] = 1
+        if cfg["centralized"].get("optimizer_reset_every"):
+            cfg["centralized"]["optimizer_reset_every"] = 1
         cfg["fed"] = {"num_rounds": 2, "local_epochs": 1}
     else:
         cfg["fed"]["num_rounds"] = 2
         cfg["fed"]["local_epochs"] = 1
+        cfg["fed"].pop("compute_budget_epochs", None)   # smoke budget is not the paper budget
     return cfg

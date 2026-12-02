@@ -1,0 +1,3 @@
+2026-12-02 15:08:22 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning_final'] | experiments: [] | 0 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_150822.log
+2026-12-02 15:08:22 | WARNING | UNRESOLVED (skipped): centralized_tuned: selection file D:\maverick_federated_learning pipeline_rul\results\v2\tuning\pooled_tuning_grid.selection.json not found; run the 'pooled_tuning_grid' grid and `python -m research.tuning` first
+2026-12-02 15:08:22 | INFO    | Finished: {'done': 0, 'skipped': 0, 'failed': 0}

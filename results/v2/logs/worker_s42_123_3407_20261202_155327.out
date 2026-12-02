@@ -1,0 +1,16 @@
+2026-12-02 15:54:01 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning'] | experiments: [] | 108 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_155401.log
+2026-12-02 15:54:01 | INFO    | [1/108]
+2026-12-02 15:54:01 | INFO    | SKIP centralized-5c3d679470-s42 (complete)
+2026-12-02 15:54:01 | INFO    | [2/108]
+2026-12-02 15:54:01 | INFO    | SKIP centralized-5c3d679470-s123 (complete)
+2026-12-02 15:54:01 | INFO    | [3/108]
+2026-12-02 15:54:01 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5c3d679470-s3407.prev_20261202_155401
+2026-12-02 15:54:07 | INFO    | RUN centralized-5c3d679470-s3407 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=constant | seed=3407
+2026-12-02 15:54:34 | INFO    |     epoch   1/100 loss= 5420.139 val_rmse=64.128
+2026-12-02 15:54:55 | INFO    |     epoch   5/100 loss=  575.206 val_rmse=21.619
+2026-12-02 15:55:13 | INFO    |     epoch  10/100 loss=  267.807 val_rmse=14.389
+2026-12-02 15:55:36 | INFO    |     epoch  15/100 loss=  208.677 val_rmse=13.785
+2026-12-02 15:55:59 | INFO    |     epoch  20/100 loss=  199.162 val_rmse=13.510
+2026-12-02 15:56:23 | INFO    |     epoch  25/100 loss=  187.421 val_rmse=13.539
+2026-12-02 15:56:41 | INFO    |     epoch  30/100 loss=  178.517 val_rmse=13.677
+2026-12-02 15:57:00 | INFO    |     epoch  35/100 loss=  170.431 val_rmse=12.826

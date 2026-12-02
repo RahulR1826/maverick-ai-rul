@@ -9,6 +9,7 @@ joblib>=1.3.0
 tqdm>=4.66.0
 openpyxl>=3.1.0
 pytest>=7.0
+scipy>=1.10  # research/stats.py (t-intervals)
 fastapi>=0.110
 uvicorn>=0.29
 httpx>=0.27

@@ -1,0 +1,29 @@
+{
+  "grid_experiment": "pooled_tuning_grid",
+  "protocol": "configs/fd001_protocol.json",
+  "selected_grid_point": {
+    "train.learning_rate": 0.003,
+    "train.weight_decay": 1e-05,
+    "train.batch_size": 128,
+    "train.lr_schedule": "cosine"
+  },
+  "selected_grid_label": "learning_rate=0.003,weight_decay=1e-05,batch_size=128,lr_schedule=cosine",
+  "selected_config_hash": "4af01ae87c",
+  "selection_metric": "mean over seeds of the selected-checkpoint validation RMSE (10 FD001 validation engines)",
+  "selection_value": 12.051582572967192,
+  "selection_value_std": 0.21834354272271184,
+  "runner_up": {
+    "grid_label": "learning_rate=0.003,weight_decay=1e-05,batch_size=256,lr_schedule=cosine",
+    "val_rmse_mean": 12.257524722504668
+  },
+  "n_configurations": 36,
+  "seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    9001
+  ],
+  "test_set_used": false,
+  "created": "2026-12-02T23:22:11"
+}

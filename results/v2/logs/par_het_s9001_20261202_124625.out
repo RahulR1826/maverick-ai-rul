@@ -1,0 +1,346 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 44, in <module>
+    from research import trainer as TR
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 49, in <module>
+    from research.partition import derive_seed
+  File "D:\maverick_federated_learning pipeline_rul\research\partition.py", line 57, in <module>
+    from research.data import WindowSet
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 34, in <module>
+    from sklearn.preprocessing import MinMaxScaler
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\__init__.py", line 83, in <module>
+    from .base import clone
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py", line 19, in <module>
+    from .utils import _IS_32BIT
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\utils\__init__.py", line 22, in <module>
+    from ._param_validation import Interval, validate_params
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\utils\_param_validation.py", line 15, in <module>
+    from .validation import _is_arraylike_not_scalar
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\utils\validation.py", line 28, in <module>
+    from ..utils._array_api import _asarray_with_order, _is_numpy_namespace, get_namespace
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\utils\_array_api.py", line 9, in <module>
+    from .fixes import parse_version
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\utils\fixes.py", line 18, in <module>
+    import scipy.stats
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\scipy\stats\__init__.py", line 628, in <module>
+    from ._stats_py import *
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\scipy\stats\_stats_py.py", line 40, in <module>
+    from scipy.spatial import distance_matrix
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\scipy\spatial\__init__.py", line 113, in <module>
+    from ._qhull import *
+  File "scipy/spatial/_qhull.pyx", line 1, in init scipy.spatial._qhull
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\scipy\linalg\__init__.py", line 201, in <module>
+    from ._misc import *
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1026, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1148, in path_stats
+SystemError: error return without exception set
+2026-12-02 15:08:52 | INFO    | Protocols: ['configs/fd002_protocol.json'] | suites: ['operating_condition', 'fd002_baseline'] | experiments: [] | 10 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_150852.log
+2026-12-02 15:08:52 | INFO    | [1/10]
+2026-12-02 15:08:56 | ERROR   | FAILED centralized-655d066860-s9001: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:08:56 | INFO    | [2/10]
+2026-12-02 15:08:57 | ERROR   | FAILED fedavg-c8c51302b1-s9001: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:08:57 | INFO    | [3/10]
+2026-12-02 15:08:57 | ERROR   | FAILED local-1d7f163856-s9001: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:08:57 | INFO    | [4/10]
+2026-12-02 15:09:00 | ERROR   | FAILED centralized-97e85d4e52-s9001: Unable to allocate 15.5 MiB for an array with shape (31848, 30, 17) and data type bool
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 392, in prepare_multi
+    validate_prepared(pd_, data_cfg)
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 402, in validate_prepared
+    if not (np.isfinite(ws.X).all() and np.isfinite(ws.y).all()):
+            ^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 15.5 MiB for an array with shape (31848, 30, 17) and data type bool
+
+2026-12-02 15:09:00 | INFO    | [5/10]
+2026-12-02 15:09:04 | ERROR   | FAILED fedavg-f13dfbef2d-s9001: Unable to allocate 3.37 MiB for an array with shape (13, 33991) and data type float64
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 366, in prepare_multi
+    ws, yu = make_test_windows(_norm(te), rul, cols, W, cap_rul if data_cfg["cap_test_rul"] else None)
+                               ^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 351, in _norm
+    S = df[s_cols].to_numpy(np.float64)
+        ~~^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 4128, in __getitem__
+    data = self._take_with_is_copy(indexer, axis=1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\generic.py", line 4175, in _take_with_is_copy
+    result = self.take(indices=indices, axis=axis)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\generic.py", line 4155, in take
+    new_data = self._mgr.take(
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\internals\managers.py", line 913, in take
+    return self.reindex_indexer(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\internals\managers.py", line 699, in reindex_indexer
+    new_blocks = self._slice_take_blocks_ax0(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\internals\managers.py", line 862, in _slice_take_blocks_ax0
+    nb = blk.take_nd(taker, axis=0, new_mgr_locs=mgr_locs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\internals\blocks.py", line 1373, in take_nd
+    new_values = algos.take_nd(
+                 ^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\array_algos\take.py", line 117, in take_nd
+    return _take_nd_ndarray(arr, indexer, axis, fill_value, allow_fill)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\array_algos\take.py", line 157, in _take_nd_ndarray
+    out = np.empty(out_shape, dtype=dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 3.37 MiB for an array with shape (13, 33991) and data type float64
+
+2026-12-02 15:09:04 | INFO    | [6/10]
+2026-12-02 15:09:07 | ERROR   | FAILED fedavg-b1fafde132-s9001: Unable to allocate 62.0 MiB for an array with shape (31848, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 361, in prepare_multi
+    train = make_windows(_norm(tr_all), cols, W, S_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 166, in make_windows
+    return WindowSet(np.stack(Xs).astype(np.float32), np.asarray(ys, np.float32),
+                     ^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\core\shape_base.py", line 456, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 62.0 MiB for an array with shape (31848, 30, 17) and data type float32
+
+2026-12-02 15:09:07 | INFO    | [7/10]
+2026-12-02 15:09:11 | ERROR   | FAILED fedavg-4125dd8519-s9001: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:09:11 | INFO    | [8/10]
+2026-12-02 15:09:11 | ERROR   | FAILED local-9c20ca616e-s9001: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:09:11 | INFO    | [9/10]
+2026-12-02 15:09:11 | ERROR   | FAILED local-f4110a4110-s9001: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:09:11 | INFO    | [10/10]
+2026-12-02 15:09:11 | ERROR   | FAILED local-ead3f9b267-s9001: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+2026-12-02 15:09:11 | INFO    | Finished: {'done': 0, 'skipped': 0, 'failed': 10}

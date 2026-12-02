@@ -1,0 +1,215 @@
+2026-12-02 15:08:29 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['heterogeneity'] | experiments: [] | 18 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_150829.log
+2026-12-02 15:08:29 | INFO    | [1/18]
+2026-12-02 15:08:29 | INFO    | SKIP fedavg-71734842ce-s42 (complete)
+2026-12-02 15:08:29 | INFO    | [2/18]
+2026-12-02 15:08:29 | INFO    | SKIP fedavg-6eff4c3460-s42 (complete)
+2026-12-02 15:08:29 | INFO    | [3/18]
+2026-12-02 15:08:29 | INFO    | SKIP fedavg-b0693f81aa-s42 (complete)
+2026-12-02 15:08:29 | INFO    | [4/18]
+2026-12-02 15:08:30 | INFO    | RUN local-75f056e43e-s42 | local_dirichlet dirichlet_alpha=1.0 | seed=42
+2026-12-02 15:08:30 | INFO    |   local client 0 (2545 windows)
+2026-12-02 15:09:00 | INFO    |     client 0: val=12.70 test_rmse(sel)=14.41
+2026-12-02 15:09:00 | INFO    |   local client 1 (2026 windows)
+2026-12-02 15:09:21 | INFO    |     client 1: val=13.67 test_rmse(sel)=13.59
+2026-12-02 15:09:21 | INFO    |   local client 2 (2020 windows)
+2026-12-02 15:09:50 | INFO    |     client 2: val=15.19 test_rmse(sel)=14.00
+2026-12-02 15:09:50 | INFO    |   local client 3 (3184 windows)
+2026-12-02 15:10:31 | INFO    |     client 3: val=13.39 test_rmse(sel)=16.32
+2026-12-02 15:10:31 | INFO    |   local client 4 (5855 windows)
+2026-12-02 15:11:42 | INFO    |     client 4: val=12.57 test_rmse(sel)=15.02
+2026-12-02 15:11:42 | INFO    | DONE local-75f056e43e-s42 | test RMSE selected=14.668 final=13.995 | NASA selected=418.2
+2026-12-02 15:11:42 | INFO    | [5/18]
+2026-12-02 15:11:42 | INFO    | RUN local-15bfac9927-s42 | local_dirichlet dirichlet_alpha=0.5 | seed=42
+2026-12-02 15:11:42 | INFO    |   local client 0 (2114 windows)
+2026-12-02 15:12:12 | INFO    |     client 0: val=13.42 test_rmse(sel)=14.64
+2026-12-02 15:12:12 | INFO    |   local client 1 (3133 windows)
+2026-12-02 15:12:50 | INFO    |     client 1: val=13.80 test_rmse(sel)=15.77
+2026-12-02 15:12:50 | INFO    |   local client 2 (3147 windows)
+2026-12-02 15:13:29 | INFO    |     client 2: val=22.32 test_rmse(sel)=17.32
+2026-12-02 15:13:29 | INFO    |   local client 3 (3069 windows)
+2026-12-02 15:14:10 | INFO    |     client 3: val=13.75 test_rmse(sel)=14.37
+2026-12-02 15:14:10 | INFO    |   local client 4 (4167 windows)
+2026-12-02 15:15:04 | INFO    |     client 4: val=13.89 test_rmse(sel)=15.96
+2026-12-02 15:15:04 | INFO    | DONE local-15bfac9927-s42 | test RMSE selected=15.610 final=15.874 | NASA selected=462.2
+2026-12-02 15:15:04 | INFO    | [6/18]
+2026-12-02 15:15:04 | INFO    | RUN local-8a2aef70cc-s42 | local_dirichlet dirichlet_alpha=0.1 | seed=42
+2026-12-02 15:15:04 | INFO    |   local client 0 (2313 windows)
+2026-12-02 15:15:38 | INFO    |     client 0: val=29.15 test_rmse(sel)=21.94
+2026-12-02 15:15:38 | INFO    |   local client 1 (8555 windows)
+2026-12-02 15:17:23 | INFO    |     client 1: val=12.70 test_rmse(sel)=15.74
+2026-12-02 15:17:23 | INFO    |   local client 2 (647 windows)
+2026-12-02 15:17:37 | INFO    |     client 2: val=41.32 test_rmse(sel)=35.76
+2026-12-02 15:17:37 | INFO    |   local client 3 (846 windows)
+2026-12-02 15:17:54 | INFO    |     client 3: val=27.15 test_rmse(sel)=20.30
+2026-12-02 15:17:54 | INFO    |   local client 4 (3269 windows)
+2026-12-02 15:18:40 | INFO    |     client 4: val=16.54 test_rmse(sel)=14.44
+2026-12-02 15:18:40 | INFO    | DONE local-8a2aef70cc-s42 | test RMSE selected=21.634 final=22.884 | NASA selected=962.1
+2026-12-02 15:18:40 | INFO    | [7/18]
+2026-12-02 15:18:40 | INFO    | RUN fedavg-ffa53c5b71-s42 | fedavg_dirichlet_balanced dirichlet_alpha=1.0 | seed=42
+2026-12-02 15:18:49 | INFO    |     round   1/20 val_rmse=44.945 round_s=9.10
+2026-12-02 15:18:58 | INFO    |     round   2/20 val_rmse=38.822 round_s=9.00
+2026-12-02 15:19:07 | INFO    |     round   3/20 val_rmse=18.989 round_s=9.03
+2026-12-02 15:19:16 | INFO    |     round   4/20 val_rmse=16.002 round_s=9.21
+2026-12-02 15:19:25 | INFO    |     round   5/20 val_rmse=14.590 round_s=9.08
+2026-12-02 15:19:34 | INFO    |     round   6/20 val_rmse=13.999 round_s=9.02
+2026-12-02 15:19:43 | INFO    |     round   7/20 val_rmse=14.557 round_s=9.14
+2026-12-02 15:19:52 | INFO    |     round   8/20 val_rmse=13.844 round_s=9.02
+2026-12-02 15:20:01 | INFO    |     round   9/20 val_rmse=13.366 round_s=9.00
+2026-12-02 15:20:11 | INFO    |     round  10/20 val_rmse=13.061 round_s=9.13
+2026-12-02 15:20:20 | INFO    |     round  11/20 val_rmse=12.844 round_s=9.02
+2026-12-02 15:20:29 | INFO    |     round  12/20 val_rmse=12.905 round_s=8.98
+2026-12-02 15:20:38 | INFO    |     round  13/20 val_rmse=12.764 round_s=9.05
+2026-12-02 15:20:47 | INFO    |     round  14/20 val_rmse=12.897 round_s=8.98
+2026-12-02 15:20:56 | INFO    |     round  15/20 val_rmse=12.974 round_s=9.44
+2026-12-02 15:21:05 | INFO    |     round  16/20 val_rmse=12.875 round_s=9.07
+2026-12-02 15:21:14 | INFO    |     round  17/20 val_rmse=12.753 round_s=8.97
+2026-12-02 15:21:23 | INFO    |     round  18/20 val_rmse=12.533 round_s=9.06
+2026-12-02 15:21:32 | INFO    |     round  19/20 val_rmse=12.639 round_s=9.05
+2026-12-02 15:21:41 | INFO    |     round  20/20 val_rmse=12.631 round_s=9.00
+2026-12-02 15:21:41 | INFO    | DONE fedavg-ffa53c5b71-s42 | test RMSE selected=13.444 final=13.319 | NASA selected=320.3
+2026-12-02 15:21:41 | INFO    | [8/18]
+2026-12-02 15:21:41 | INFO    | RUN fedavg-fd67bf7fc3-s42 | fedavg_dirichlet_balanced dirichlet_alpha=0.5 | seed=42
+2026-12-02 15:21:50 | INFO    |     round   1/20 val_rmse=48.630 round_s=8.92
+2026-12-02 15:21:59 | INFO    |     round   2/20 val_rmse=41.576 round_s=8.97
+2026-12-02 15:22:08 | INFO    |     round   3/20 val_rmse=20.445 round_s=9.00
+2026-12-02 15:22:17 | INFO    |     round   4/20 val_rmse=16.689 round_s=9.07
+2026-12-02 15:22:26 | INFO    |     round   5/20 val_rmse=15.151 round_s=8.97
+2026-12-02 15:22:35 | INFO    |     round   6/20 val_rmse=14.440 round_s=8.93
+2026-12-02 15:22:44 | INFO    |     round   7/20 val_rmse=13.716 round_s=8.97
+2026-12-02 15:22:53 | INFO    |     round   8/20 val_rmse=13.540 round_s=9.05
+2026-12-02 15:23:02 | INFO    |     round   9/20 val_rmse=13.533 round_s=9.11
+2026-12-02 15:23:11 | INFO    |     round  10/20 val_rmse=13.648 round_s=8.96
+2026-12-02 15:23:20 | INFO    |     round  11/20 val_rmse=13.154 round_s=8.80
+2026-12-02 15:23:29 | INFO    |     round  12/20 val_rmse=13.159 round_s=9.07
+2026-12-02 15:23:38 | INFO    |     round  13/20 val_rmse=13.286 round_s=9.15
+2026-12-02 15:23:47 | INFO    |     round  14/20 val_rmse=13.384 round_s=9.04
+2026-12-02 15:23:57 | INFO    |     round  15/20 val_rmse=12.773 round_s=9.17
+2026-12-02 15:24:06 | INFO    |     round  16/20 val_rmse=12.761 round_s=9.14
+2026-12-02 15:24:15 | INFO    |     round  17/20 val_rmse=13.432 round_s=8.94
+2026-12-02 15:24:24 | INFO    |     round  18/20 val_rmse=12.592 round_s=8.95
+2026-12-02 15:24:33 | INFO    |     round  19/20 val_rmse=12.793 round_s=8.99
+2026-12-02 15:24:42 | INFO    |     round  20/20 val_rmse=12.960 round_s=8.98
+2026-12-02 15:24:42 | INFO    | DONE fedavg-fd67bf7fc3-s42 | test RMSE selected=13.408 final=12.824 | NASA selected=297.1
+2026-12-02 15:24:42 | INFO    | [9/18]
+2026-12-02 15:24:42 | INFO    | RUN fedavg-5d90aef3d7-s42 | fedavg_dirichlet_balanced dirichlet_alpha=0.1 | seed=42
+2026-12-02 15:24:51 | INFO    |     round   1/20 val_rmse=49.532 round_s=8.93
+2026-12-02 15:25:00 | INFO    |     round   2/20 val_rmse=41.643 round_s=9.59
+2026-12-02 15:25:10 | INFO    |     round   3/20 val_rmse=21.478 round_s=9.30
+2026-12-02 15:25:19 | INFO    |     round   4/20 val_rmse=19.351 round_s=9.27
+2026-12-02 15:25:28 | INFO    |     round   5/20 val_rmse=15.950 round_s=8.98
+2026-12-02 15:25:37 | INFO    |     round   6/20 val_rmse=14.628 round_s=9.17
+2026-12-02 15:25:46 | INFO    |     round   7/20 val_rmse=15.334 round_s=9.04
+2026-12-02 15:25:55 | INFO    |     round   8/20 val_rmse=14.424 round_s=9.08
+2026-12-02 15:26:04 | INFO    |     round   9/20 val_rmse=14.317 round_s=9.23
+2026-12-02 15:26:13 | INFO    |     round  10/20 val_rmse=14.454 round_s=8.99
+2026-12-02 15:26:23 | INFO    |     round  11/20 val_rmse=14.544 round_s=9.22
+2026-12-02 15:26:32 | INFO    |     round  12/20 val_rmse=14.162 round_s=9.04
+2026-12-02 15:26:41 | INFO    |     round  13/20 val_rmse=14.020 round_s=9.39
+2026-12-02 15:26:50 | INFO    |     round  14/20 val_rmse=14.206 round_s=9.08
+2026-12-02 15:27:00 | INFO    |     round  15/20 val_rmse=14.082 round_s=9.31
+2026-12-02 15:27:09 | INFO    |     round  16/20 val_rmse=14.152 round_s=9.06
+2026-12-02 15:27:18 | INFO    |     round  17/20 val_rmse=13.839 round_s=9.03
+2026-12-02 15:27:27 | INFO    |     round  18/20 val_rmse=13.856 round_s=9.04
+2026-12-02 15:27:36 | INFO    |     round  19/20 val_rmse=13.713 round_s=9.05
+2026-12-02 15:27:45 | INFO    |     round  20/20 val_rmse=13.663 round_s=8.93
+2026-12-02 15:27:45 | INFO    | DONE fedavg-5d90aef3d7-s42 | test RMSE selected=13.401 final=13.401 | NASA selected=279.1
+2026-12-02 15:27:45 | INFO    | [10/18]
+2026-12-02 15:27:45 | INFO    | RUN local-959c16d3d4-s42 | local_dirichlet_balanced dirichlet_alpha=1.0 | seed=42
+2026-12-02 15:27:45 | INFO    |   local client 0 (3125 windows)
+2026-12-02 15:28:28 | INFO    |     client 0: val=14.00 test_rmse(sel)=16.34
+2026-12-02 15:28:28 | INFO    |   local client 1 (3126 windows)
+2026-12-02 15:29:12 | INFO    |     client 1: val=13.80 test_rmse(sel)=14.54
+2026-12-02 15:29:12 | INFO    |   local client 2 (3126 windows)
+2026-12-02 15:29:56 | INFO    |     client 2: val=13.00 test_rmse(sel)=14.47
+2026-12-02 15:29:56 | INFO    |   local client 3 (3127 windows)
+2026-12-02 15:30:39 | INFO    |     client 3: val=14.24 test_rmse(sel)=14.50
+2026-12-02 15:30:39 | INFO    |   local client 4 (3126 windows)
+2026-12-02 15:31:23 | INFO    |     client 4: val=13.50 test_rmse(sel)=16.74
+2026-12-02 15:31:23 | INFO    | DONE local-959c16d3d4-s42 | test RMSE selected=15.314 final=15.490 | NASA selected=476.5
+2026-12-02 15:31:23 | INFO    | [11/18]
+2026-12-02 15:31:23 | INFO    | RUN local-60000ae464-s42 | local_dirichlet_balanced dirichlet_alpha=0.5 | seed=42
+2026-12-02 15:31:23 | INFO    |   local client 0 (3125 windows)
+2026-12-02 15:32:06 | INFO    |     client 0: val=19.49 test_rmse(sel)=16.07
+2026-12-02 15:32:06 | INFO    |   local client 1 (3126 windows)
+2026-12-02 15:32:49 | INFO    |     client 1: val=13.31 test_rmse(sel)=13.54
+2026-12-02 15:32:49 | INFO    |   local client 2 (3125 windows)
+2026-12-02 15:33:32 | INFO    |     client 2: val=13.43 test_rmse(sel)=14.40
+2026-12-02 15:33:32 | INFO    |   local client 3 (3127 windows)
+2026-12-02 15:34:15 | INFO    |     client 3: val=14.59 test_rmse(sel)=16.43
+2026-12-02 15:34:15 | INFO    |   local client 4 (3127 windows)
+2026-12-02 15:34:58 | INFO    |     client 4: val=13.80 test_rmse(sel)=16.45
+2026-12-02 15:34:58 | INFO    | DONE local-60000ae464-s42 | test RMSE selected=15.377 final=16.112 | NASA selected=441.9
+2026-12-02 15:34:58 | INFO    | [12/18]
+2026-12-02 15:34:58 | INFO    | RUN local-b3da0c7deb-s42 | local_dirichlet_balanced dirichlet_alpha=0.1 | seed=42
+2026-12-02 15:34:58 | INFO    |   local client 0 (3125 windows)
+2026-12-02 15:35:41 | INFO    |     client 0: val=14.12 test_rmse(sel)=15.40
+2026-12-02 15:35:41 | INFO    |   local client 1 (3126 windows)
+2026-12-02 15:36:24 | INFO    |     client 1: val=18.08 test_rmse(sel)=16.39
+2026-12-02 15:36:24 | INFO    |   local client 2 (3127 windows)
+2026-12-02 15:37:06 | INFO    |     client 2: val=28.63 test_rmse(sel)=22.68
+2026-12-02 15:37:06 | INFO    |   local client 3 (3126 windows)
+2026-12-02 15:37:49 | INFO    |     client 3: val=18.67 test_rmse(sel)=21.11
+2026-12-02 15:37:49 | INFO    |   local client 4 (3126 windows)
+2026-12-02 15:38:32 | INFO    |     client 4: val=17.18 test_rmse(sel)=18.02
+2026-12-02 15:38:32 | INFO    | DONE local-b3da0c7deb-s42 | test RMSE selected=18.720 final=21.409 | NASA selected=719.9
+2026-12-02 15:38:32 | INFO    | [13/18]
+2026-12-02 15:38:32 | INFO    | RUN fedavg-49cbca6c38-s42 | fedavg_quantity_matched dirichlet_alpha=1.0 | seed=42
+2026-12-02 15:38:42 | INFO    |     round   1/20 val_rmse=48.068 round_s=9.46
+2026-12-02 15:38:51 | INFO    |     round   2/20 val_rmse=28.943 round_s=9.12
+2026-12-02 15:39:00 | INFO    |     round   3/20 val_rmse=18.905 round_s=8.92
+2026-12-02 15:39:09 | INFO    |     round   4/20 val_rmse=15.710 round_s=8.88
+2026-12-02 15:39:18 | INFO    |     round   5/20 val_rmse=14.512 round_s=8.79
+2026-12-02 15:39:24 | INFO    |     round   6/20 val_rmse=13.824 round_s=6.71
+2026-12-02 15:39:30 | INFO    |     round   7/20 val_rmse=13.484 round_s=5.51
+2026-12-02 15:39:35 | INFO    |     round   8/20 val_rmse=13.033 round_s=5.57
+2026-12-02 15:39:42 | INFO    |     round   9/20 val_rmse=12.925 round_s=6.59
+2026-12-02 15:39:48 | INFO    |     round  10/20 val_rmse=13.086 round_s=5.57
+2026-12-02 15:39:53 | INFO    |     round  11/20 val_rmse=13.272 round_s=5.67
+2026-12-02 15:39:59 | INFO    |     round  12/20 val_rmse=12.628 round_s=5.71
+2026-12-02 15:40:05 | INFO    |     round  13/20 val_rmse=12.639 round_s=5.69
+2026-12-02 15:40:13 | INFO    |     round  14/20 val_rmse=12.531 round_s=8.40
+2026-12-02 15:40:21 | INFO    |     round  15/20 val_rmse=12.774 round_s=8.40
+2026-12-02 15:40:29 | INFO    |     round  16/20 val_rmse=12.590 round_s=7.62
+2026-12-02 15:40:37 | INFO    |     round  17/20 val_rmse=12.484 round_s=7.54
+2026-12-02 15:40:44 | INFO    |     round  18/20 val_rmse=12.470 round_s=7.56
+2026-12-02 15:40:52 | INFO    |     round  19/20 val_rmse=12.405 round_s=7.55
+2026-12-02 15:40:59 | INFO    |     round  20/20 val_rmse=12.401 round_s=7.62
+2026-12-02 15:40:59 | INFO    | DONE fedavg-49cbca6c38-s42 | test RMSE selected=13.380 final=13.380 | NASA selected=324.3
+2026-12-02 15:40:59 | INFO    | [14/18]
+2026-12-02 15:41:00 | INFO    | RUN fedavg-11a8dc40b9-s42 | fedavg_quantity_matched dirichlet_alpha=0.5 | seed=42
+2026-12-02 15:41:08 | INFO    |     round   1/20 val_rmse=45.554 round_s=8.19
+2026-12-02 15:41:17 | INFO    |     round   2/20 val_rmse=35.473 round_s=8.63
+2026-12-02 15:41:25 | INFO    |     round   3/20 val_rmse=17.579 round_s=8.71
+2026-12-02 15:41:33 | INFO    |     round   4/20 val_rmse=15.345 round_s=7.90
+2026-12-02 15:41:41 | INFO    |     round   5/20 val_rmse=14.180 round_s=8.11
+2026-12-02 15:41:50 | INFO    |     round   6/20 val_rmse=14.165 round_s=8.36
+2026-12-02 15:41:58 | INFO    |     round   7/20 val_rmse=13.381 round_s=8.33
+2026-12-02 15:42:07 | INFO    |     round   8/20 val_rmse=13.479 round_s=8.99
+2026-12-02 15:42:16 | INFO    |     round   9/20 val_rmse=13.332 round_s=8.74
+2026-12-02 15:42:23 | INFO    |     round  10/20 val_rmse=13.164 round_s=7.62
+2026-12-02 15:42:30 | INFO    |     round  11/20 val_rmse=12.713 round_s=7.08
+2026-12-02 15:42:38 | INFO    |     round  12/20 val_rmse=12.672 round_s=7.50
+2026-12-02 15:42:45 | INFO    |     round  13/20 val_rmse=13.019 round_s=7.01
+2026-12-02 15:42:52 | INFO    |     round  14/20 val_rmse=12.733 round_s=7.20
+2026-12-02 15:42:59 | INFO    |     round  15/20 val_rmse=12.613 round_s=7.09
+2026-12-02 15:43:06 | INFO    |     round  16/20 val_rmse=12.526 round_s=7.04
+2026-12-02 15:43:15 | INFO    |     round  17/20 val_rmse=12.415 round_s=8.52
+2026-12-02 15:43:23 | INFO    |     round  18/20 val_rmse=12.340 round_s=8.71
+2026-12-02 15:43:32 | INFO    |     round  19/20 val_rmse=12.258 round_s=8.71
+2026-12-02 15:43:41 | INFO    |     round  20/20 val_rmse=12.578 round_s=8.67
+2026-12-02 15:43:41 | INFO    | DONE fedavg-11a8dc40b9-s42 | test RMSE selected=13.683 final=12.845 | NASA selected=347.8
+2026-12-02 15:43:41 | INFO    | [15/18]
+2026-12-02 15:43:41 | INFO    | RUN fedavg-22feb6f140-s42 | fedavg_quantity_matched dirichlet_alpha=0.1 | seed=42
+2026-12-02 15:43:50 | INFO    |     round   1/20 val_rmse=46.204 round_s=8.35
+2026-12-02 15:43:58 | INFO    |     round   2/20 val_rmse=32.274 round_s=8.71
+2026-12-02 15:44:07 | INFO    |     round   3/20 val_rmse=20.634 round_s=8.85
+2026-12-02 15:44:16 | INFO    |     round   4/20 val_rmse=13.949 round_s=8.67
+2026-12-02 15:44:25 | INFO    |     round   5/20 val_rmse=15.261 round_s=8.68
+2026-12-02 15:44:33 | INFO    |     round   6/20 val_rmse=13.721 round_s=8.14
+2026-12-02 15:44:40 | INFO    |     round   7/20 val_rmse=12.943 round_s=7.60
+2026-12-02 15:44:48 | INFO    |     round   8/20 val_rmse=12.594 round_s=7.17
+2026-12-02 15:44:54 | INFO    |     round   9/20 val_rmse=13.370 round_s=6.92
+2026-12-02 15:45:02 | INFO    |     round  10/20 val_rmse=12.590 round_s=7.10
+2026-12-02 15:45:09 | INFO    |     round  11/20 val_rmse=12.763 round_s=7.11
+2026-12-02 15:45:17 | INFO    |     round  12/20 val_rmse=12.445 round_s=7.99
+2026-12-02 15:45:27 | INFO    |     round  13/20 val_rmse=12.537 round_s=9.97

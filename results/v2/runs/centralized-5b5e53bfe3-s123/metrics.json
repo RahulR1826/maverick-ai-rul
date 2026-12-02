@@ -1,0 +1,131 @@
+{
+  "run_id": "centralized-5b5e53bfe3-s123",
+  "method": "centralized",
+  "seed": 123,
+  "experiment": "pooled_tuning_grid",
+  "grid_point": {
+    "train.learning_rate": 0.003,
+    "train.weight_decay": 1e-05,
+    "train.batch_size": 256,
+    "train.lr_schedule": "constant"
+  },
+  "config_hash": "5b5e53bfe3",
+  "smoke": false,
+  "protocol": "configs/fd001_protocol.json",
+  "data": {
+    "dataset_id": "FD001",
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 90,
+    "n_val_engines": 10,
+    "n_test_engines": 100,
+    "val_units": [
+      9,
+      10,
+      20,
+      42,
+      61,
+      69,
+      72,
+      83,
+      95,
+      97
+    ],
+    "n_train_windows": 15630,
+    "n_val_windows": 2101,
+    "scaler": "MinMaxScaler(0,1) fitted on training engines only",
+    "constant_train_features": [
+      "os_3"
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 18240,
+    "subsets": [
+      "FD001"
+    ],
+    "normalization": "minmax_global",
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "test_selected": null,
+  "test_final": null,
+  "test_note": "Validation-only tuning run: the test set was NOT evaluated.",
+  "val": {
+    "best_val_rmse": 12.72739756566498,
+    "selected_at_epoch": 55,
+    "final_val_rmse": 15.846994457550048,
+    "epochs_run": 100,
+    "final_epoch": 100,
+    "early_stopped_at": null,
+    "n_candidates": 20,
+    "sample_passes": 100
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "reset_every_epochs": null,
+    "lr_schedule": "constant"
+  },
+  "timing": {
+    "wall_s": 149.72597599998699,
+    "train_compute_s": 144.78381260001333
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "total_bytes": 0,
+    "note": "No model exchange. Raw training data would have to be centralised instead.",
+    "raw_training_data_float32_bytes_estimate": 1313280,
+    "raw_training_data_float32_bytes_estimate_note": "= per-cycle table rows x (features + label) x 4 B (NOT the windows); see data_transfer",
+    "data_transfer": {
+      "n_train_windows": 15630,
+      "window_shape": [
+        30,
+        17
+      ],
+      "dtype": "float32",
+      "windows_feature_bytes": 31885200,
+      "windows_label_bytes": 62520,
+      "windows_total_bytes": 31947720,
+      "windows_total_MB": 31.94772,
+      "windows_total_MiB": 30.46772003173828,
+      "windows_feature_MB": 31.8852,
+      "windows_feature_MiB": 30.408096313476562,
+      "metadata_note": "No metadata (engine ids, cycle numbers, scaler) included; engine id + cycle as int32 would add 125040 bytes for windows or 145920 for the cycle table.",
+      "n_train_cycle_rows": 18240,
+      "cycle_table_feature_bytes": 1240320,
+      "cycle_table_label_bytes": 72960,
+      "cycle_table_total_bytes": 1313280,
+      "cycle_table_total_MB": 1.31328,
+      "cycle_table_total_MiB": 1.25244140625
+    }
+  },
+  "finished": "2026-12-02T14:41:20",
+  "status": "complete"
+}

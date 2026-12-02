@@ -1,0 +1,939 @@
+2026-12-02 15:08:40 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['heterogeneity'] | experiments: [] | 18 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_150840.log
+2026-12-02 15:08:40 | INFO    | [1/18]
+2026-12-02 15:08:40 | INFO    | SKIP fedavg-71734842ce-s3407 (complete)
+2026-12-02 15:08:40 | INFO    | [2/18]
+2026-12-02 15:08:40 | INFO    | SKIP fedavg-6eff4c3460-s3407 (complete)
+2026-12-02 15:08:40 | INFO    | [3/18]
+2026-12-02 15:08:40 | INFO    | SKIP fedavg-b0693f81aa-s3407 (complete)
+2026-12-02 15:08:40 | INFO    | [4/18]
+2026-12-02 15:08:41 | INFO    | RUN local-75f056e43e-s3407 | local_dirichlet dirichlet_alpha=1.0 | seed=3407
+2026-12-02 15:08:41 | INFO    |   local client 0 (4513 windows)
+2026-12-02 15:08:43 | ERROR   | FAILED local-75f056e43e-s3407: 
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 9, in <module>
+    import sympy
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sympy\__init__.py", line 77, in <module>
+    from .polys import (Poly, PurePoly, poly_from_expr, parallel_poly_from_expr,
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sympy\polys\__init__.py", line 79, in <module>
+    from .polyfuncs import (symmetrize, horner, interpolate,
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sympy\polys\polyfuncs.py", line 10, in <module>
+    from sympy.polys.specialpolys import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sympy\polys\specialpolys.py", line 298, in <module>
+    from sympy.polys.rings import ring
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sympy\polys\rings.py", line 31, in <module>
+    from sympy.printing.defaults import DefaultPrinting
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\sympy\printing\__init__.py", line 27, in <module>
+    from .mathematica import mathematica_code
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 676, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 579, in module_from_spec
+  File "<frozen importlib._bootstrap>", line 558, in _init_module_attrs
+MemoryError
+
+2026-12-02 15:08:43 | INFO    | [5/18]
+2026-12-02 15:08:43 | ERROR   | FAILED local-15bfac9927-s3407: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 172, in _execute
+    T = TR.Tensors(data, device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 154, in __init__
+    self.Xtr, self.ytr = t(data.train.X), t(data.train.y)
+                         ^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 153, in <lambda>
+    t = lambda a: torch.from_numpy(np.ascontiguousarray(a)).to(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 30.4 MiB for an array with shape (15630, 30, 17) and data type float32
+
+2026-12-02 15:08:43 | INFO    | [6/18]
+2026-12-02 15:08:43 | INFO    | RUN local-8a2aef70cc-s3407 | local_dirichlet dirichlet_alpha=0.1 | seed=3407
+2026-12-02 15:08:43 | INFO    |   local client 0 (1243 windows)
+2026-12-02 15:08:44 | ERROR   | FAILED local-8a2aef70cc-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:44 | INFO    | [7/18]
+2026-12-02 15:08:44 | INFO    | RUN fedavg-ffa53c5b71-s3407 | fedavg_dirichlet_balanced dirichlet_alpha=1.0 | seed=3407
+2026-12-02 15:08:44 | ERROR   | FAILED fedavg-ffa53c5b71-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 276, in _execute
+    out = TR.run_fedavg(model, part["indices"], T, cfg["train"], fed, seed, device, log=say,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 290, in run_fedavg
+    opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:44 | INFO    | [8/18]
+2026-12-02 15:08:44 | INFO    | RUN fedavg-fd67bf7fc3-s3407 | fedavg_dirichlet_balanced dirichlet_alpha=0.5 | seed=3407
+2026-12-02 15:08:44 | ERROR   | FAILED fedavg-fd67bf7fc3-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 276, in _execute
+    out = TR.run_fedavg(model, part["indices"], T, cfg["train"], fed, seed, device, log=say,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 290, in run_fedavg
+    opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:44 | INFO    | [9/18]
+2026-12-02 15:08:44 | INFO    | RUN fedavg-5d90aef3d7-s3407 | fedavg_dirichlet_balanced dirichlet_alpha=0.1 | seed=3407
+2026-12-02 15:08:45 | ERROR   | FAILED fedavg-5d90aef3d7-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 276, in _execute
+    out = TR.run_fedavg(model, part["indices"], T, cfg["train"], fed, seed, device, log=say,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 290, in run_fedavg
+    opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:45 | INFO    | [10/18]
+2026-12-02 15:08:45 | INFO    | RUN local-959c16d3d4-s3407 | local_dirichlet_balanced dirichlet_alpha=1.0 | seed=3407
+2026-12-02 15:08:45 | INFO    |   local client 0 (3127 windows)
+2026-12-02 15:08:45 | ERROR   | FAILED local-959c16d3d4-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:45 | INFO    | [11/18]
+2026-12-02 15:08:45 | INFO    | RUN local-60000ae464-s3407 | local_dirichlet_balanced dirichlet_alpha=0.5 | seed=3407
+2026-12-02 15:08:45 | INFO    |   local client 0 (3125 windows)
+2026-12-02 15:08:45 | ERROR   | FAILED local-60000ae464-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:45 | INFO    | [12/18]
+2026-12-02 15:08:45 | INFO    | RUN local-b3da0c7deb-s3407 | local_dirichlet_balanced dirichlet_alpha=0.1 | seed=3407
+2026-12-02 15:08:45 | INFO    |   local client 0 (3127 windows)
+2026-12-02 15:08:45 | ERROR   | FAILED local-b3da0c7deb-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:45 | INFO    | [13/18]
+2026-12-02 15:08:46 | INFO    | RUN fedavg-49cbca6c38-s3407 | fedavg_quantity_matched dirichlet_alpha=1.0 | seed=3407
+2026-12-02 15:08:46 | ERROR   | FAILED fedavg-49cbca6c38-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 276, in _execute
+    out = TR.run_fedavg(model, part["indices"], T, cfg["train"], fed, seed, device, log=say,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 290, in run_fedavg
+    opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:46 | INFO    | [14/18]
+2026-12-02 15:08:46 | INFO    | RUN fedavg-11a8dc40b9-s3407 | fedavg_quantity_matched dirichlet_alpha=0.5 | seed=3407
+2026-12-02 15:08:46 | ERROR   | FAILED fedavg-11a8dc40b9-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 276, in _execute
+    out = TR.run_fedavg(model, part["indices"], T, cfg["train"], fed, seed, device, log=say,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 290, in run_fedavg
+    opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:46 | INFO    | [15/18]
+2026-12-02 15:08:46 | INFO    | RUN fedavg-22feb6f140-s3407 | fedavg_quantity_matched dirichlet_alpha=0.1 | seed=3407
+2026-12-02 15:08:46 | ERROR   | FAILED fedavg-22feb6f140-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 276, in _execute
+    out = TR.run_fedavg(model, part["indices"], T, cfg["train"], fed, seed, device, log=say,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 290, in run_fedavg
+    opt = make_optimizer(model, train_cfg) if persistent_opts is None else persistent_opts[c]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:46 | INFO    | [16/18]
+2026-12-02 15:08:46 | INFO    | RUN local-f02e1bbbe4-s3407 | local_quantity_matched dirichlet_alpha=1.0 | seed=3407
+2026-12-02 15:08:46 | INFO    |   local client 0 (4513 windows)
+2026-12-02 15:08:46 | ERROR   | FAILED local-f02e1bbbe4-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:46 | INFO    | [17/18]
+2026-12-02 15:08:47 | INFO    | RUN local-4b78f6312c-s3407 | local_quantity_matched dirichlet_alpha=0.5 | seed=3407
+2026-12-02 15:08:47 | INFO    |   local client 0 (1557 windows)
+2026-12-02 15:08:47 | ERROR   | FAILED local-4b78f6312c-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:47 | INFO    | [18/18]
+2026-12-02 15:08:47 | INFO    | RUN local-8fd79f0660-s3407 | local_quantity_matched dirichlet_alpha=0.1 | seed=3407
+2026-12-02 15:08:47 | INFO    |   local client 0 (1243 windows)
+2026-12-02 15:08:47 | ERROR   | FAILED local-8fd79f0660-s3407: module 'sympy' has no attribute 'core'
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 345, in _execute
+    out = TR.train_single(model, T.Xtr[ii], T.ytr[ii], T, cfg["train"], R * E, E, gen, device, log=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 177, in train_single
+    opt = make_optimizer(model, train_cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\trainer.py", line 103, in make_optimizer
+    return torch.optim.Adam(model.parameters(), lr=train_cfg["learning_rate"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\adam.py", line 100, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\optim\optimizer.py", line 369, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_compile.py", line 46, in inner
+    import torch._dynamo
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\exc.py", line 41, in <module>
+    from .utils import counters
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\_dynamo\utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 590, in <module>
+    class MinMaxBase(Expr, LatticeOp):  # type: ignore[misc]
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\_sympy\functions.py", line 639, in MinMaxBase
+    ) -> Optional[set[sympy.core.symbol.Symbol]]:
+                      ^^^^^^^^^^
+AttributeError: module 'sympy' has no attribute 'core'
+
+2026-12-02 15:08:47 | INFO    | Finished: {'done': 0, 'skipped': 3, 'failed': 15}
+2026-12-02 15:08:56 | INFO    | Protocols: ['configs/fd002_protocol.json'] | suites: ['operating_condition', 'fd002_baseline'] | experiments: [] | 10 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_150856.log
+2026-12-02 15:08:56 | INFO    | [1/10]
+2026-12-02 15:08:58 | ERROR   | FAILED centralized-655d066860-s3407: Unable to allocate 266. KiB for an array with shape (33991,) and data type uint64
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 317, in prepare_multi
+    te_raw = load_raw(ds, "test", data_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 100, in load_raw
+    df = pd.read_csv(path, sep=r"\s+", header=None, engine="python")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 626, in _read
+    return parser.read(nrows)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1923, in read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\python_parser.py", line 291, in read
+    conv_data = self._convert_data(data)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\python_parser.py", line 362, in _convert_data
+    return self._convert_to_ndarrays(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\base_parser.py", line 589, in _convert_to_ndarrays
+    cvals, na_count = self._infer_types(
+                      ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\base_parser.py", line 720, in _infer_types
+    result, result_mask = lib.maybe_convert_numeric(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 2322, in pandas._libs.lib.maybe_convert_numeric
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 266. KiB for an array with shape (33991,) and data type uint64
+
+2026-12-02 15:08:58 | INFO    | [2/10]
+2026-12-02 15:09:01 | ERROR   | FAILED fedavg-c8c51302b1-s3407: Unable to allocate 80.4 MiB for an array with shape (41314, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 361, in prepare_multi
+    train = make_windows(_norm(tr_all), cols, W, S_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 166, in make_windows
+    return WindowSet(np.stack(Xs).astype(np.float32), np.asarray(ys, np.float32),
+                     ^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\core\shape_base.py", line 456, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 80.4 MiB for an array with shape (41314, 30, 17) and data type float32
+
+2026-12-02 15:09:01 | INFO    | [3/10]
+2026-12-02 15:09:03 | ERROR   | FAILED local-1d7f163856-s3407: Unable to allocate 80.4 MiB for an array with shape (41314, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 361, in prepare_multi
+    train = make_windows(_norm(tr_all), cols, W, S_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 166, in make_windows
+    return WindowSet(np.stack(Xs).astype(np.float32), np.asarray(ys, np.float32),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 80.4 MiB for an array with shape (41314, 30, 17) and data type float32
+
+2026-12-02 15:09:03 | INFO    | [4/10]
+2026-12-02 15:09:06 | ERROR   | FAILED centralized-97e85d4e52-s3407: Unable to allocate 62.0 MiB for an array with shape (31848, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 361, in prepare_multi
+    train = make_windows(_norm(tr_all), cols, W, S_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 166, in make_windows
+    return WindowSet(np.stack(Xs).astype(np.float32), np.asarray(ys, np.float32),
+                     ^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\core\shape_base.py", line 456, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 62.0 MiB for an array with shape (31848, 30, 17) and data type float32
+
+2026-12-02 15:09:06 | INFO    | [5/10]
+2026-12-02 15:09:09 | ERROR   | FAILED fedavg-f13dfbef2d-s3407: Unable to allocate 62.0 MiB for an array with shape (31848, 30, 17) and data type float32
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 361, in prepare_multi
+    train = make_windows(_norm(tr_all), cols, W, S_)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 166, in make_windows
+    return WindowSet(np.stack(Xs).astype(np.float32), np.asarray(ys, np.float32),
+                     ^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\core\shape_base.py", line 456, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 62.0 MiB for an array with shape (31848, 30, 17) and data type float32
+
+2026-12-02 15:09:09 | INFO    | [6/10]
+2026-12-02 15:09:09 | ERROR   | FAILED fedavg-b1fafde132-s3407: Unable to allocate 4.09 MiB for an array with shape (20631, 26) and data type object
+Traceback (most recent call last):
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 491, in main
+    status[execute_run(e, out_dir, ckpt_dir, a.smoke, a.force)] += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 156, in execute_run
+    return _execute(entry, out_dir, ckpt_dir, smoke, run_dir, done)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\run.py", line 171, in _execute
+    data = get_data(cfg["data"], C.DATA_DIR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 424, in get_data
+    _CACHE[key] = prepare_data(data_cfg, data_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 229, in prepare_data
+    return prepare_multi(data_cfg, data_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 316, in prepare_multi
+    tr_raw = add_train_rul(load_raw(ds, "train", data_dir), cap_rul)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maverick_federated_learning pipeline_rul\research\data.py", line 100, in load_raw
+    df = pd.read_csv(path, sep=r"\s+", header=None, engine="python")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 626, in _read
+    return parser.read(nrows)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1923, in read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\python_parser.py", line 288, in read
+    alldata = self._rows_to_cols(content)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\python_parser.py", line 1066, in _rows_to_cols
+    zipped_content = list(lib.to_object_array(content, min_width=col_len).T)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3045, in pandas._libs.lib.to_object_array
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 4.09 MiB for an array with shape (20631, 26) and data type object
+
+2026-12-02 15:09:09 | INFO    | [7/10]
+2026-12-02 15:09:14 | INFO    | RUN fedavg-4125dd8519-s3407 | regime_fedavg regime_purity=1.0 | seed=3407
+2026-12-02 15:09:38 | INFO    |     round   1/20 val_rmse=22.438 round_s=24.82
+2026-12-02 15:09:57 | INFO    |     round   2/20 val_rmse=15.252 round_s=18.38
+2026-12-02 15:10:15 | INFO    |     round   3/20 val_rmse=15.342 round_s=17.97
+2026-12-02 15:10:33 | INFO    |     round   4/20 val_rmse=15.778 round_s=17.99
+2026-12-02 15:10:51 | INFO    |     round   5/20 val_rmse=16.030 round_s=17.98
+2026-12-02 15:11:09 | INFO    |     round   6/20 val_rmse=15.567 round_s=17.96
+2026-12-02 15:11:27 | INFO    |     round   7/20 val_rmse=15.698 round_s=18.17
+2026-12-02 15:11:45 | INFO    |     round   8/20 val_rmse=16.095 round_s=17.97
+2026-12-02 15:12:03 | INFO    |     round   9/20 val_rmse=16.223 round_s=18.05
+2026-12-02 15:12:21 | INFO    |     round  10/20 val_rmse=16.530 round_s=18.08
+2026-12-02 15:12:38 | INFO    |     round  11/20 val_rmse=16.459 round_s=17.03
+2026-12-02 15:12:54 | INFO    |     round  12/20 val_rmse=16.348 round_s=16.22
+2026-12-02 15:13:11 | INFO    |     round  13/20 val_rmse=16.192 round_s=16.33
+2026-12-02 15:13:29 | INFO    |     round  14/20 val_rmse=16.032 round_s=18.30
+2026-12-02 15:13:48 | INFO    |     round  15/20 val_rmse=16.486 round_s=18.84
+2026-12-02 15:14:06 | INFO    |     round  16/20 val_rmse=16.453 round_s=18.46
+2026-12-02 15:14:24 | INFO    |     round  17/20 val_rmse=16.446 round_s=18.17
+2026-12-02 15:14:43 | INFO    |     round  18/20 val_rmse=16.079 round_s=18.22
+2026-12-02 15:15:01 | INFO    |     round  19/20 val_rmse=16.291 round_s=18.81
+2026-12-02 15:15:20 | INFO    |     round  20/20 val_rmse=16.449 round_s=18.24
+2026-12-02 15:15:20 | INFO    | DONE fedavg-4125dd8519-s3407 | test RMSE selected=15.662 final=18.652 | NASA selected=2277.1
+2026-12-02 15:15:20 | INFO    | [8/10]
+2026-12-02 15:15:20 | INFO    | RUN local-9c20ca616e-s3407 | regime_local regime_purity=0.5 | seed=3407
+2026-12-02 15:15:20 | INFO    |   local client 0 (5370 windows)
+2026-12-02 15:16:41 | INFO    |     client 0: val=17.31 test_rmse(sel)=17.97
+2026-12-02 15:16:41 | INFO    |   local client 1 (5862 windows)
+2026-12-02 15:18:09 | INFO    |     client 1: val=18.21 test_rmse(sel)=17.93
+2026-12-02 15:18:09 | INFO    |   local client 2 (5289 windows)
+2026-12-02 15:19:30 | INFO    |     client 2: val=17.02 test_rmse(sel)=17.47
+2026-12-02 15:19:30 | INFO    |   local client 3 (4774 windows)
+2026-12-02 15:20:41 | INFO    |     client 3: val=18.23 test_rmse(sel)=21.23
+2026-12-02 15:20:41 | INFO    |   local client 4 (5495 windows)
+2026-12-02 15:22:01 | INFO    |     client 4: val=17.43 test_rmse(sel)=18.28
+2026-12-02 15:22:01 | INFO    |   local client 5 (5058 windows)
+2026-12-02 15:23:16 | INFO    |     client 5: val=15.66 test_rmse(sel)=17.27
+2026-12-02 15:23:16 | INFO    | DONE local-9c20ca616e-s3407 | test RMSE selected=18.358 final=20.761 | NASA selected=3030.4
+2026-12-02 15:23:16 | INFO    | [9/10]
+2026-12-02 15:23:16 | INFO    | RUN local-f4110a4110-s3407 | regime_local regime_purity=0.8 | seed=3407
+2026-12-02 15:23:16 | INFO    |   local client 0 (5572 windows)
+2026-12-02 15:24:37 | INFO    |     client 0: val=19.37 test_rmse(sel)=18.66
+2026-12-02 15:24:37 | INFO    |   local client 1 (5269 windows)
+2026-12-02 15:25:55 | INFO    |     client 1: val=18.17 test_rmse(sel)=18.53
+2026-12-02 15:25:55 | INFO    |   local client 2 (5116 windows)
+2026-12-02 15:27:12 | INFO    |     client 2: val=23.97 test_rmse(sel)=25.02
+2026-12-02 15:27:12 | INFO    |   local client 3 (5305 windows)
+2026-12-02 15:28:31 | INFO    |     client 3: val=16.77 test_rmse(sel)=17.34
+2026-12-02 15:28:31 | INFO    |   local client 4 (5170 windows)
+2026-12-02 15:29:53 | INFO    |     client 4: val=16.78 test_rmse(sel)=17.64
+2026-12-02 15:29:53 | INFO    |   local client 5 (5416 windows)
+2026-12-02 15:31:16 | INFO    |     client 5: val=17.99 test_rmse(sel)=16.69
+2026-12-02 15:31:17 | INFO    | DONE local-f4110a4110-s3407 | test RMSE selected=18.981 final=22.402 | NASA selected=2806.4
+2026-12-02 15:31:17 | INFO    | [10/10]
+2026-12-02 15:31:17 | INFO    | RUN local-ead3f9b267-s3407 | regime_local regime_purity=1.0 | seed=3407
+2026-12-02 15:31:17 | INFO    |   local client 0 (5114 windows)
+2026-12-02 15:32:35 | INFO    |     client 0: val=18.46 test_rmse(sel)=20.52
+2026-12-02 15:32:35 | INFO    |   local client 1 (5036 windows)
+2026-12-02 15:33:53 | INFO    |     client 1: val=22.74 test_rmse(sel)=24.95
+2026-12-02 15:33:53 | INFO    |   local client 2 (5480 windows)
+2026-12-02 15:35:16 | INFO    |     client 2: val=17.13 test_rmse(sel)=16.75
+2026-12-02 15:35:16 | INFO    |   local client 3 (5309 windows)
+2026-12-02 15:36:36 | INFO    |     client 3: val=17.01 test_rmse(sel)=18.52
+2026-12-02 15:36:36 | INFO    |   local client 4 (5649 windows)
+2026-12-02 15:38:01 | INFO    |     client 4: val=17.66 test_rmse(sel)=19.39
+2026-12-02 15:38:01 | INFO    |   local client 5 (5260 windows)
+2026-12-02 15:39:21 | INFO    |     client 5: val=16.65 test_rmse(sel)=16.73
+2026-12-02 15:39:21 | INFO    | DONE local-ead3f9b267-s3407 | test RMSE selected=19.476 final=21.558 | NASA selected=12787.4
+2026-12-02 15:39:21 | INFO    | Finished: {'done': 4, 'skipped': 0, 'failed': 6}

@@ -1,0 +1,7 @@
+Configuration,experiment,grid,n_complete,n_planned,RMSE selected,RMSE final,MAE selected,NASA selected,MAE final,NASA final,selected at (round/epoch),best val RMSE,K,optimizer state,validation
+"Pooled, one Adam state (original centralized)",centralized,default,5,5,14.46 ± 0.44,14.82 ± 1.10,10.67 ± 0.43,447.9 ± 35.4,10.99 ± 0.63,417.6 ± 85.7,45.0 ± 6.1,12.69 ± 0.24,1,persist (one state),every epoch; candidates every 5
+"Pooled, Adam reset every 5 epochs",centralized_optreset,default,5,5,14.34 ± 0.55,15.11 ± 1.22,10.57 ± 0.69,417.3 ± 70.4,11.10 ± 1.07,421.1 ± 98.7,40.0 ± 6.1,12.73 ± 0.26,1,reset every 5 epochs,every epoch; candidates every 5
+"FedAvg K=1, persistent client Adam",ablation_fedavg_k1_persist,default,5,5,14.41 ± 0.62,16.00 ± 1.24,10.85 ± 0.53,410.1 ± 58.9,11.88 ± 0.83,555.8 ± 190.4,9.0 ± 5.2,12.65 ± 0.25,1,persist,every round (5 epochs)
+"FedAvg K=1, Adam reset each round (original ablation)",ablation_fedavg_k1,default,5,5,13.94 ± 0.89,15.96 ± 1.62,10.35 ± 0.66,388.1 ± 99.6,11.66 ± 1.36,603.6 ± 233.1,7.2 ± 1.6,12.64 ± 0.23,1,reset every round,every round (5 epochs)
+"FedAvg K=5, persistent client Adam",fixed_compute_persist,"num_rounds=20,local_epochs=5",5,5,13.78 ± 0.51,14.07 ± 0.86,10.33 ± 0.43,346.6 ± 39.2,10.50 ± 0.60,377.8 ± 76.9,19.2 ± 1.3,12.77 ± 0.18,5,persist (per client),every round (5 epochs)
+"FedAvg K=5, Adam reset each round (original FedAvg-IID)",fedavg_iid,default,5,5,13.24 ± 0.32,12.88 ± 0.30,9.78 ± 0.21,304.0 ± 26.6,9.50 ± 0.16,280.8 ± 27.6,18.0 ± 1.6,12.36 ± 0.11,5,reset every round,every round (5 epochs)

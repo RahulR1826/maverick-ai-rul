@@ -1,0 +1,531 @@
+2026-12-02 19:04:31 | INFO    | Protocols: ['configs/fd001_protocol.json'] | suites: ['pooled_tuning'] | experiments: [] | 72 unique runs | out=D:\maverick_federated_learning pipeline_rul\results\v2 | ckpt=D:\maverick_federated_learning pipeline_rul\checkpoints\v2 | log=D:\maverick_federated_learning pipeline_rul\results\v2\logs\run_20261202_190431.log
+2026-12-02 19:04:31 | INFO    | [1/72]
+2026-12-02 19:04:31 | INFO    | Existing directory kept as D:\maverick_federated_learning pipeline_rul\results\v2\runs\centralized-5c3d679470-s9001.prev_20261202_190431
+2026-12-02 19:04:32 | INFO    | RUN centralized-5c3d679470-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=constant | seed=9001
+2026-12-02 19:04:36 | INFO    |     epoch   1/100 loss= 5854.741 val_rmse=70.015
+2026-12-02 19:04:42 | INFO    |     epoch   5/100 loss=  561.489 val_rmse=22.023
+2026-12-02 19:04:49 | INFO    |     epoch  10/100 loss=  250.610 val_rmse=13.914
+2026-12-02 19:04:57 | INFO    |     epoch  15/100 loss=  212.812 val_rmse=14.501
+2026-12-02 19:05:05 | INFO    |     epoch  20/100 loss=  192.115 val_rmse=13.213
+2026-12-02 19:05:13 | INFO    |     epoch  25/100 loss=  179.389 val_rmse=14.244
+2026-12-02 19:05:23 | INFO    |     epoch  30/100 loss=  171.270 val_rmse=13.246
+2026-12-02 19:05:32 | INFO    |     epoch  35/100 loss=  160.006 val_rmse=14.001
+2026-12-02 19:05:41 | INFO    |     epoch  40/100 loss=  157.097 val_rmse=12.997
+2026-12-02 19:05:49 | INFO    |     epoch  45/100 loss=  148.319 val_rmse=13.271
+2026-12-02 19:05:57 | INFO    |     epoch  50/100 loss=  137.555 val_rmse=14.569
+2026-12-02 19:06:04 | INFO    |     epoch  55/100 loss=  127.292 val_rmse=13.871
+2026-12-02 19:06:12 | INFO    |     epoch  60/100 loss=  121.674 val_rmse=15.187
+2026-12-02 19:06:22 | INFO    |     epoch  65/100 loss=  111.499 val_rmse=14.640
+2026-12-02 19:06:31 | INFO    |     epoch  70/100 loss=   99.353 val_rmse=14.767
+2026-12-02 19:06:41 | INFO    |     epoch  75/100 loss=   97.598 val_rmse=15.489
+2026-12-02 19:06:51 | INFO    |     epoch  80/100 loss=   88.262 val_rmse=15.408
+2026-12-02 19:07:01 | INFO    |     epoch  85/100 loss=   79.673 val_rmse=15.628
+2026-12-02 19:07:09 | INFO    |     epoch  90/100 loss=   74.446 val_rmse=15.679
+2026-12-02 19:07:18 | INFO    |     epoch  95/100 loss=   67.913 val_rmse=16.558
+2026-12-02 19:07:26 | INFO    |     epoch 100/100 loss=   63.742 val_rmse=15.361
+2026-12-02 19:07:26 | INFO    | DONE centralized-5c3d679470-s9001 | validation-only run | best val RMSE=12.997
+2026-12-02 19:07:26 | INFO    | [2/72]
+2026-12-02 19:07:26 | INFO    | SKIP centralized-5c3d679470-s123 (complete)
+2026-12-02 19:07:26 | INFO    | [3/72]
+2026-12-02 19:07:27 | INFO    | RUN centralized-cccd52e602-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=128,lr_schedule=cosine | seed=9001
+2026-12-02 19:07:29 | INFO    |     epoch   1/100 loss= 5854.741 val_rmse=70.015
+2026-12-02 19:07:35 | INFO    |     epoch   5/100 loss=  563.244 val_rmse=22.274
+2026-12-02 19:07:43 | INFO    |     epoch  10/100 loss=  260.912 val_rmse=13.974
+2026-12-02 19:07:51 | INFO    |     epoch  15/100 loss=  217.411 val_rmse=14.011
+2026-12-02 19:07:57 | INFO    |     epoch  20/100 loss=  195.396 val_rmse=13.551
+2026-12-02 19:08:05 | INFO    |     epoch  25/100 loss=  178.258 val_rmse=14.238
+2026-12-02 19:08:12 | INFO    |     epoch  30/100 loss=  167.811 val_rmse=13.409
+2026-12-02 19:08:19 | INFO    |     epoch  35/100 loss=  156.684 val_rmse=12.616
+2026-12-02 19:08:25 | INFO    |     epoch  40/100 loss=  147.180 val_rmse=13.408
+2026-12-02 19:08:32 | INFO    |     epoch  45/100 loss=  136.883 val_rmse=13.737
+2026-12-02 19:08:39 | INFO    |     epoch  50/100 loss=  127.108 val_rmse=14.601
+2026-12-02 19:08:45 | INFO    |     epoch  55/100 loss=  119.732 val_rmse=14.293
+2026-12-02 19:08:52 | INFO    |     epoch  60/100 loss=  112.009 val_rmse=15.059
+2026-12-02 19:08:58 | INFO    |     epoch  65/100 loss=  102.217 val_rmse=15.323
+2026-12-02 19:09:05 | INFO    |     epoch  70/100 loss=   95.789 val_rmse=15.050
+2026-12-02 19:09:11 | INFO    |     epoch  75/100 loss=   91.654 val_rmse=15.145
+2026-12-02 19:09:18 | INFO    |     epoch  80/100 loss=   86.450 val_rmse=15.415
+2026-12-02 19:09:24 | INFO    |     epoch  85/100 loss=   83.045 val_rmse=15.450
+2026-12-02 19:09:31 | INFO    |     epoch  90/100 loss=   82.726 val_rmse=15.403
+2026-12-02 19:09:37 | INFO    |     epoch  95/100 loss=   79.968 val_rmse=15.498
+2026-12-02 19:09:44 | INFO    |     epoch 100/100 loss=   80.928 val_rmse=15.510
+2026-12-02 19:09:44 | INFO    | DONE centralized-cccd52e602-s9001 | validation-only run | best val RMSE=12.616
+2026-12-02 19:09:44 | INFO    | [4/72]
+2026-12-02 19:09:44 | INFO    | SKIP centralized-cccd52e602-s123 (complete)
+2026-12-02 19:09:44 | INFO    | [5/72]
+2026-12-02 19:09:44 | INFO    | RUN centralized-f26c37c424-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=256,lr_schedule=constant | seed=9001
+2026-12-02 19:09:45 | INFO    |     epoch   1/100 loss= 6812.668 val_rmse=81.749
+2026-12-02 19:09:50 | INFO    |     epoch   5/100 loss= 1801.204 val_rmse=42.426
+2026-12-02 19:09:56 | INFO    |     epoch  10/100 loss=  453.200 val_rmse=20.594
+2026-12-02 19:10:01 | INFO    |     epoch  15/100 loss=  276.495 val_rmse=15.939
+2026-12-02 19:10:06 | INFO    |     epoch  20/100 loss=  230.917 val_rmse=13.973
+2026-12-02 19:10:12 | INFO    |     epoch  25/100 loss=  208.357 val_rmse=13.450
+2026-12-02 19:10:17 | INFO    |     epoch  30/100 loss=  208.560 val_rmse=13.155
+2026-12-02 19:10:23 | INFO    |     epoch  35/100 loss=  187.512 val_rmse=13.439
+2026-12-02 19:10:29 | INFO    |     epoch  40/100 loss=  175.810 val_rmse=12.935
+2026-12-02 19:10:35 | INFO    |     epoch  45/100 loss=  171.124 val_rmse=13.805
+2026-12-02 19:10:40 | INFO    |     epoch  50/100 loss=  154.400 val_rmse=12.929
+2026-12-02 19:10:46 | INFO    |     epoch  55/100 loss=  152.809 val_rmse=13.047
+2026-12-02 19:10:51 | INFO    |     epoch  60/100 loss=  141.887 val_rmse=14.339
+2026-12-02 19:10:56 | INFO    |     epoch  65/100 loss=  134.732 val_rmse=13.837
+2026-12-02 19:11:02 | INFO    |     epoch  70/100 loss=  129.499 val_rmse=14.320
+2026-12-02 19:11:08 | INFO    |     epoch  75/100 loss=  125.425 val_rmse=14.281
+2026-12-02 19:11:13 | INFO    |     epoch  80/100 loss=  113.111 val_rmse=15.793
+2026-12-02 19:11:18 | INFO    |     epoch  85/100 loss=  107.432 val_rmse=15.548
+2026-12-02 19:11:24 | INFO    |     epoch  90/100 loss=  105.290 val_rmse=14.089
+2026-12-02 19:11:29 | INFO    |     epoch  95/100 loss=   92.869 val_rmse=15.001
+2026-12-02 19:11:35 | INFO    |     epoch 100/100 loss=   85.218 val_rmse=15.889
+2026-12-02 19:11:35 | INFO    | DONE centralized-f26c37c424-s9001 | validation-only run | best val RMSE=12.929
+2026-12-02 19:11:35 | INFO    | [6/72]
+2026-12-02 19:11:35 | INFO    | SKIP centralized-f26c37c424-s123 (complete)
+2026-12-02 19:11:35 | INFO    | [7/72]
+2026-12-02 19:11:35 | INFO    | RUN centralized-26eddaf402-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=1e-05,batch_size=256,lr_schedule=cosine | seed=9001
+2026-12-02 19:11:36 | INFO    |     epoch   1/100 loss= 6812.668 val_rmse=81.749
+2026-12-02 19:11:40 | INFO    |     epoch   5/100 loss= 1802.020 val_rmse=42.422
+2026-12-02 19:11:46 | INFO    |     epoch  10/100 loss=  521.341 val_rmse=22.644
+2026-12-02 19:11:51 | INFO    |     epoch  15/100 loss=  298.780 val_rmse=15.276
+2026-12-02 19:11:56 | INFO    |     epoch  20/100 loss=  245.591 val_rmse=14.077
+2026-12-02 19:12:02 | INFO    |     epoch  25/100 loss=  226.161 val_rmse=14.729
+2026-12-02 19:12:07 | INFO    |     epoch  30/100 loss=  200.480 val_rmse=13.074
+2026-12-02 19:12:13 | INFO    |     epoch  35/100 loss=  187.784 val_rmse=13.581
+2026-12-02 19:12:19 | INFO    |     epoch  40/100 loss=  178.178 val_rmse=13.378
+2026-12-02 19:12:24 | INFO    |     epoch  45/100 loss=  169.433 val_rmse=13.630
+2026-12-02 19:12:30 | INFO    |     epoch  50/100 loss=  156.563 val_rmse=13.600
+2026-12-02 19:12:35 | INFO    |     epoch  55/100 loss=  152.426 val_rmse=12.977
+2026-12-02 19:12:40 | INFO    |     epoch  60/100 loss=  146.597 val_rmse=14.314
+2026-12-02 19:12:45 | INFO    |     epoch  65/100 loss=  142.613 val_rmse=13.789
+2026-12-02 19:12:51 | INFO    |     epoch  70/100 loss=  137.168 val_rmse=13.989
+2026-12-02 19:12:56 | INFO    |     epoch  75/100 loss=  132.641 val_rmse=14.045
+2026-12-02 19:13:01 | INFO    |     epoch  80/100 loss=  129.917 val_rmse=14.074
+2026-12-02 19:13:06 | INFO    |     epoch  85/100 loss=  124.180 val_rmse=14.322
+2026-12-02 19:13:12 | INFO    |     epoch  90/100 loss=  123.667 val_rmse=14.247
+2026-12-02 19:13:17 | INFO    |     epoch  95/100 loss=  123.437 val_rmse=14.316
+2026-12-02 19:13:22 | INFO    |     epoch 100/100 loss=  122.019 val_rmse=14.319
+2026-12-02 19:13:22 | INFO    | DONE centralized-26eddaf402-s9001 | validation-only run | best val RMSE=12.977
+2026-12-02 19:13:22 | INFO    | [8/72]
+2026-12-02 19:13:22 | INFO    | SKIP centralized-26eddaf402-s123 (complete)
+2026-12-02 19:13:22 | INFO    | [9/72]
+2026-12-02 19:13:22 | INFO    | RUN centralized-d2d13ba4e6-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=128,lr_schedule=constant | seed=9001
+2026-12-02 19:13:24 | INFO    |     epoch   1/100 loss= 5857.278 val_rmse=70.029
+2026-12-02 19:13:30 | INFO    |     epoch   5/100 loss=  544.144 val_rmse=21.848
+2026-12-02 19:13:37 | INFO    |     epoch  10/100 loss=  247.498 val_rmse=14.174
+2026-12-02 19:13:45 | INFO    |     epoch  15/100 loss=  225.747 val_rmse=13.805
+2026-12-02 19:13:52 | INFO    |     epoch  20/100 loss=  206.502 val_rmse=13.729
+2026-12-02 19:14:00 | INFO    |     epoch  25/100 loss=  193.991 val_rmse=14.458
+2026-12-02 19:14:07 | INFO    |     epoch  30/100 loss=  189.411 val_rmse=13.033
+2026-12-02 19:14:15 | INFO    |     epoch  35/100 loss=  176.957 val_rmse=14.184
+2026-12-02 19:14:23 | INFO    |     epoch  40/100 loss=  173.579 val_rmse=13.050
+2026-12-02 19:14:31 | INFO    |     epoch  45/100 loss=  166.200 val_rmse=13.683
+2026-12-02 19:14:38 | INFO    |     epoch  50/100 loss=  158.888 val_rmse=13.285
+2026-12-02 19:14:46 | INFO    |     epoch  55/100 loss=  155.141 val_rmse=13.232
+2026-12-02 19:14:53 | INFO    |     epoch  60/100 loss=  150.418 val_rmse=16.343
+2026-12-02 19:15:01 | INFO    |     epoch  65/100 loss=  149.960 val_rmse=13.414
+2026-12-02 19:15:09 | INFO    |     epoch  70/100 loss=  140.098 val_rmse=14.710
+2026-12-02 19:15:17 | INFO    |     epoch  75/100 loss=  137.785 val_rmse=14.200
+2026-12-02 19:15:25 | INFO    |     epoch  80/100 loss=  134.538 val_rmse=15.546
+2026-12-02 19:15:34 | INFO    |     epoch  85/100 loss=  131.014 val_rmse=15.170
+2026-12-02 19:15:42 | INFO    |     epoch  90/100 loss=  126.006 val_rmse=15.307
+2026-12-02 19:15:50 | INFO    |     epoch  95/100 loss=  122.203 val_rmse=15.858
+2026-12-02 19:15:58 | INFO    |     epoch 100/100 loss=  116.690 val_rmse=15.431
+2026-12-02 19:15:58 | INFO    | DONE centralized-d2d13ba4e6-s9001 | validation-only run | best val RMSE=13.033
+2026-12-02 19:15:58 | INFO    | [10/72]
+2026-12-02 19:15:58 | INFO    | SKIP centralized-d2d13ba4e6-s123 (complete)
+2026-12-02 19:15:58 | INFO    | [11/72]
+2026-12-02 19:15:58 | INFO    | RUN centralized-af7bf76487-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=128,lr_schedule=cosine | seed=9001
+2026-12-02 19:16:00 | INFO    |     epoch   1/100 loss= 5857.278 val_rmse=70.029
+2026-12-02 19:16:06 | INFO    |     epoch   5/100 loss=  572.163 val_rmse=22.898
+2026-12-02 19:16:14 | INFO    |     epoch  10/100 loss=  255.171 val_rmse=14.697
+2026-12-02 19:16:23 | INFO    |     epoch  15/100 loss=  223.338 val_rmse=14.481
+2026-12-02 19:16:31 | INFO    |     epoch  20/100 loss=  206.171 val_rmse=13.749
+2026-12-02 19:16:39 | INFO    |     epoch  25/100 loss=  189.333 val_rmse=14.160
+2026-12-02 19:16:47 | INFO    |     epoch  30/100 loss=  186.464 val_rmse=12.953
+2026-12-02 19:16:55 | INFO    |     epoch  35/100 loss=  171.647 val_rmse=12.531
+2026-12-02 19:17:03 | INFO    |     epoch  40/100 loss=  166.730 val_rmse=13.441
+2026-12-02 19:17:11 | INFO    |     epoch  45/100 loss=  161.733 val_rmse=12.840
+2026-12-02 19:17:20 | INFO    |     epoch  50/100 loss=  152.252 val_rmse=13.794
+2026-12-02 19:17:28 | INFO    |     epoch  55/100 loss=  149.563 val_rmse=13.184
+2026-12-02 19:17:36 | INFO    |     epoch  60/100 loss=  141.574 val_rmse=13.713
+2026-12-02 19:17:44 | INFO    |     epoch  65/100 loss=  135.816 val_rmse=14.151
+2026-12-02 19:17:52 | INFO    |     epoch  70/100 loss=  131.081 val_rmse=14.432
+2026-12-02 19:18:00 | INFO    |     epoch  75/100 loss=  127.471 val_rmse=14.167
+2026-12-02 19:18:08 | INFO    |     epoch  80/100 loss=  123.530 val_rmse=14.118
+2026-12-02 19:18:17 | INFO    |     epoch  85/100 loss=  119.785 val_rmse=14.281
+2026-12-02 19:18:25 | INFO    |     epoch  90/100 loss=  120.046 val_rmse=14.072
+2026-12-02 19:18:33 | INFO    |     epoch  95/100 loss=  117.858 val_rmse=14.159
+2026-12-02 19:18:41 | INFO    |     epoch 100/100 loss=  119.147 val_rmse=14.177
+2026-12-02 19:18:41 | INFO    | DONE centralized-af7bf76487-s9001 | validation-only run | best val RMSE=12.531
+2026-12-02 19:18:41 | INFO    | [12/72]
+2026-12-02 19:18:41 | INFO    | SKIP centralized-af7bf76487-s123 (complete)
+2026-12-02 19:18:41 | INFO    | [13/72]
+2026-12-02 19:18:41 | INFO    | RUN centralized-dbdfd14ce1-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=256,lr_schedule=constant | seed=9001
+2026-12-02 19:18:43 | INFO    |     epoch   1/100 loss= 6813.620 val_rmse=81.764
+2026-12-02 19:18:47 | INFO    |     epoch   5/100 loss= 1802.534 val_rmse=42.308
+2026-12-02 19:18:53 | INFO    |     epoch  10/100 loss=  442.076 val_rmse=21.789
+2026-12-02 19:18:59 | INFO    |     epoch  15/100 loss=  260.116 val_rmse=15.323
+2026-12-02 19:19:04 | INFO    |     epoch  20/100 loss=  235.809 val_rmse=14.287
+2026-12-02 19:19:10 | INFO    |     epoch  25/100 loss=  226.255 val_rmse=17.102
+2026-12-02 19:19:15 | INFO    |     epoch  30/100 loss=  200.281 val_rmse=14.645
+2026-12-02 19:19:21 | INFO    |     epoch  35/100 loss=  200.118 val_rmse=14.748
+2026-12-02 19:19:26 | INFO    |     epoch  40/100 loss=  185.850 val_rmse=14.075
+2026-12-02 19:19:32 | INFO    |     epoch  45/100 loss=  184.570 val_rmse=13.639
+2026-12-02 19:19:37 | INFO    |     epoch  50/100 loss=  172.273 val_rmse=13.584
+2026-12-02 19:19:43 | INFO    |     epoch  55/100 loss=  169.988 val_rmse=12.870
+2026-12-02 19:19:48 | INFO    |     epoch  60/100 loss=  160.046 val_rmse=13.588
+2026-12-02 19:19:54 | INFO    |     epoch  65/100 loss=  158.570 val_rmse=13.578
+2026-12-02 19:19:59 | INFO    |     epoch  70/100 loss=  171.669 val_rmse=16.613
+2026-12-02 19:20:05 | INFO    |     epoch  75/100 loss=  152.122 val_rmse=14.313
+2026-12-02 19:20:10 | INFO    |     epoch  80/100 loss=  146.819 val_rmse=14.317
+2026-12-02 19:20:16 | INFO    |     epoch  85/100 loss=  138.308 val_rmse=14.078
+2026-12-02 19:20:21 | INFO    |     epoch  90/100 loss=  139.064 val_rmse=13.966
+2026-12-02 19:20:27 | INFO    |     epoch  95/100 loss=  133.287 val_rmse=16.232
+2026-12-02 19:20:32 | INFO    |     epoch 100/100 loss=  134.441 val_rmse=15.318
+2026-12-02 19:20:32 | INFO    | DONE centralized-dbdfd14ce1-s9001 | validation-only run | best val RMSE=12.870
+2026-12-02 19:20:32 | INFO    | [14/72]
+2026-12-02 19:20:32 | INFO    | SKIP centralized-dbdfd14ce1-s123 (complete)
+2026-12-02 19:20:32 | INFO    | [15/72]
+2026-12-02 19:20:33 | INFO    | RUN centralized-fef2048168-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.0001,batch_size=256,lr_schedule=cosine | seed=9001
+2026-12-02 19:20:34 | INFO    |     epoch   1/100 loss= 6813.620 val_rmse=81.764
+2026-12-02 19:20:38 | INFO    |     epoch   5/100 loss= 1803.367 val_rmse=42.304
+2026-12-02 19:20:44 | INFO    |     epoch  10/100 loss=  510.777 val_rmse=21.396
+2026-12-02 19:20:49 | INFO    |     epoch  15/100 loss=  258.909 val_rmse=17.445
+2026-12-02 19:20:55 | INFO    |     epoch  20/100 loss=  234.607 val_rmse=15.110
+2026-12-02 19:21:01 | INFO    |     epoch  25/100 loss=  232.312 val_rmse=13.916
+2026-12-02 19:21:07 | INFO    |     epoch  30/100 loss=  199.367 val_rmse=13.982
+2026-12-02 19:21:13 | INFO    |     epoch  35/100 loss=  192.390 val_rmse=13.746
+2026-12-02 19:21:20 | INFO    |     epoch  40/100 loss=  189.347 val_rmse=13.275
+2026-12-02 19:21:25 | INFO    |     epoch  45/100 loss=  178.559 val_rmse=13.568
+2026-12-02 19:21:30 | INFO    |     epoch  50/100 loss=  164.931 val_rmse=13.656
+2026-12-02 19:21:35 | INFO    |     epoch  55/100 loss=  165.658 val_rmse=13.073
+2026-12-02 19:21:41 | INFO    |     epoch  60/100 loss=  157.911 val_rmse=14.017
+2026-12-02 19:21:47 | INFO    |     epoch  65/100 loss=  154.748 val_rmse=13.690
+2026-12-02 19:21:52 | INFO    |     epoch  70/100 loss=  150.312 val_rmse=13.400
+2026-12-02 19:21:57 | INFO    |     epoch  75/100 loss=  145.973 val_rmse=13.689
+2026-12-02 19:22:02 | INFO    |     epoch  80/100 loss=  141.616 val_rmse=13.665
+2026-12-02 19:22:07 | INFO    |     epoch  85/100 loss=  137.890 val_rmse=13.689
+2026-12-02 19:22:12 | INFO    |     epoch  90/100 loss=  137.852 val_rmse=13.667
+2026-12-02 19:22:18 | INFO    |     epoch  95/100 loss=  137.608 val_rmse=13.727
+2026-12-02 19:22:24 | INFO    |     epoch 100/100 loss=  136.471 val_rmse=13.724
+2026-12-02 19:22:24 | INFO    | DONE centralized-fef2048168-s9001 | validation-only run | best val RMSE=13.073
+2026-12-02 19:22:24 | INFO    | [16/72]
+2026-12-02 19:22:24 | INFO    | SKIP centralized-fef2048168-s123 (complete)
+2026-12-02 19:22:24 | INFO    | [17/72]
+2026-12-02 19:22:24 | INFO    | RUN centralized-63a7f0e7c1-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=128,lr_schedule=constant | seed=9001
+2026-12-02 19:22:26 | INFO    |     epoch   1/100 loss= 5872.543 val_rmse=70.607
+2026-12-02 19:22:32 | INFO    |     epoch   5/100 loss=  459.526 val_rmse=19.719
+2026-12-02 19:22:39 | INFO    |     epoch  10/100 loss=  278.997 val_rmse=15.058
+2026-12-02 19:22:47 | INFO    |     epoch  15/100 loss=  246.590 val_rmse=15.458
+2026-12-02 19:22:54 | INFO    |     epoch  20/100 loss=  233.442 val_rmse=13.999
+2026-12-02 19:23:02 | INFO    |     epoch  25/100 loss=  234.714 val_rmse=14.892
+2026-12-02 19:23:09 | INFO    |     epoch  30/100 loss=  227.905 val_rmse=13.683
+2026-12-02 19:23:17 | INFO    |     epoch  35/100 loss=  214.938 val_rmse=14.150
+2026-12-02 19:23:24 | INFO    |     epoch  40/100 loss=  214.637 val_rmse=13.838
+2026-12-02 19:23:32 | INFO    |     epoch  45/100 loss=  207.079 val_rmse=13.991
+2026-12-02 19:23:39 | INFO    |     epoch  50/100 loss=  213.420 val_rmse=15.740
+2026-12-02 19:23:47 | INFO    |     epoch  55/100 loss=  206.721 val_rmse=13.677
+2026-12-02 19:23:54 | INFO    |     epoch  60/100 loss=  205.509 val_rmse=14.462
+2026-12-02 19:24:01 | INFO    |     epoch  65/100 loss=  205.760 val_rmse=13.439
+2026-12-02 19:24:09 | INFO    |     epoch  70/100 loss=  194.075 val_rmse=13.892
+2026-12-02 19:24:17 | INFO    |     epoch  75/100 loss=  202.104 val_rmse=13.760
+2026-12-02 19:24:24 | INFO    |     epoch  80/100 loss=  194.006 val_rmse=13.963
+2026-12-02 19:24:32 | INFO    |     epoch  85/100 loss=  193.348 val_rmse=14.252
+2026-12-02 19:24:40 | INFO    |     epoch  90/100 loss=  198.646 val_rmse=16.764
+2026-12-02 19:24:47 | INFO    |     epoch  95/100 loss=  194.651 val_rmse=13.647
+2026-12-02 19:24:55 | INFO    |     epoch 100/100 loss=  198.657 val_rmse=14.765
+2026-12-02 19:24:55 | INFO    | DONE centralized-63a7f0e7c1-s9001 | validation-only run | best val RMSE=13.439
+2026-12-02 19:24:55 | INFO    | [18/72]
+2026-12-02 19:24:55 | INFO    | SKIP centralized-63a7f0e7c1-s123 (complete)
+2026-12-02 19:24:55 | INFO    | [19/72]
+2026-12-02 19:24:55 | INFO    | RUN centralized-6d9aef7c53-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=128,lr_schedule=cosine | seed=9001
+2026-12-02 19:24:57 | INFO    |     epoch   1/100 loss= 5872.543 val_rmse=70.607
+2026-12-02 19:25:03 | INFO    |     epoch   5/100 loss=  434.536 val_rmse=18.671
+2026-12-02 19:25:11 | INFO    |     epoch  10/100 loss=  275.768 val_rmse=15.423
+2026-12-02 19:25:18 | INFO    |     epoch  15/100 loss=  243.033 val_rmse=20.091
+2026-12-02 19:25:26 | INFO    |     epoch  20/100 loss=  248.324 val_rmse=14.343
+2026-12-02 19:25:34 | INFO    |     epoch  25/100 loss=  232.594 val_rmse=15.431
+2026-12-02 19:25:41 | INFO    |     epoch  30/100 loss=  227.178 val_rmse=13.794
+2026-12-02 19:25:49 | INFO    |     epoch  35/100 loss=  212.621 val_rmse=13.585
+2026-12-02 19:25:57 | INFO    |     epoch  40/100 loss=  209.586 val_rmse=13.628
+2026-12-02 19:26:04 | INFO    |     epoch  45/100 loss=  213.623 val_rmse=14.137
+2026-12-02 19:26:12 | INFO    |     epoch  50/100 loss=  205.888 val_rmse=14.688
+2026-12-02 19:26:20 | INFO    |     epoch  55/100 loss=  208.533 val_rmse=14.115
+2026-12-02 19:26:27 | INFO    |     epoch  60/100 loss=  194.187 val_rmse=14.506
+2026-12-02 19:26:35 | INFO    |     epoch  65/100 loss=  192.006 val_rmse=14.189
+2026-12-02 19:26:43 | INFO    |     epoch  70/100 loss=  191.510 val_rmse=14.719
+2026-12-02 19:26:50 | INFO    |     epoch  75/100 loss=  190.569 val_rmse=14.050
+2026-12-02 19:26:58 | INFO    |     epoch  80/100 loss=  186.177 val_rmse=13.826
+2026-12-02 19:27:06 | INFO    |     epoch  85/100 loss=  184.063 val_rmse=13.768
+2026-12-02 19:27:14 | INFO    |     epoch  90/100 loss=  183.014 val_rmse=13.507
+2026-12-02 19:27:21 | INFO    |     epoch  95/100 loss=  180.290 val_rmse=13.576
+2026-12-02 19:27:29 | INFO    |     epoch 100/100 loss=  180.892 val_rmse=13.566
+2026-12-02 19:27:29 | INFO    | DONE centralized-6d9aef7c53-s9001 | validation-only run | best val RMSE=13.507
+2026-12-02 19:27:29 | INFO    | [20/72]
+2026-12-02 19:27:29 | INFO    | SKIP centralized-6d9aef7c53-s123 (complete)
+2026-12-02 19:27:29 | INFO    | [21/72]
+2026-12-02 19:27:29 | INFO    | RUN centralized-2d92df6184-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=256,lr_schedule=constant | seed=9001
+2026-12-02 19:27:30 | INFO    |     epoch   1/100 loss= 6824.236 val_rmse=81.853
+2026-12-02 19:27:34 | INFO    |     epoch   5/100 loss= 1817.814 val_rmse=41.510
+2026-12-02 19:27:39 | INFO    |     epoch  10/100 loss=  390.532 val_rmse=18.781
+2026-12-02 19:27:45 | INFO    |     epoch  15/100 loss=  303.266 val_rmse=15.121
+2026-12-02 19:27:50 | INFO    |     epoch  20/100 loss=  259.463 val_rmse=14.401
+2026-12-02 19:27:55 | INFO    |     epoch  25/100 loss=  236.181 val_rmse=16.045
+2026-12-02 19:28:00 | INFO    |     epoch  30/100 loss=  235.094 val_rmse=14.154
+2026-12-02 19:28:05 | INFO    |     epoch  35/100 loss=  232.725 val_rmse=14.543
+2026-12-02 19:28:11 | INFO    |     epoch  40/100 loss=  228.124 val_rmse=15.202
+2026-12-02 19:28:16 | INFO    |     epoch  45/100 loss=  233.247 val_rmse=16.391
+2026-12-02 19:28:21 | INFO    |     epoch  50/100 loss=  210.462 val_rmse=13.667
+2026-12-02 19:28:26 | INFO    |     epoch  55/100 loss=  228.896 val_rmse=14.594
+2026-12-02 19:28:31 | INFO    |     epoch  60/100 loss=  213.334 val_rmse=13.648
+2026-12-02 19:28:37 | INFO    |     epoch  65/100 loss=  208.516 val_rmse=15.130
+2026-12-02 19:28:42 | INFO    |     epoch  70/100 loss=  215.880 val_rmse=15.202
+2026-12-02 19:28:47 | INFO    |     epoch  75/100 loss=  213.233 val_rmse=13.820
+2026-12-02 19:28:52 | INFO    |     epoch  80/100 loss=  213.045 val_rmse=14.229
+2026-12-02 19:28:58 | INFO    |     epoch  85/100 loss=  206.444 val_rmse=15.418
+2026-12-02 19:29:03 | INFO    |     epoch  90/100 loss=  211.161 val_rmse=13.869
+2026-12-02 19:29:08 | INFO    |     epoch  95/100 loss=  214.081 val_rmse=15.124
+2026-12-02 19:29:13 | INFO    |     epoch 100/100 loss=  198.564 val_rmse=13.661
+2026-12-02 19:29:13 | INFO    | DONE centralized-2d92df6184-s9001 | validation-only run | best val RMSE=13.648
+2026-12-02 19:29:13 | INFO    | [22/72]
+2026-12-02 19:29:13 | INFO    | SKIP centralized-2d92df6184-s123 (complete)
+2026-12-02 19:29:13 | INFO    | [23/72]
+2026-12-02 19:29:13 | INFO    | RUN centralized-f28bf2b621-s9001 | pooled_tuning_grid learning_rate=0.0003,weight_decay=0.001,batch_size=256,lr_schedule=cosine | seed=9001
+2026-12-02 19:29:14 | INFO    |     epoch   1/100 loss= 6824.236 val_rmse=81.853
+2026-12-02 19:29:19 | INFO    |     epoch   5/100 loss= 1819.177 val_rmse=41.554
+2026-12-02 19:29:24 | INFO    |     epoch  10/100 loss=  450.099 val_rmse=18.678
+2026-12-02 19:29:29 | INFO    |     epoch  15/100 loss=  271.771 val_rmse=16.160
+2026-12-02 19:29:34 | INFO    |     epoch  20/100 loss=  246.560 val_rmse=14.493
+2026-12-02 19:29:39 | INFO    |     epoch  25/100 loss=  244.102 val_rmse=15.169
+2026-12-02 19:29:45 | INFO    |     epoch  30/100 loss=  228.390 val_rmse=14.137
+2026-12-02 19:29:50 | INFO    |     epoch  35/100 loss=  227.618 val_rmse=13.991
+2026-12-02 19:29:55 | INFO    |     epoch  40/100 loss=  211.359 val_rmse=14.454
+2026-12-02 19:30:00 | INFO    |     epoch  45/100 loss=  220.134 val_rmse=14.985
+2026-12-02 19:30:05 | INFO    |     epoch  50/100 loss=  205.083 val_rmse=13.826
+2026-12-02 19:30:11 | INFO    |     epoch  55/100 loss=  210.315 val_rmse=13.613
+2026-12-02 19:30:16 | INFO    |     epoch  60/100 loss=  205.509 val_rmse=14.596
+2026-12-02 19:30:21 | INFO    |     epoch  65/100 loss=  198.869 val_rmse=13.548
+2026-12-02 19:30:26 | INFO    |     epoch  70/100 loss=  195.631 val_rmse=15.088
+2026-12-02 19:30:31 | INFO    |     epoch  75/100 loss=  192.027 val_rmse=13.532
+2026-12-02 19:30:37 | INFO    |     epoch  80/100 loss=  189.420 val_rmse=13.374
+2026-12-02 19:30:42 | INFO    |     epoch  85/100 loss=  187.100 val_rmse=13.559
+2026-12-02 19:30:47 | INFO    |     epoch  90/100 loss=  186.425 val_rmse=13.341
+2026-12-02 19:30:52 | INFO    |     epoch  95/100 loss=  187.662 val_rmse=13.546
+2026-12-02 19:30:57 | INFO    |     epoch 100/100 loss=  185.280 val_rmse=13.452
+2026-12-02 19:30:57 | INFO    | DONE centralized-f28bf2b621-s9001 | validation-only run | best val RMSE=13.341
+2026-12-02 19:30:57 | INFO    | [24/72]
+2026-12-02 19:30:57 | INFO    | SKIP centralized-f28bf2b621-s123 (complete)
+2026-12-02 19:30:57 | INFO    | [25/72]
+2026-12-02 19:30:58 | INFO    | RUN centralized-8c000c7a24-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=128,lr_schedule=constant | seed=9001
+2026-12-02 19:30:59 | INFO    |     epoch   1/100 loss= 3537.078 val_rmse=42.485
+2026-12-02 19:31:05 | INFO    |     epoch   5/100 loss=  281.571 val_rmse=17.543
+2026-12-02 19:31:12 | INFO    |     epoch  10/100 loss=  218.853 val_rmse=13.408
+2026-12-02 19:31:19 | INFO    |     epoch  15/100 loss=  188.839 val_rmse=14.551
+2026-12-02 19:31:25 | INFO    |     epoch  20/100 loss=  179.377 val_rmse=13.072
+2026-12-02 19:31:32 | INFO    |     epoch  25/100 loss=  174.720 val_rmse=13.889
+2026-12-02 19:31:39 | INFO    |     epoch  30/100 loss=  161.456 val_rmse=12.791
+2026-12-02 19:31:46 | INFO    |     epoch  35/100 loss=  153.111 val_rmse=13.602
+2026-12-02 19:31:53 | INFO    |     epoch  40/100 loss=  140.887 val_rmse=13.727
+2026-12-02 19:32:00 | INFO    |     epoch  45/100 loss=  138.407 val_rmse=14.774
+2026-12-02 19:32:07 | INFO    |     epoch  50/100 loss=  126.681 val_rmse=14.465
+2026-12-02 19:32:14 | INFO    |     epoch  55/100 loss=  117.238 val_rmse=13.843
+2026-12-02 19:32:21 | INFO    |     epoch  60/100 loss=  107.284 val_rmse=15.897
+2026-12-02 19:32:28 | INFO    |     epoch  65/100 loss=  101.276 val_rmse=15.163
+2026-12-02 19:32:36 | INFO    |     epoch  70/100 loss=   92.386 val_rmse=15.768
+2026-12-02 19:32:43 | INFO    |     epoch  75/100 loss=   83.396 val_rmse=15.669
+2026-12-02 19:32:51 | INFO    |     epoch  80/100 loss=   76.867 val_rmse=15.395
+2026-12-02 19:32:59 | INFO    |     epoch  85/100 loss=   65.226 val_rmse=16.382
+2026-12-02 19:33:07 | INFO    |     epoch  90/100 loss=   59.993 val_rmse=15.920
+2026-12-02 19:33:14 | INFO    |     epoch  95/100 loss=   52.765 val_rmse=16.549
+2026-12-02 19:33:22 | INFO    |     epoch 100/100 loss=   47.937 val_rmse=16.666
+2026-12-02 19:33:22 | INFO    | DONE centralized-8c000c7a24-s9001 | validation-only run | best val RMSE=12.791
+2026-12-02 19:33:22 | INFO    | [26/72]
+2026-12-02 19:33:22 | INFO    | SKIP centralized-8c000c7a24-s123 (complete)
+2026-12-02 19:33:22 | INFO    | [27/72]
+2026-12-02 19:33:22 | INFO    | RUN centralized-5fd146b4d1-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=128,lr_schedule=cosine | seed=9001
+2026-12-02 19:33:24 | INFO    |     epoch   1/100 loss= 3537.078 val_rmse=42.485
+2026-12-02 19:33:30 | INFO    |     epoch   5/100 loss=  294.675 val_rmse=15.035
+2026-12-02 19:33:37 | INFO    |     epoch  10/100 loss=  223.222 val_rmse=15.074
+2026-12-02 19:33:45 | INFO    |     epoch  15/100 loss=  205.352 val_rmse=15.085
+2026-12-02 19:33:53 | INFO    |     epoch  20/100 loss=  190.313 val_rmse=12.735
+2026-12-02 19:34:01 | INFO    |     epoch  25/100 loss=  182.036 val_rmse=14.067
+2026-12-02 19:34:08 | INFO    |     epoch  30/100 loss=  168.781 val_rmse=13.026
+2026-12-02 19:34:16 | INFO    |     epoch  35/100 loss=  164.012 val_rmse=12.935
+2026-12-02 19:34:24 | INFO    |     epoch  40/100 loss=  159.347 val_rmse=12.780
+2026-12-02 19:34:31 | INFO    |     epoch  45/100 loss=  144.901 val_rmse=12.575
+2026-12-02 19:34:39 | INFO    |     epoch  50/100 loss=  126.875 val_rmse=13.305
+2026-12-02 19:34:47 | INFO    |     epoch  55/100 loss=  117.321 val_rmse=13.555
+2026-12-02 19:34:54 | INFO    |     epoch  60/100 loss=  106.736 val_rmse=14.396
+2026-12-02 19:35:02 | INFO    |     epoch  65/100 loss=   94.951 val_rmse=14.800
+2026-12-02 19:35:10 | INFO    |     epoch  70/100 loss=   84.550 val_rmse=15.034
+2026-12-02 19:35:17 | INFO    |     epoch  75/100 loss=   76.626 val_rmse=15.761
+2026-12-02 19:35:25 | INFO    |     epoch  80/100 loss=   68.313 val_rmse=15.843
+2026-12-02 19:35:33 | INFO    |     epoch  85/100 loss=   63.987 val_rmse=15.745
+2026-12-02 19:35:40 | INFO    |     epoch  90/100 loss=   59.755 val_rmse=15.836
+2026-12-02 19:35:48 | INFO    |     epoch  95/100 loss=   56.591 val_rmse=16.070
+2026-12-02 19:35:56 | INFO    |     epoch 100/100 loss=   57.669 val_rmse=16.100
+2026-12-02 19:35:56 | INFO    | DONE centralized-5fd146b4d1-s9001 | validation-only run | best val RMSE=12.575
+2026-12-02 19:35:56 | INFO    | [28/72]
+2026-12-02 19:35:56 | INFO    | SKIP centralized-5fd146b4d1-s123 (complete)
+2026-12-02 19:35:56 | INFO    | [29/72]
+2026-12-02 19:35:56 | INFO    | RUN centralized-f8c72ef1ae-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=256,lr_schedule=constant | seed=9001
+2026-12-02 19:35:57 | INFO    |     epoch   1/100 loss= 5110.719 val_rmse=57.143
+2026-12-02 19:36:01 | INFO    |     epoch   5/100 loss=  755.774 val_rmse=25.075
+2026-12-02 19:36:06 | INFO    |     epoch  10/100 loss=  247.277 val_rmse=13.798
+2026-12-02 19:36:12 | INFO    |     epoch  15/100 loss=  201.979 val_rmse=14.826
+2026-12-02 19:36:17 | INFO    |     epoch  20/100 loss=  204.606 val_rmse=13.011
+2026-12-02 19:36:22 | INFO    |     epoch  25/100 loss=  184.319 val_rmse=12.769
+2026-12-02 19:36:27 | INFO    |     epoch  30/100 loss=  177.488 val_rmse=13.560
+2026-12-02 19:36:33 | INFO    |     epoch  35/100 loss=  177.463 val_rmse=12.884
+2026-12-02 19:36:38 | INFO    |     epoch  40/100 loss=  179.872 val_rmse=13.955
+2026-12-02 19:36:43 | INFO    |     epoch  45/100 loss=  163.384 val_rmse=12.953
+2026-12-02 19:36:48 | INFO    |     epoch  50/100 loss=  152.837 val_rmse=12.369
+2026-12-02 19:36:53 | INFO    |     epoch  55/100 loss=  140.971 val_rmse=13.080
+2026-12-02 19:36:59 | INFO    |     epoch  60/100 loss=  134.912 val_rmse=13.777
+2026-12-02 19:37:04 | INFO    |     epoch  65/100 loss=  125.738 val_rmse=14.278
+2026-12-02 19:37:09 | INFO    |     epoch  70/100 loss=  125.193 val_rmse=14.632
+2026-12-02 19:37:14 | INFO    |     epoch  75/100 loss=  111.820 val_rmse=14.922
+2026-12-02 19:37:19 | INFO    |     epoch  80/100 loss=  104.881 val_rmse=16.717
+2026-12-02 19:37:25 | INFO    |     epoch  85/100 loss=   97.906 val_rmse=14.620
+2026-12-02 19:37:30 | INFO    |     epoch  90/100 loss=   92.563 val_rmse=14.624
+2026-12-02 19:37:35 | INFO    |     epoch  95/100 loss=   86.548 val_rmse=16.010
+2026-12-02 19:37:40 | INFO    |     epoch 100/100 loss=   78.196 val_rmse=16.334
+2026-12-02 19:37:40 | INFO    | DONE centralized-f8c72ef1ae-s9001 | validation-only run | best val RMSE=12.369
+2026-12-02 19:37:40 | INFO    | [30/72]
+2026-12-02 19:37:40 | INFO    | SKIP centralized-f8c72ef1ae-s123 (complete)
+2026-12-02 19:37:40 | INFO    | [31/72]
+2026-12-02 19:37:40 | INFO    | RUN centralized-0315a4c213-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=1e-05,batch_size=256,lr_schedule=cosine | seed=9001
+2026-12-02 19:37:41 | INFO    |     epoch   1/100 loss= 5110.719 val_rmse=57.143
+2026-12-02 19:37:46 | INFO    |     epoch   5/100 loss=  747.170 val_rmse=24.702
+2026-12-02 19:37:51 | INFO    |     epoch  10/100 loss=  257.480 val_rmse=13.635
+2026-12-02 19:37:56 | INFO    |     epoch  15/100 loss=  254.142 val_rmse=13.384
+2026-12-02 19:38:01 | INFO    |     epoch  20/100 loss=  203.194 val_rmse=13.679
+2026-12-02 19:38:07 | INFO    |     epoch  25/100 loss=  193.696 val_rmse=16.439
+2026-12-02 19:38:12 | INFO    |     epoch  30/100 loss=  171.337 val_rmse=13.275
+2026-12-02 19:38:17 | INFO    |     epoch  35/100 loss=  171.966 val_rmse=12.922
+2026-12-02 19:38:22 | INFO    |     epoch  40/100 loss=  179.385 val_rmse=12.608
+2026-12-02 19:38:27 | INFO    |     epoch  45/100 loss=  153.841 val_rmse=13.442
+2026-12-02 19:38:33 | INFO    |     epoch  50/100 loss=  145.268 val_rmse=12.876
+2026-12-02 19:38:38 | INFO    |     epoch  55/100 loss=  132.832 val_rmse=13.875
+2026-12-02 19:38:43 | INFO    |     epoch  60/100 loss=  126.185 val_rmse=14.817
+2026-12-02 19:38:48 | INFO    |     epoch  65/100 loss=  117.321 val_rmse=15.513
+2026-12-02 19:38:54 | INFO    |     epoch  70/100 loss=  108.985 val_rmse=15.269
+2026-12-02 19:38:59 | INFO    |     epoch  75/100 loss=  101.973 val_rmse=14.739
+2026-12-02 19:39:04 | INFO    |     epoch  80/100 loss=   95.834 val_rmse=15.405
+2026-12-02 19:39:09 | INFO    |     epoch  85/100 loss=   91.257 val_rmse=15.372
+2026-12-02 19:39:15 | INFO    |     epoch  90/100 loss=   89.305 val_rmse=15.470
+2026-12-02 19:39:21 | INFO    |     epoch  95/100 loss=   86.359 val_rmse=15.707
+2026-12-02 19:39:25 | INFO    |     epoch 100/100 loss=   85.880 val_rmse=15.634
+2026-12-02 19:39:26 | INFO    | DONE centralized-0315a4c213-s9001 | validation-only run | best val RMSE=12.608
+2026-12-02 19:39:26 | INFO    | [32/72]
+2026-12-02 19:39:26 | INFO    | SKIP centralized-0315a4c213-s123 (complete)
+2026-12-02 19:39:26 | INFO    | [33/72]
+2026-12-02 19:39:26 | INFO    | RUN centralized-767c391c47-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.0001,batch_size=128,lr_schedule=constant | seed=9001
+2026-12-02 19:39:27 | INFO    |     epoch   1/100 loss= 3533.551 val_rmse=42.572
+2026-12-02 19:39:32 | INFO    |     epoch   5/100 loss=  269.799 val_rmse=14.682
+2026-12-02 19:39:38 | INFO    |     epoch  10/100 loss=  219.188 val_rmse=13.906
+2026-12-02 19:39:44 | INFO    |     epoch  15/100 loss=  206.342 val_rmse=15.433
+2026-12-02 19:39:51 | INFO    |     epoch  20/100 loss=  186.928 val_rmse=13.762
+2026-12-02 19:39:57 | INFO    |     epoch  25/100 loss=  181.936 val_rmse=15.534
+2026-12-02 19:40:03 | INFO    |     epoch  30/100 loss=  176.587 val_rmse=13.401
+2026-12-02 19:40:09 | INFO    |     epoch  35/100 loss=  175.859 val_rmse=13.178
+2026-12-02 19:40:16 | INFO    |     epoch  40/100 loss=  169.573 val_rmse=12.957
+2026-12-02 19:40:22 | INFO    |     epoch  45/100 loss=  167.374 val_rmse=13.767
+2026-12-02 19:40:28 | INFO    |     epoch  50/100 loss=  156.376 val_rmse=12.801
+2026-12-02 19:40:34 | INFO    |     epoch  55/100 loss=  152.492 val_rmse=13.180
+2026-12-02 19:40:41 | INFO    |     epoch  60/100 loss=  140.983 val_rmse=14.553
+2026-12-02 19:40:47 | INFO    |     epoch  65/100 loss=  137.877 val_rmse=13.280
+2026-12-02 19:40:55 | INFO    |     epoch  70/100 loss=  122.360 val_rmse=14.956
+2026-12-02 19:41:03 | INFO    |     epoch  75/100 loss=  119.564 val_rmse=13.786
+2026-12-02 19:41:11 | INFO    |     epoch  80/100 loss=  111.214 val_rmse=14.843
+2026-12-02 19:41:19 | INFO    |     epoch  85/100 loss=  110.378 val_rmse=14.492
+2026-12-02 19:41:27 | INFO    |     epoch  90/100 loss=  104.925 val_rmse=15.295
+2026-12-02 19:41:36 | INFO    |     epoch  95/100 loss=   98.084 val_rmse=14.855
+2026-12-02 19:41:44 | INFO    |     epoch 100/100 loss=   94.914 val_rmse=14.772
+2026-12-02 19:41:44 | INFO    | DONE centralized-767c391c47-s9001 | validation-only run | best val RMSE=12.801
+2026-12-02 19:41:44 | INFO    | [34/72]
+2026-12-02 19:41:44 | INFO    | SKIP centralized-767c391c47-s123 (complete)
+2026-12-02 19:41:44 | INFO    | [35/72]
+2026-12-02 19:41:45 | INFO    | RUN centralized-e42fdabfae-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.0001,batch_size=128,lr_schedule=cosine | seed=9001
+2026-12-02 19:41:47 | INFO    |     epoch   1/100 loss= 3533.551 val_rmse=42.572
+2026-12-02 19:41:58 | INFO    |     epoch   5/100 loss=  263.978 val_rmse=14.143
+2026-12-02 19:42:06 | INFO    |     epoch  10/100 loss=  226.181 val_rmse=13.287
+2026-12-02 19:42:13 | INFO    |     epoch  15/100 loss=  199.423 val_rmse=13.768
+2026-12-02 19:42:21 | INFO    |     epoch  20/100 loss=  183.977 val_rmse=12.775
+2026-12-02 19:42:29 | INFO    |     epoch  25/100 loss=  178.848 val_rmse=15.114
+2026-12-02 19:42:36 | INFO    |     epoch  30/100 loss=  166.227 val_rmse=12.831
+2026-12-02 19:42:43 | INFO    |     epoch  35/100 loss=  165.473 val_rmse=13.568
+2026-12-02 19:42:51 | INFO    |     epoch  40/100 loss=  156.005 val_rmse=13.117
+2026-12-02 19:42:59 | INFO    |     epoch  45/100 loss=  147.569 val_rmse=13.967
+2026-12-02 19:43:07 | INFO    |     epoch  50/100 loss=  134.702 val_rmse=13.640
+2026-12-02 19:43:14 | INFO    |     epoch  55/100 loss=  128.458 val_rmse=13.047
+2026-12-02 19:43:22 | INFO    |     epoch  60/100 loss=  121.572 val_rmse=14.353
+2026-12-02 19:43:30 | INFO    |     epoch  65/100 loss=  111.916 val_rmse=14.035
+2026-12-02 19:43:38 | INFO    |     epoch  70/100 loss=  102.818 val_rmse=13.830
+2026-12-02 19:43:45 | INFO    |     epoch  75/100 loss=   96.056 val_rmse=14.454
+2026-12-02 19:43:53 | INFO    |     epoch  80/100 loss=   87.149 val_rmse=14.790
+2026-12-02 19:44:01 | INFO    |     epoch  85/100 loss=   82.017 val_rmse=14.841
+2026-12-02 19:44:08 | INFO    |     epoch  90/100 loss=   80.259 val_rmse=14.840
+2026-12-02 19:44:16 | INFO    |     epoch  95/100 loss=   77.100 val_rmse=14.875
+2026-12-02 19:44:23 | INFO    |     epoch 100/100 loss=   77.643 val_rmse=14.963
+2026-12-02 19:44:23 | INFO    | DONE centralized-e42fdabfae-s9001 | validation-only run | best val RMSE=12.775
+2026-12-02 19:44:23 | INFO    | [36/72]
+2026-12-02 19:44:23 | INFO    | SKIP centralized-e42fdabfae-s123 (complete)
+2026-12-02 19:44:23 | INFO    | [37/72]
+2026-12-02 19:44:23 | INFO    | RUN centralized-1314bd44f7-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.0001,batch_size=256,lr_schedule=constant | seed=9001
+2026-12-02 19:44:24 | INFO    |     epoch   1/100 loss= 5109.823 val_rmse=57.122
+2026-12-02 19:44:29 | INFO    |     epoch   5/100 loss=  524.588 val_rmse=19.402
+2026-12-02 19:44:34 | INFO    |     epoch  10/100 loss=  244.167 val_rmse=14.282
+2026-12-02 19:44:39 | INFO    |     epoch  15/100 loss=  229.863 val_rmse=13.612
+2026-12-02 19:44:44 | INFO    |     epoch  20/100 loss=  203.886 val_rmse=13.034
+2026-12-02 19:44:50 | INFO    |     epoch  25/100 loss=  194.954 val_rmse=14.382
+2026-12-02 19:44:55 | INFO    |     epoch  30/100 loss=  189.916 val_rmse=13.487
+2026-12-02 19:45:00 | INFO    |     epoch  35/100 loss=  187.382 val_rmse=12.872
+2026-12-02 19:45:05 | INFO    |     epoch  40/100 loss=  183.404 val_rmse=14.053
+2026-12-02 19:45:11 | INFO    |     epoch  45/100 loss=  172.078 val_rmse=13.663
+2026-12-02 19:45:16 | INFO    |     epoch  50/100 loss=  169.989 val_rmse=13.414
+2026-12-02 19:45:21 | INFO    |     epoch  55/100 loss=  168.367 val_rmse=13.279
+2026-12-02 19:45:26 | INFO    |     epoch  60/100 loss=  159.082 val_rmse=13.957
+2026-12-02 19:45:32 | INFO    |     epoch  65/100 loss=  155.721 val_rmse=13.774
+2026-12-02 19:45:37 | INFO    |     epoch  70/100 loss=  153.155 val_rmse=15.906
+2026-12-02 19:45:42 | INFO    |     epoch  75/100 loss=  142.819 val_rmse=13.777
+2026-12-02 19:45:48 | INFO    |     epoch  80/100 loss=  136.582 val_rmse=14.648
+2026-12-02 19:45:53 | INFO    |     epoch  85/100 loss=  127.310 val_rmse=14.244
+2026-12-02 19:45:58 | INFO    |     epoch  90/100 loss=  124.838 val_rmse=14.021
+2026-12-02 19:46:03 | INFO    |     epoch  95/100 loss=  118.733 val_rmse=14.003
+2026-12-02 19:46:09 | INFO    |     epoch 100/100 loss=  121.579 val_rmse=13.967
+2026-12-02 19:46:09 | INFO    | DONE centralized-1314bd44f7-s9001 | validation-only run | best val RMSE=12.872
+2026-12-02 19:46:09 | INFO    | [38/72]
+2026-12-02 19:46:09 | INFO    | SKIP centralized-1314bd44f7-s123 (complete)
+2026-12-02 19:46:09 | INFO    | [39/72]
+2026-12-02 19:46:09 | INFO    | RUN centralized-c936470abe-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.0001,batch_size=256,lr_schedule=cosine | seed=9001
+2026-12-02 19:46:10 | INFO    |     epoch   1/100 loss= 5109.823 val_rmse=57.122
+2026-12-02 19:46:14 | INFO    |     epoch   5/100 loss=  622.111 val_rmse=22.823
+2026-12-02 19:46:19 | INFO    |     epoch  10/100 loss=  275.724 val_rmse=17.034
+2026-12-02 19:46:25 | INFO    |     epoch  15/100 loss=  214.223 val_rmse=14.589
+2026-12-02 19:46:30 | INFO    |     epoch  20/100 loss=  187.184 val_rmse=13.172
+2026-12-02 19:46:35 | INFO    |     epoch  25/100 loss=  185.271 val_rmse=13.675
+2026-12-02 19:46:40 | INFO    |     epoch  30/100 loss=  177.823 val_rmse=13.937
+2026-12-02 19:46:46 | INFO    |     epoch  35/100 loss=  169.468 val_rmse=13.484
+2026-12-02 19:46:51 | INFO    |     epoch  40/100 loss=  162.041 val_rmse=12.727
+2026-12-02 19:46:56 | INFO    |     epoch  45/100 loss=  157.809 val_rmse=13.363
+2026-12-02 19:47:01 | INFO    |     epoch  50/100 loss=  146.402 val_rmse=13.022
+2026-12-02 19:47:06 | INFO    |     epoch  55/100 loss=  138.375 val_rmse=13.038
+2026-12-02 19:47:12 | INFO    |     epoch  60/100 loss=  134.212 val_rmse=14.376
+2026-12-02 19:47:17 | INFO    |     epoch  65/100 loss=  122.825 val_rmse=15.316
+2026-12-02 19:47:22 | INFO    |     epoch  70/100 loss=  116.644 val_rmse=14.138
+2026-12-02 19:47:27 | INFO    |     epoch  75/100 loss=  107.086 val_rmse=14.591
+2026-12-02 19:47:33 | INFO    |     epoch  80/100 loss=  100.707 val_rmse=14.899
+2026-12-02 19:47:38 | INFO    |     epoch  85/100 loss=   97.691 val_rmse=14.643
+2026-12-02 19:47:43 | INFO    |     epoch  90/100 loss=   94.692 val_rmse=14.937
+2026-12-02 19:47:48 | INFO    |     epoch  95/100 loss=   93.341 val_rmse=15.028
+2026-12-02 19:47:54 | INFO    |     epoch 100/100 loss=   91.342 val_rmse=15.032
+2026-12-02 19:47:54 | INFO    | DONE centralized-c936470abe-s9001 | validation-only run | best val RMSE=12.727
+2026-12-02 19:47:54 | INFO    | [40/72]
+2026-12-02 19:47:54 | INFO    | SKIP centralized-c936470abe-s123 (complete)
+2026-12-02 19:47:54 | INFO    | [41/72]
+2026-12-02 19:47:54 | INFO    | RUN centralized-8fdb83b26f-s9001 | pooled_tuning_grid learning_rate=0.001,weight_decay=0.001,batch_size=128,lr_schedule=constant | seed=9001
+2026-12-02 19:47:55 | INFO    |     epoch   1/100 loss= 3519.470 val_rmse=35.514
+2026-12-02 19:48:01 | INFO    |     epoch   5/100 loss=  283.548 val_rmse=14.025
+2026-12-02 19:48:09 | INFO    |     epoch  10/100 loss=  234.128 val_rmse=14.196
+2026-12-02 19:48:16 | INFO    |     epoch  15/100 loss=  223.121 val_rmse=16.281
+2026-12-02 19:48:23 | INFO    |     epoch  20/100 loss=  209.655 val_rmse=15.030
+2026-12-02 19:48:30 | INFO    |     epoch  25/100 loss=  204.019 val_rmse=13.641
+2026-12-02 19:48:37 | INFO    |     epoch  30/100 loss=  198.824 val_rmse=15.365

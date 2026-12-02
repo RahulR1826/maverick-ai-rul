@@ -1,0 +1,5 @@
+Configuration,experiment,grid,n_complete,n_planned,RMSE selected,RMSE final,MAE selected,NASA selected,MAE final,NASA final,selected at (round/epoch),best val RMSE,local client RMSE range (selected)
+"FedAvg, whole engines (K=5, 18 engines each)",fedavg_engine,default,5,5,13.87 ± 0.19,13.74 ± 0.68,10.15 ± 0.13,349.0 ± 26.5,10.17 ± 0.48,355.8 ± 96.5,15.2 ± 3.7,12.87 ± 0.34,
+"Local-only, whole engines (mean of 5 clients)",local_engine,default,5,5,16.28 ± 0.50,17.84 ± 0.65,12.13 ± 0.26,651.8 ± 80.3,13.07 ± 0.51,858.2 ± 138.2,n/a,14.94 ± 0.29,3.32 ± 1.18
+"FedAvg, IID windows (K=5)",fedavg_iid,default,5,5,13.24 ± 0.32,12.88 ± 0.30,9.78 ± 0.21,304.0 ± 26.6,9.50 ± 0.16,280.8 ± 27.6,18.0 ± 1.6,12.36 ± 0.11,
+"Local-only, IID windows (mean of 5 clients)",local_iid,default,5,5,14.58 ± 0.17,14.85 ± 0.66,10.81 ± 0.09,414.6 ± 20.4,10.93 ± 0.56,470.1 ± 102.5,n/a,13.16 ± 0.18,1.66 ± 0.62

@@ -1,0 +1,185 @@
+{
+  "run_id": "fedavg-28aca9d072-s123",
+  "method": "fedavg",
+  "seed": 123,
+  "experiment": "ablation_fedavg_k1_persist",
+  "grid_point": {},
+  "config_hash": "28aca9d072",
+  "smoke": false,
+  "protocol": "configs/fd001_protocol.json",
+  "data": {
+    "dataset_id": "FD001",
+    "n_features": 17,
+    "feature_cols": [
+      "os_1",
+      "os_2",
+      "os_3",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_17",
+      "s_20",
+      "s_21"
+    ],
+    "n_train_engines": 90,
+    "n_val_engines": 10,
+    "n_test_engines": 100,
+    "val_units": [
+      9,
+      10,
+      20,
+      42,
+      61,
+      69,
+      72,
+      83,
+      95,
+      97
+    ],
+    "n_train_windows": 15630,
+    "n_val_windows": 2101,
+    "scaler": "MinMaxScaler(0,1) fitted on training engines only",
+    "constant_train_features": [
+      "os_3"
+    ],
+    "test_rul_capped": true,
+    "raw_train_rows": 18240,
+    "subsets": [
+      "FD001"
+    ],
+    "normalization": "minmax_global",
+    "scaler_data_min": null,
+    "scaler_data_max": null
+  },
+  "model": {
+    "n_parameters": 215681
+  },
+  "partition": {
+    "kind": "iid_window",
+    "num_clients": 1,
+    "alpha": null,
+    "quantity_alpha": null,
+    "regime_purity": null,
+    "attempts": 1,
+    "min_client_windows": 256,
+    "partition_seed": 2191665957,
+    "client_windows": [
+      15630
+    ],
+    "client_engines": [
+      90
+    ],
+    "client_rul_mean": [
+      79.71
+    ],
+    "size_max_over_min": 1.0,
+    "size_cv": 0.0,
+    "label_skew_tv_weighted": 0.0,
+    "client_cond_dist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "engine_groups": null
+  },
+  "test_selected": {
+    "rmse": 14.002661491376296,
+    "mae": 10.465945749282836,
+    "nasa_score": 364.0005871825093,
+    "bias_mean_error": 3.4383837604522705,
+    "abs_err_median": 7.703722953796387,
+    "abs_err_p90": 22.41815490722657,
+    "abs_err_max": 41.62773895263672,
+    "frac_late": 0.59,
+    "frac_early": 0.41,
+    "frac_within_10": 0.57,
+    "frac_within_20": 0.85,
+    "max_late_error": 41.62773895263672,
+    "max_early_error": -39.56930160522461,
+    "n": 100
+  },
+  "test_final": {
+    "rmse": 16.596290008873478,
+    "mae": 11.929233298301696,
+    "nasa_score": 792.9507555571014,
+    "bias_mean_error": 4.789310460090637,
+    "abs_err_median": 7.525213241577148,
+    "abs_err_p90": 28.320579528808597,
+    "abs_err_max": 53.50591278076172,
+    "frac_late": 0.59,
+    "frac_early": 0.41,
+    "frac_within_10": 0.55,
+    "frac_within_20": 0.81,
+    "max_late_error": 53.50591278076172,
+    "max_early_error": -31.027481079101562,
+    "n": 100
+  },
+  "val": {
+    "best_val_rmse": 12.87962503220814,
+    "selected_at_round": 6,
+    "final_val_rmse": 16.448594273105115,
+    "final_round": 20,
+    "n_candidates": 20,
+    "sample_passes": 100
+  },
+  "optimizer_policy": {
+    "optimizer": "Adam",
+    "client_state": "persist_per_client",
+    "lr_schedule": "constant"
+  },
+  "client_level": [
+    {
+      "client_id": 0,
+      "n_windows": 15630,
+      "w_FD001": 1.0,
+      "global_sel_rmse_own_regime": 14.002661491376296,
+      "global_fin_rmse_own_regime": 16.596290008873478
+    }
+  ],
+  "timing": {
+    "wall_s": 50.65187219998916,
+    "mean_round_wall_s": 2.5323327749982125,
+    "total_client_train_s": 50.16714640005375,
+    "mean_client_local_train_s": 2.5083573200026876,
+    "total_aggregation_s": 0.026412799954414368,
+    "total_server_val_s": 0.42370149996713735,
+    "parallel_estimate_total_s": 50.19355920000817,
+    "note": "Clients run sequentially on one device; parallel_estimate = sum over rounds of (slowest client + aggregation), a derived estimate."
+  },
+  "comm": {
+    "model_payload": {
+      "n_tensors": 12,
+      "n_parameters": 215681,
+      "dtype": "float32",
+      "analytic_bytes_params_x4": 862724,
+      "raw_tensor_bytes": 862724,
+      "serialized_payload_bytes": 864260,
+      "serialization_overhead_bytes": 1536
+    },
+    "rounds": 20,
+    "clients_per_round": 1,
+    "precision": "float32",
+    "protocol_overhead_included": false,
+    "total_upload_bytes": 17285200,
+    "total_download_bytes": 17285200,
+    "total_bytes": 34570400,
+    "label": "serialized-payload estimate (application payload only; no protocol overhead; simulated, not measured on a network)",
+    "analytical_estimate_bytes": 34570400,
+    "transport": "inmemory"
+  },
+  "finished": "2026-12-02T11:49:56",
+  "status": "complete"
+}
